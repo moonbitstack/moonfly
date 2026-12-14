@@ -1,0 +1,42 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonfly/aero"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn isa(Double) -> IsaState
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct AeroPolar {
+  cl0 : Double
+  cl_alpha : Double
+  cd0 : Double
+  k_induced : Double
+}
+pub fn AeroPolar::forces(Self, Double, Double, Double, Double) -> (Double, Double)
+pub fn AeroPolar::new(cl0? : Double, cl_alpha? : Double, cd0? : Double, k_induced? : Double) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct IsaState {
+  temperature_k : Double
+  pressure_pa : Double
+  density_kg_m3 : Double
+  speed_of_sound_m_s : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RotorModel {
+  k_thrust : Double
+  k_torque : Double
+}
+pub fn RotorModel::new(k_thrust? : Double, k_torque? : Double) -> Self
+pub fn RotorModel::thrust_torque(Self, Double, Double) -> (Double, Double)
+
+// Type aliases
+
+// Traits

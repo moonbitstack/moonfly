@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonfly/laws"
+
+// Values
+pub fn law_glide_energy_nonneg(Int32, Int32) -> Bool
+
+pub fn law_isa_lapse_monotone(Int32, Int32, Int32, Int32) -> Bool
+
+pub fn law_mixer_thrust_sum(Int32, Int32, Int32, Int32) -> Bool
+
+pub fn law_quat_sign_canonical(Int32) -> Bool
+
+pub fn law_throttle_clamped(Int32, Int32, Int32) -> Bool
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

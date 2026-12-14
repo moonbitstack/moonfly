@@ -1,0 +1,32 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonfly/mixer"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct FixedWingMixer {
+  max_deflection_rad : Double
+}
+pub fn FixedWingMixer::mix(Self, Double, Double, Double, Double) -> (Double, Double, Double, Double)
+pub fn FixedWingMixer::new(max_deflection_rad? : Double) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct QuadXMixer {
+  arm_m : Double
+  max_thrust_n : Double
+  yaw_coeff : Double
+}
+pub fn QuadXMixer::forward_wrench(Self, Array[Double]) -> (Double, Double, Double, Double)
+pub fn QuadXMixer::mix(Self, Double, Double, Double, Double) -> Array[Double]
+pub fn QuadXMixer::new(arm_m? : Double, max_thrust_n? : Double, yaw_coeff? : Double) -> Self
+
+// Type aliases
+
+// Traits

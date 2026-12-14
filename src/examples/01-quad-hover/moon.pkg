@@ -1,0 +1,7 @@
+import {
+  "moonbitstack/moonfly",
+  "moonbitstack/moonfly/vehicle",
+  "moonbitstack/moonmcl/linear",
+}
+
+pkgtype(kind: "executable")

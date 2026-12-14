@@ -1,0 +1,44 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonfly/guidance"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonmcl/contract",
+  "moonbitstack/moonmcl/linear",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct L1LateralGuidance {
+  l1_period : Double
+  l1_damping : Double
+}
+pub fn L1LateralGuidance::lateral_accel(Self, Double, Double) -> Double
+pub fn L1LateralGuidance::new(l1_period? : Double, l1_damping? : Double) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct QuatAttitudeController {
+  kp : Double
+  kd : Double
+  max_torque : Double
+}
+pub fn QuatAttitudeController::new(kp? : Double, kd? : Double, max_torque? : Double) -> Self
+pub impl @contract.Controller for QuatAttitudeController
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TecsController {
+  kp_e : Double
+  kp_b : Double
+  min_throttle : Double
+  max_throttle : Double
+}
+pub fn TecsController::compute(Self, Double, Double, Double, Double, Double) -> (Double, Double)
+pub fn TecsController::new(kp_e? : Double, kp_b? : Double, min_throttle? : Double, max_throttle? : Double) -> Self
+
+// Type aliases
+
+// Traits

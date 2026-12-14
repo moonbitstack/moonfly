@@ -1,0 +1,42 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonfly/vehicle"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonmcl/contract",
+  "moonbitstack/moonmcl/linear",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Quadrotor6DoF {
+  mass_kg : Double
+  gravity : Double
+  ixx : Double
+  iyy : Double
+  izz : Double
+  drag_lin : Double
+}
+pub fn Quadrotor6DoF::dynamics(Self) -> @contract.Dynamics
+pub fn Quadrotor6DoF::new(mass_kg? : Double, gravity? : Double, ixx? : Double, iyy? : Double, izz? : Double, drag_lin? : Double) -> Self
+pub fn Quadrotor6DoF::step(Self, @linear.Vec, @linear.Vec, Double) -> @linear.Vec
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Rocket6DoF {
+  dry_mass_kg : Double
+  prop_mass_kg : Double
+  isp_s : Double
+  cd : Double
+  area_m2 : Double
+  gravity : Double
+}
+pub fn Rocket6DoF::dynamics(Self) -> @contract.Dynamics
+pub fn Rocket6DoF::new(dry_mass_kg? : Double, prop_mass_kg? : Double, isp_s? : Double, cd? : Double, area_m2? : Double, gravity? : Double) -> Self
+
+// Type aliases
+
+// Traits
