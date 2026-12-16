@@ -19,3 +19,7 @@ test "readme quick start" {
   assert_true(thrust > 14.0)
 }
 ```
+
+## Conformance
+
+- 6-DOF rigid-body kinematics, PID/attitude control, and waypoint guidance invariants proved in `src/laws` (`moon prove src/laws`) and cross-checked with `scripts/verify_fly_ref.py`.

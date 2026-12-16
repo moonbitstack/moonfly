@@ -1,6 +1,6 @@
 name = "moonbitstack/moonfly"
 
-version = "0.0.1"
+version = "0.1.0"
 
 readme = "README.md"
 
@@ -13,7 +13,7 @@ description = "MoonBit moonfly library."
 source = "src"
 
 import {
-  "moonbitstack/moonmcl@0.1.3",
+  "moonbitstack/moonmcl@0.1.5",
   "moonbitstack/moonmath@0.4.0",
-  "moonbitstack/moonvec@0.2.0",
+  "moonbitstack/moonvec@0.2.1",
 }
