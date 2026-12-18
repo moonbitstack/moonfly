@@ -36,6 +36,17 @@ test "attitude controller clamps torque at max_torque and reacts with the right 
   assert_true(close(tau.get(1), 1.5, 1.0e-12))
   assert_true(close(tau.get(0), 0.0, 1.0e-12))
   assert_true(close(tau.get(2), 0.0, 1.0e-12))
+  // Each axis clamps at the same limit: roll about x and yaw about z.
+  let qx = @linear.Vec::of([0.9800665778412416, 0.19866933079506122, 0.0, 0.0])
+  let tx = @contract.Controller::update(ctrl, state, qx, 0.01)
+  assert_true(close(tx.get(0), 1.5, 1.0e-12))
+  assert_true(close(tx.get(1), 0.0, 1.0e-12))
+  assert_true(close(tx.get(2), 0.0, 1.0e-12))
+  let qz = @linear.Vec::of([0.9800665778412416, 0.0, 0.0, 0.19866933079506122])
+  let tz = @contract.Controller::update(ctrl, state, qz, 0.01)
+  assert_true(close(tz.get(2), 1.5, 1.0e-12))
+  assert_true(close(tz.get(0), 0.0, 1.0e-12))
+  assert_true(close(tz.get(1), 0.0, 1.0e-12))
   // Rate damping opposes the current body rate.
   let ctrl2 = @guidance.QuatAttitudeController::new(
     kp=0.0,
