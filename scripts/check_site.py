@@ -110,6 +110,10 @@ def check_pages():
             ok(f'name="theme-mode" value="{mode}"' in text, f"{name}: theme option {mode} missing")
         ok('id="tzSelect"' in text, f"{name}: timezone selector missing")
         ok('data-logo' in text, f"{name}: logo slot missing")
+        ok('id="toTop"' in text and 'class="to-top"' in text, f"{name}: back-to-top button missing")
+        ok('class="climb-path"' in text and 'class="climb-sun"' in text, f"{name}: back-to-top mark missing")
+        ok('id="toTop"' in text and text.rfind('id="toTop"') > text.rfind("<footer"),
+           f"{name}: back-to-top button should follow the footer")
         ok("site.css" in text and "site.js" in text, f"{name}: shared CSS/JS not linked")
         for bad in ("CHANGE-ME", "lorem ipsum", "TODO"):
             ok(bad.lower() not in text.lower(), f"{name}: leftover marker {bad!r}")
@@ -136,6 +140,9 @@ def check_css():
     ok("html.at-top::-webkit-scrollbar-thumb" in css, "site.css: top-hidden thumb rule missing")
     ok("-webkit-user-select: none" in css and "user-select: none" in css, "site.css: selection guard missing")
     ok("prefers-reduced-motion: reduce" in css, "site.css: reduced-motion rule missing")
+    ok(".to-top {" in css and ".to-top.show {" in css, "site.css: back-to-top styles missing")
+    ok(".to-top-rail i" in css and "transform-origin" in css, "site.css: back-to-top progress rail missing")
+    ok("position: fixed" in css and ".to-top" in css, "site.css: back-to-top must be fixed")
     ok("clip-path: polygon(0 0, 100% 8%, 100% 92%, 0 100%)" in css or "clip-path" in css,
        "site.css: hairline trapezoid rule missing")
     # No rule that combines a single-sided border with a border-radius.
@@ -159,6 +166,11 @@ def check_js():
         ("dragstart", "drag guard"),
         ("closest(\"pre\")", "code-only Ctrl+A guard"),
         ("moonfly:lang", "language change event"),
+        ('getElementById("toTop")', "back-to-top wiring"),
+        ('.querySelector(".to-top-rail i")', "back-to-top progress bar"),
+        ("window.scrollTo({ top: 0", "back-to-top scroll"),
+        ("prefers-reduced-motion: reduce", "reduced-motion handling"),
+        ("scaleX(", "back-to-top progress update"),
     ]:
         ok(needle in js, f"site.js: missing {label} ({needle})")
     ok("data-logo-kind" in js or "dataset.logoKind" in js, "site.js: logo kind marker missing")

@@ -93,6 +93,12 @@
       if (label) label.textContent = lang === "zh" ? "EN" : "中文";
       btn.setAttribute("aria-pressed", lang === "zh" ? "true" : "false");
     }
+    var toTop = document.getElementById("toTop");
+    if (toTop) {
+      var topLabel = lang === "zh" ? "返回顶部" : "Back to top";
+      toTop.setAttribute("aria-label", topLabel);
+      toTop.setAttribute("title", topLabel);
+    }
     document.dispatchEvent(new CustomEvent("moonfly:lang", { detail: { lang: lang } }));
   }
 
@@ -197,6 +203,9 @@
     /* scrollbar thumb hidden at the top and nav surface past the hero */
     var nav = document.getElementById("nav");
     var hero = document.getElementById("hero") || document.querySelector(".hero");
+    var toTop = document.getElementById("toTop");
+    var toTopBar = toTop ? toTop.querySelector(".to-top-rail i") : null;
+    var toTopFrom = hero ? Math.min(hero.offsetHeight * 0.5, 520) : 320;
     function onScroll() {
       var y = window.scrollY || window.pageYOffset || 0;
       root.classList.toggle("at-top", y <= 0);
@@ -204,7 +213,19 @@
         if (!hero) nav.classList.add("solid");
         else nav.classList.toggle("solid", y > hero.offsetHeight - 100);
       }
+      if (toTop) {
+        toTop.classList.toggle("show", y > toTopFrom);
+        if (toTopBar) {
+          var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          var progress = Math.min(1, Math.max(0, y / max));
+          toTopBar.style.transform = "scaleX(" + progress.toFixed(4) + ")";
+        }
+      }
     }
+    if (toTop) toTop.addEventListener("click", function () {
+      var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+    });
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     onScroll();

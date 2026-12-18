@@ -717,6 +717,40 @@ footer.site-foot { background: var(--paper); padding: 1.8rem 0 2rem; border-top:
 .gauge span { display: block; font-family: var(--mono); font-size: .58rem; letter-spacing: .1em; color: var(--ink-3); margin-top: .2rem; }
 .gauge span b { color: var(--ink); font-weight: 500; }
 
+/* ------------------------------------------------------- back to the top */
+.to-top {
+  position: fixed; right: clamp(.85rem, 2.4vw, 2rem); bottom: clamp(.85rem, 2.4vw, 2rem);
+  z-index: 55; display: flex; flex-direction: column; align-items: center; gap: .34rem;
+  width: 54px; padding: .62rem .3rem .52rem;
+  -webkit-appearance: none; appearance: none; cursor: pointer;
+  color: var(--ink); background: var(--paper-2);
+  background: color-mix(in srgb, var(--paper-2) 86%, transparent);
+  border: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: 0 18px 40px -30px rgba(6, 16, 28, .55);
+  font-family: var(--mono); font-size: .52rem; line-height: 1; letter-spacing: .18em; text-transform: uppercase;
+  opacity: 0; visibility: hidden; transform: translateY(10px);
+  transition: opacity .3s ease, transform .3s ease, visibility .3s, border-color .2s, background .2s;
+}
+.to-top.show { opacity: 1; visibility: visible; transform: none; }
+.to-top:hover { border-color: var(--ink); background: var(--paper-2); }
+.to-top:active { transform: translateY(1px); }
+.to-top:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.to-top svg { width: 26px; height: 28px; display: block; overflow: visible; }
+.to-top .climb-path { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s ease; }
+.to-top .climb-origin { fill: currentColor; opacity: .55; }
+.to-top .climb-sun { fill: var(--sun); transition: transform .25s ease; }
+.to-top:hover .climb-path { transform: translate(1px, -1px); }
+.to-top:hover .climb-sun { transform: translate(.7px, -.9px); }
+.to-top-label { display: block; }
+.to-top-rail { display: block; width: 26px; height: 2px; background: var(--line); position: relative; overflow: hidden; }
+.to-top-rail i { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
+@media (max-width: 640px) {
+  .to-top { right: .7rem; bottom: .7rem; width: 46px; padding: .5rem .22rem .42rem; gap: .26rem; font-size: .48rem; }
+  .to-top svg { width: 22px; height: 24px; }
+  .to-top-rail { width: 22px; }
+}
+
 /* misc */
 .skip { position: absolute; left: -999px; top: 0; }
 .skip:focus { left: 1rem; top: 1rem; z-index: 100; background: var(--ink); color: var(--paper); padding: .5rem .8rem; }
