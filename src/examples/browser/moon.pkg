@@ -1,0 +1,20 @@
+// Browser glue for the documentation site: exports the library's live results
+// to JavaScript. Only this package builds for the js target; the library itself
+// keeps all four targets.
+import {
+  "moonbitlang/core/math",
+  "moonbitstack/moonfly",
+  "moonbitstack/moonfly/aero",
+  "moonbitstack/moonfly/guidance",
+  "moonbitstack/moonfly/mixer",
+  "moonbitstack/moonfly/vehicle",
+  "moonbitstack/moonmcl/linear",
+}
+
+supported_targets = "js"
+
+options(
+  link: { "js": { "format": "esm" } },
+)
+
+pkgtype(kind: "foreign_library")
