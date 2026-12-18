@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>moonfly — Chase the open sky</title>
+<meta name="description" content="Six-degree-of-freedom flight dynamics, atmosphere, control allocation and guidance in pure MoonBit.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20120%20120'%3E%3Cstyle%3E%40media(prefers-color-scheme:dark)%7B.m%7Bfill:%23f3eee2%7D.s%7Bfill:%23f0a35e%7D%7D%3C/style%3E%3Cpath%20class='m'%20d='M89.12%2050.60C89.20%2051.37%2089.86%2053.57%2090.12%2055.05C90.38%2056.53%2090.56%2058.02%2090.65%2059.50C90.74%2060.98%2090.74%2062.47%2090.65%2063.94C90.55%2065.41%2090.37%2066.87%2090.10%2068.31C89.83%2069.74%2089.47%2071.16%2089.03%2072.54C88.59%2073.92%2088.06%2075.28%2087.45%2076.58C86.85%2077.88%2086.16%2079.15%2085.40%2080.37C84.65%2081.58%2083.81%2082.74%2082.91%2083.84C82.02%2084.94%2081.05%2085.99%2080.03%2086.96C79.01%2087.94%2077.92%2088.85%2076.80%2089.68C75.67%2090.52%2074.49%2091.29%2073.27%2091.97C72.06%2092.65%2070.80%2093.26%2069.51%2093.79C68.23%2094.32%2066.91%2094.76%2065.57%2095.12C64.24%2095.48%2062.88%2095.76%2061.52%2095.95C60.16%2096.14%2058.78%2096.25%2057.41%2096.27C56.04%2096.29%2054.66%2096.23%2053.31%2096.08C51.95%2095.93%2050.60%2095.70%2049.27%2095.38C47.95%2095.07%2046.64%2094.67%2045.37%2094.19C44.10%2093.72%2042.85%2093.16%2041.65%2092.54C40.45%2091.91%2039.28%2091.20%2038.17%2090.43C37.06%2089.67%2035.99%2088.82%2034.98%2087.92C33.98%2087.02%2033.02%2086.06%2032.13%2085.04C31.25%2084.02%2030.42%2082.95%2029.67%2081.83C28.91%2080.71%2028.22%2079.54%2027.61%2078.34C27.01%2077.14%2026.47%2075.89%2026.02%2074.62C25.56%2073.35%2025.18%2072.04%2024.89%2070.73C24.60%2069.41%2024.39%2068.06%2024.26%2066.72C24.14%2065.38%2024.10%2064.01%2024.14%2062.66C24.18%2061.31%2024.31%2059.96%2024.53%2058.62C24.74%2057.28%2025.04%2055.95%2025.42%2054.65C25.79%2053.35%2026.26%2052.06%2026.80%2050.81C27.34%2049.57%2027.96%2048.35%2028.65%2047.18C29.34%2046.00%2030.12%2044.87%2030.95%2043.79C31.79%2042.71%2032.70%2041.68%2033.66%2040.71C34.63%2039.74%2035.67%2038.83%2036.75%2037.98C37.83%2037.14%2038.98%2036.36%2040.16%2035.66C41.35%2034.96%2042.58%2034.33%2043.85%2033.78C45.12%2033.23%2046.43%2032.75%2047.76%2032.36C49.09%2031.98%2050.40%2031.67%2051.83%2031.45C53.26%2031.23%2054.78%2031.26%2056.35%2031.03C57.93%2030.80%2059.69%2030.40%2061.26%2030.06C62.83%2029.72%2064.32%2029.38%2065.79%2029.01C67.26%2028.65%2068.69%2028.28%2070.08%2027.89C71.47%2027.50%2072.82%2027.10%2074.15%2026.68C75.47%2026.27%2076.76%2025.84%2078.02%2025.41C79.28%2024.97%2080.51%2024.53%2081.71%2024.07C82.92%2023.61%2084.10%2023.15%2085.26%2022.67C86.42%2022.20%2087.55%2021.72%2088.67%2021.23C89.79%2020.74%2090.89%2020.24%2091.98%2019.73C93.07%2019.23%2094.14%2018.72%2095.20%2018.20C96.27%2017.68%2097.32%2017.16%2098.36%2016.63C99.41%2016.10%20100.45%2015.56%20101.49%2015.02C102.54%2014.49%20103.57%2013.94%20104.61%2013.39C105.65%2012.84%20106.69%2012.29%20107.74%2011.73C108.79%2011.17%20109.85%2010.61%20110.91%2010.03C111.97%209.45%20113.60%208.59%20114.11%208.25C114.63%207.91%20114.02%208.04%20114.00%208.00C113.98%207.96%20114.02%208.04%20114.00%208.00C113.98%207.96%20114.48%207.59%20113.89%207.75C113.29%207.91%20111.56%208.55%20110.43%208.97C109.29%209.38%20108.18%209.82%20107.07%2010.26C105.96%2010.69%20104.86%2011.12%20103.77%2011.56C102.68%2011.99%20101.59%2012.42%20100.51%2012.85C99.42%2013.28%2098.34%2013.71%2097.25%2014.13C96.17%2014.55%2095.08%2014.97%2093.99%2015.38C92.89%2015.79%2091.80%2016.20%2090.69%2016.60C89.58%2017.00%2088.46%2017.39%2087.33%2017.77C86.20%2018.16%2085.05%2018.54%2083.89%2018.90C82.73%2019.27%2081.55%2019.63%2080.35%2019.98C79.15%2020.33%2077.93%2020.66%2076.68%2020.99C75.43%2021.32%2074.16%2021.64%2072.85%2021.94C71.55%2022.25%2070.22%2022.54%2068.85%2022.82C67.48%2023.10%2066.09%2023.37%2064.65%2023.63C63.21%2023.88%2061.72%2024.12%2060.22%2024.35C58.72%2024.57%2057.18%2024.84%2055.65%2024.97C54.11%2025.10%2052.61%2024.97%2051.02%2025.13C49.43%2025.30%2047.71%2025.58%2046.09%2025.96C44.47%2026.34%2042.86%2026.83%2041.29%2027.42C39.73%2028.01%2038.19%2028.70%2036.71%2029.49C35.23%2030.28%2033.79%2031.17%2032.42%2032.14C31.06%2033.11%2029.74%2034.18%2028.50%2035.33C27.27%2036.47%2026.09%2037.70%2025.02%2039.00C23.94%2040.29%2022.93%2041.67%2022.02%2043.10C21.12%2044.52%2020.30%2046.02%2019.58%2047.56C18.87%2049.09%2018.24%2050.68%2017.73%2052.30C17.22%2053.92%2016.80%2055.58%2016.50%2057.25C16.20%2058.92%2016.01%2060.62%2015.92%2062.32C15.84%2064.02%2015.86%2065.73%2016.00%2067.43C16.13%2069.12%2016.38%2070.83%2016.73%2072.49C17.09%2074.15%2017.55%2075.81%2018.11%2077.42C18.68%2079.02%2019.35%2080.60%2020.12%2082.12C20.89%2083.64%2021.76%2085.13%2022.71%2086.54C23.67%2087.94%2024.73%2089.30%2025.86%2090.57C26.99%2091.85%2028.21%2093.05%2029.50%2094.17C30.78%2095.28%2032.15%2096.32%2033.57%2097.26C34.99%2098.19%2036.48%2099.04%2038.00%2099.79C39.53%20100.53%2041.11%20101.18%2042.72%20101.72C44.32%20102.26%2045.98%20102.69%2047.64%20103.02C49.29%20103.34%2050.99%20103.56%2052.67%20103.67C54.35%20103.77%2056.05%20103.77%2057.73%20103.66C59.41%20103.55%2061.09%20103.32%2062.74%20103.00C64.38%20102.67%2066.01%20102.23%2067.60%20101.69C69.18%20101.16%2070.74%20100.51%2072.23%2099.78C73.72%2099.04%2075.18%2098.21%2076.56%2097.29C77.94%2096.37%2079.27%2095.35%2080.51%2094.27C81.76%2093.19%2082.94%2092.01%2084.02%2090.78C85.11%2089.55%2086.12%2088.24%2087.04%2086.88C87.95%2085.53%2088.78%2084.11%2089.51%2082.65C90.24%2081.20%2090.87%2079.69%2091.40%2078.16C91.93%2076.63%2092.35%2075.06%2092.68%2073.49C93.00%2071.91%2093.22%2070.31%2093.33%2068.72C93.44%2067.12%2093.45%2065.52%2093.35%2063.93C93.26%2062.35%2093.05%2060.77%2092.75%2059.23C92.44%2057.68%2092.04%2056.15%2091.52%2054.68C91.00%2053.21%2090.04%2051.11%2089.64%2050.43C89.24%2049.75%2089.04%2049.83%2089.12%2050.60Z'%20fill='%2312222e'/%3E%3Ccircle%20class='s'%20cx='108'%20cy='30'%20r='4.6'%20fill='%23dd9a52'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;500;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IBM+Plex+Mono:wght@400;500&family=Italiana&family=Jost:wght@200;300;400;500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-zh="跳到正文">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="brand" href="index.html" aria-label="moonfly home">
+    <span class="brand-mark" data-logo><svg viewBox="0 0 120 120" aria-hidden="true"><path class="mark" d="M89.12 50.60C89.20 51.37 89.86 53.57 90.12 55.05C90.38 56.53 90.56 58.02 90.65 59.50C90.74 60.98 90.74 62.47 90.65 63.94C90.55 65.41 90.37 66.87 90.10 68.31C89.83 69.74 89.47 71.16 89.03 72.54C88.59 73.92 88.06 75.28 87.45 76.58C86.85 77.88 86.16 79.15 85.40 80.37C84.65 81.58 83.81 82.74 82.91 83.84C82.02 84.94 81.05 85.99 80.03 86.96C79.01 87.94 77.92 88.85 76.80 89.68C75.67 90.52 74.49 91.29 73.27 91.97C72.06 92.65 70.80 93.26 69.51 93.79C68.23 94.32 66.91 94.76 65.57 95.12C64.24 95.48 62.88 95.76 61.52 95.95C60.16 96.14 58.78 96.25 57.41 96.27C56.04 96.29 54.66 96.23 53.31 96.08C51.95 95.93 50.60 95.70 49.27 95.38C47.95 95.07 46.64 94.67 45.37 94.19C44.10 93.72 42.85 93.16 41.65 92.54C40.45 91.91 39.28 91.20 38.17 90.43C37.06 89.67 35.99 88.82 34.98 87.92C33.98 87.02 33.02 86.06 32.13 85.04C31.25 84.02 30.42 82.95 29.67 81.83C28.91 80.71 28.22 79.54 27.61 78.34C27.01 77.14 26.47 75.89 26.02 74.62C25.56 73.35 25.18 72.04 24.89 70.73C24.60 69.41 24.39 68.06 24.26 66.72C24.14 65.38 24.10 64.01 24.14 62.66C24.18 61.31 24.31 59.96 24.53 58.62C24.74 57.28 25.04 55.95 25.42 54.65C25.79 53.35 26.26 52.06 26.80 50.81C27.34 49.57 27.96 48.35 28.65 47.18C29.34 46.00 30.12 44.87 30.95 43.79C31.79 42.71 32.70 41.68 33.66 40.71C34.63 39.74 35.67 38.83 36.75 37.98C37.83 37.14 38.98 36.36 40.16 35.66C41.35 34.96 42.58 34.33 43.85 33.78C45.12 33.23 46.43 32.75 47.76 32.36C49.09 31.98 50.40 31.67 51.83 31.45C53.26 31.23 54.78 31.26 56.35 31.03C57.93 30.80 59.69 30.40 61.26 30.06C62.83 29.72 64.32 29.38 65.79 29.01C67.26 28.65 68.69 28.28 70.08 27.89C71.47 27.50 72.82 27.10 74.15 26.68C75.47 26.27 76.76 25.84 78.02 25.41C79.28 24.97 80.51 24.53 81.71 24.07C82.92 23.61 84.10 23.15 85.26 22.67C86.42 22.20 87.55 21.72 88.67 21.23C89.79 20.74 90.89 20.24 91.98 19.73C93.07 19.23 94.14 18.72 95.20 18.20C96.27 17.68 97.32 17.16 98.36 16.63C99.41 16.10 100.45 15.56 101.49 15.02C102.54 14.49 103.57 13.94 104.61 13.39C105.65 12.84 106.69 12.29 107.74 11.73C108.79 11.17 109.85 10.61 110.91 10.03C111.97 9.45 113.60 8.59 114.11 8.25C114.63 7.91 114.02 8.04 114.00 8.00C113.98 7.96 114.02 8.04 114.00 8.00C113.98 7.96 114.48 7.59 113.89 7.75C113.29 7.91 111.56 8.55 110.43 8.97C109.29 9.38 108.18 9.82 107.07 10.26C105.96 10.69 104.86 11.12 103.77 11.56C102.68 11.99 101.59 12.42 100.51 12.85C99.42 13.28 98.34 13.71 97.25 14.13C96.17 14.55 95.08 14.97 93.99 15.38C92.89 15.79 91.80 16.20 90.69 16.60C89.58 17.00 88.46 17.39 87.33 17.77C86.20 18.16 85.05 18.54 83.89 18.90C82.73 19.27 81.55 19.63 80.35 19.98C79.15 20.33 77.93 20.66 76.68 20.99C75.43 21.32 74.16 21.64 72.85 21.94C71.55 22.25 70.22 22.54 68.85 22.82C67.48 23.10 66.09 23.37 64.65 23.63C63.21 23.88 61.72 24.12 60.22 24.35C58.72 24.57 57.18 24.84 55.65 24.97C54.11 25.10 52.61 24.97 51.02 25.13C49.43 25.30 47.71 25.58 46.09 25.96C44.47 26.34 42.86 26.83 41.29 27.42C39.73 28.01 38.19 28.70 36.71 29.49C35.23 30.28 33.79 31.17 32.42 32.14C31.06 33.11 29.74 34.18 28.50 35.33C27.27 36.47 26.09 37.70 25.02 39.00C23.94 40.29 22.93 41.67 22.02 43.10C21.12 44.52 20.30 46.02 19.58 47.56C18.87 49.09 18.24 50.68 17.73 52.30C17.22 53.92 16.80 55.58 16.50 57.25C16.20 58.92 16.01 60.62 15.92 62.32C15.84 64.02 15.86 65.73 16.00 67.43C16.13 69.12 16.38 70.83 16.73 72.49C17.09 74.15 17.55 75.81 18.11 77.42C18.68 79.02 19.35 80.60 20.12 82.12C20.89 83.64 21.76 85.13 22.71 86.54C23.67 87.94 24.73 89.30 25.86 90.57C26.99 91.85 28.21 93.05 29.50 94.17C30.78 95.28 32.15 96.32 33.57 97.26C34.99 98.19 36.48 99.04 38.00 99.79C39.53 100.53 41.11 101.18 42.72 101.72C44.32 102.26 45.98 102.69 47.64 103.02C49.29 103.34 50.99 103.56 52.67 103.67C54.35 103.77 56.05 103.77 57.73 103.66C59.41 103.55 61.09 103.32 62.74 103.00C64.38 102.67 66.01 102.23 67.60 101.69C69.18 101.16 70.74 100.51 72.23 99.78C73.72 99.04 75.18 98.21 76.56 97.29C77.94 96.37 79.27 95.35 80.51 94.27C81.76 93.19 82.94 92.01 84.02 90.78C85.11 89.55 86.12 88.24 87.04 86.88C87.95 85.53 88.78 84.11 89.51 82.65C90.24 81.20 90.87 79.69 91.40 78.16C91.93 76.63 92.35 75.06 92.68 73.49C93.00 71.91 93.22 70.31 93.33 68.72C93.44 67.12 93.45 65.52 93.35 63.93C93.26 62.35 93.05 60.77 92.75 59.23C92.44 57.68 92.04 56.15 91.52 54.68C91.00 53.21 90.04 51.11 89.64 50.43C89.24 49.75 89.04 49.83 89.12 50.60Z"/><circle class="sun" cx="108" cy="30" r="4.6"/></svg></span>
+    <span><b>moon<i>fly</i></b><small>MoonBit flight dynamics</small></span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#openness" data-zh="开阔">Openness</a>
+    <a href="#ascent" data-zh="爬升">Ascent</a>
+    <a href="#packages" data-zh="六个包">Packages</a>
+    <a href="#airframe" data-zh="图纸">Airframe</a>
+    <a href="#mixer" data-zh="分配">Mixer</a>
+    <a href="#studio" data-zh="棚拍">Studio</a>
+    <a href="#log" data-zh="飞行日志">Flight log</a>
+    <a href="guide.html" data-zh="指南">Guide</a>
+    <a href="api.html" data-zh="API">API</a>
+    <a href="lab.html" data-zh="实验室">Lab</a>
+  </nav>
+  <div class="nav-tools">
+    <button class="tool-btn" id="langBtn" type="button" aria-label="Switch language" title="Switch language"><span class="lang-label">中文</span></button>
+    <button class="tool-btn" id="themeBtn" type="button" aria-label="Theme" aria-expanded="false" aria-controls="themeMenu" title="Theme">
+      <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+      <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z"/></svg>
+    </button>
+    <a class="nav-gh" href="https://github.com/moonbitstack/moonfly" target="_blank" rel="noopener" aria-label="GitHub repository">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.1-.76.41-1.27.74-1.56-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.42.36.79 1.08.79 2.18v3.23c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+      <span>GitHub</span>
+    </a>
+    <div class="theme-menu" id="themeMenu" hidden>
+      <h4 data-zh="外观模式">Appearance</h4>
+      <label class="theme-opt"><input type="radio" name="theme-mode" value="system" checked><span><b data-zh="跟随系统">System</b><span data-zh="首次访问默认，跟随系统深浅色">Follows the operating system (default)</span></span></label>
+      <label class="theme-opt"><input type="radio" name="theme-mode" value="light"><span><b data-zh="白昼 · Open Sky">Open Sky — light</b><span data-zh="日光纸面与开阔天空">Daylight paper and open sky</span></span></label>
+      <label class="theme-opt"><input type="radio" name="theme-mode" value="dark"><span><b data-zh="暗夜 · Golden Hour">Golden Hour — dark</b><span data-zh="暮色天空与暖金强调">Dusk palette and amber accents</span></span></label>
+      <label class="theme-opt"><input type="radio" name="theme-mode" value="scheduled"><span><b data-zh="定时切换">Scheduled</b><span data-zh="所选时区 07:00–19:00 为白昼，其余为暗夜">Light 07:00–19:00 in the chosen zone, dark otherwise</span></span></label>
+      <div class="tz-row">
+        <label for="tzSelect" data-zh="时区（IANA）">Time zone (IANA)</label>
+        <select class="tz-select" id="tzSelect" aria-label="IANA time zone"></select>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<!-- ================================================ HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg" id="heroBg">
+    <img class="only-light" src="assets/sky-open.jpg" alt="Open sky above a sea of clouds at high altitude">
+    <img class="only-dark" src="assets/sky-dusk.jpg" alt="Vast dusk sky at golden hour over an open horizon">
+  </div>
+  <div class="hero-shade"></div>
+  <svg class="flight-path" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path class="dash" d="M-40 620 C 260 560, 420 430, 700 420 C 980 410, 1140 300, 1480 236" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1"/>
+    <g transform="translate(1066 332) rotate(-14)" fill="rgba(255,255,255,.9)">
+      <path d="M0 0 L18 -3 L22 0 L18 3 Z"/>
+      <path d="M6 -2 L10 -11 L12 -11 L11 -2 Z"/>
+      <path d="M6 2 L10 11 L12 11 L11 2 Z"/>
+    </g>
+  </svg>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="kicker">MoonBitStack &nbsp;/&nbsp; moonfly</p>
+      <h1>Chase the<br><em>open</em> sky.</h1>
+      <p class="hero-sub" data-zh="标准大气、气动、控制分配与制导，面向一切离地飞行的载体。六个 MoonBit 包，把模型从第一米带到平流层边缘。">Atmosphere, aerodynamics, allocation and guidance for everything that leaves the ground. <b>Six MoonBit packages</b> carry a model from the first metre to the edge of the stratosphere.</p>
+      <div class="hero-cta">
+        <a class="link-arrow" href="#ascent"><span data-zh="开始爬升">Start the climb</span> <span aria-hidden="true">&#8594;</span></a>
+        <a class="link-arrow quiet" href="#packages" data-zh="浏览六个包">Explore the packages</a>
+      </div>
+    </div>
+    <div class="hero-meta">
+      <span class="left"><i class="scroll-dash" aria-hidden="true"></i><span data-zh="滚动开始爬升">Scroll to climb</span></span>
+      <span class="right" data-zh="海平面 · 288.15 K · 101 325 Pa&#10;开阔天空，完整建模">Sea level &nbsp;·&nbsp; 288.15 K &nbsp;·&nbsp; 101 325 Pa<br>Open sky, fully modelled</span>
+    </div>
+  </div>
+  <div class="hero-bottom-fade"></div>
+</section>
+
+<!-- ================================================ MANIFESTO -->
+<section class="manifesto section-pad" id="openness">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow"><span data-zh="01 — 以开阔为规格">01 &nbsp;— Openness as a specification</span></p>
+      <h2 class="statement">The sky does not care how confident you are. It only answers to the <em>numbers.</em></h2>
+    </div>
+    <div class="cols reveal">
+      <p data-zh="开阔天空是最古老的试飞场。每一次爬升都从一组密度、推力与必须指向正确的矢量开始。moonfly 把这些写成小而可组合的模型——一柱标准大气、一条旋翼曲线、四只电机与一个四元数——然后交给你去飞。"><b>Open air is the oldest test range there is.</b> Every climb begins with a density, a thrust and a vector that has to point the right way. moonfly sets those down as small, composable models you can hold in your hand — an ISA column of air, a rotor curve, four motors and a quaternion — and then lets you fly them.</p>
+      <p data-zh="所有部件共享同一份契约，于是四旋翼与探空火箭在控制回路里看起来一模一样。真正关键的边界由证明器裁定，而不是靠假设。其余的，就是开阔天空。">Everything shares one contract, so a quadrotor and a rocket look the same to the control loop. The hard edges are proved, not assumed. The rest is open sky.</p>
+    </div>
+    <div class="figures reveal">
+      <div class="fig"><b>1.225</b><span data-zh="kg/m³，海平面">kg/m³ at sea level</span></div>
+      <div class="fig"><b>20 km</b><span data-zh="大气模型上界">atmosphere ceiling</span></div>
+      <div class="fig"><b>5 laws</b><span data-zh="经证明器裁定">discharged by proof</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================ ASCENT -->
+<section class="climb" id="ascent">
+  <div class="climb-bg">
+    <img class="only-light" src="assets/sky-open.jpg" alt="" aria-hidden="true">
+    <img class="only-dark" src="assets/sky-dusk.jpg" alt="" aria-hidden="true">
+  </div>
+  <div class="climb-tint" id="climbTint"></div>
+  <div class="climb-in">
+    <div class="reveal">
+      <p class="eyebrow"><span data-zh="02 — 一柱空气">02 &nbsp;— One column of air</span></p>
+      <h2>From haze to the<br><em>edge of space.</em></h2>
+      <p class="climb-copy" data-zh="一次调用返回整柱空气：温度、气压、密度与声速遵循标准大气，覆盖 0 至 20 km，并跨过 11 km 的对流层顶。拖动这条线，看天空如何变薄。"><b>One call returns the air.</b> Temperature, pressure, density and speed of sound follow the standard atmosphere from the surface to 20 km, across the tropopause at 11 km. Drag the line and watch the sky thin out.</p>
+    </div>
+    <div class="reveal">
+      <div class="climb-read">
+        <div class="alt"><b id="altBig">0</b><span data-zh="米（海拔）">metres above sea level</span></div>
+        <div class="rd"><span data-zh="温度">Temperature</span><b id="rdT">288.15 K</b></div>
+        <div class="rd"><span data-zh="气压">Pressure</span><b id="rdP">101 325 Pa</b></div>
+        <div class="rd"><span data-zh="密度">Density</span><b id="rdR">1.2250 kg/m³</b></div>
+        <div class="rd"><span data-zh="声速">Sound speed</span><b id="rdA">340.3 m/s</b></div>
+      </div>
+      <div class="climb-ctl">
+        <input id="altSlider" type="range" min="0" max="20000" step="100" value="0" aria-label="Altitude in metres">
+        <div class="ticks"><span>0 m</span><span>5 km</span><span data-zh="11 km 对流层顶">11 km &nbsp;tropopause</span><span>15 km</span><span>20 km</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================ PACKAGES -->
+<section class="packages section-pad" id="packages">
+  <div class="wrap">
+    <div class="sec-top reveal">
+      <div>
+        <p class="eyebrow"><span data-zh="03 — 机翼之下的全部">03 &nbsp;— The airframe in code</span></p>
+        <h2>Everything below<br>the <em>wing.</em></h2>
+      </div>
+      <p class="lead" style="max-width:26rem" data-zh="六个包，一套词汇。每个包只把一件事做好，然后把结果交给下一个。">Six packages, one vocabulary. Each one does a single job well and hands the result to the next.</p>
+    </div>
+    <div class="pkg-list">
+      <article class="pkg reveal">
+        <span class="no">01</span>
+        <h3 class="name">aero<small data-zh="大气 · 极曲线 · 旋翼">atmosphere · polar · rotor</small></h3>
+        <p data-zh="一柱标准空气、两个力系数、一只旋翼。ISA 在 20 km 内给出温度、气压、密度与声速；线性升力曲线配抛物诱导阻力；旋翼推力与扭矩随高度变薄。"><b>A column of standard air, two force coefficients, one rotor.</b> ISA temperature, pressure, density and sound speed through 20 km; a linear lift curve with parabolic induced drag; rotor thrust and torque that thin out with altitude.</p>
+        <span class="tag">rho(0) = 1.225 kg/m³</span>
+      </article>
+      <article class="pkg reveal">
+        <span class="no">02</span>
+        <h3 class="name">mixer<small data-zh="控制分配">allocation</small></h3>
+        <p data-zh="推力与力矩变成四条电机指令。Quad-X 的 45° 机臂几何，每一路油门在正向力矩被报告之前就钳位到 [0, 1]；固定翼舵面遵守同样纪律。"><b>Thrust and torque become four motor commands.</b> Quad-X geometry on 45° arms, each throttle clamped to [0, 1] before the forward wrench is ever reported. Fixed-wing surfaces share the same clamped discipline.</p>
+        <span class="tag">4 motors · 0.25 m arms</span>
+      </article>
+      <article class="pkg reveal">
+        <span class="no">03</span>
+        <h3 class="name">vehicle<small data-zh="六自由度刚体模型">six-degree-of-freedom plants</small></h3>
+        <p data-zh="一架服从牛顿定律的四旋翼与一枚探空火箭。ENU 坐标系下 13 个状态，四元数姿态配 RK4 积分；火箭燃烧到干重、承受 ISA 阻力并滑行至最高点。"><b>A quadrotor and a sounding rocket that obey Newton.</b> Thirteen states in an ENU frame with quaternion attitude and RK4 integration; a vertical rocket that burns to dry mass, feels ISA drag and coasts to apogee.</p>
+        <span class="tag">13 states · dt 0.01 s</span>
+      </article>
+      <article class="pkg reveal">
+        <span class="no">04</span>
+        <h3 class="name">guidance<small data-zh="控制律">control laws</small></h3>
+        <p data-zh="姿态、总能量与横向航迹。四元数 PD 控制器输出限幅的机体力矩；TECS 把能量误差分给油门与俯仰；L1 把偏航角转换成侧向加速度。"><b>Attitude, total energy and lateral track.</b> A quaternion PD controller returns clamped body torques. TECS splits energy error between throttle and pitch. L1 guidance turns cross-track angle into lateral acceleration.</p>
+        <span class="tag">kp 6.0 · kd 1.8 · L1 18 s</span>
+      </article>
+      <article class="pkg reveal">
+        <span class="no">05</span>
+        <h3 class="name">laws<small data-zh="已证不变量">proved invariants</small></h3>
+        <p data-zh="五条由求解器签字确认的命题：温度直减单调、混控推力总和精确、油门有界、滑翔能量非负、四元数符号规范——每次推送都会被重新检查。"><b>Five statements the solver signs off on.</b> Monotone lapse, exact mixer thrust sum, bounded throttles, non-negative glide energy and a canonical quaternion sign — checked on every push.</p>
+        <span class="tag">5 / 5 proved</span>
+      </article>
+      <article class="pkg reveal">
+        <span class="no">06</span>
+        <h3 class="name">moonfly<small data-zh="根入口">root facade</small></h3>
+        <p data-zh="一次导入覆盖整个回路。ISA、悬停推力以及面向任意模型与控制器的契约级步进，覆盖 wasm、wasm-gc、js 与 native。"><b>One import for the whole loop.</b> ISA, hover thrust and contract-level stepping for any model or controller, across wasm, wasm-gc, js and native.</p>
+        <span class="tag">4 targets · 1 import</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================ AIRFRAME / CAD -->
+<section class="airframe section-pad" id="airframe">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow"><span data-zh="04 — 机体图纸">04 &nbsp;— Airframe, drawing plate</span></p>
+        <h2>Drawn to<br><em>tolerance.</em></h2>
+      </div>
+      <p class="sec-note" data-zh="参考四旋翼的正投影与剖面：45° 布局的 0.25 m 机臂、0.850 m 全展、32 N 推力上限。实体几何、尺寸链与中心线，都对应库里真实存在的默认参数。">Plan and section of the reference Quad-X: 0.25 m arms on 45°, 0.850 m span, 32 N thrust ceiling. Geometry, dimensions and centerlines map straight onto the library defaults.</p>
+    </div>
+    <div class="cad-frame plate-dark reveal">
+      <div class="cad-bar" role="tablist" aria-label="Drawing view">
+        <button class="cad-tab" role="tab" aria-selected="true" data-view="plan" data-zh="正投影视图">Plan view</button>
+        <button class="cad-tab" role="tab" aria-selected="false" data-view="section" data-zh="剖面 A–A">Section A–A</button>
+        <span class="cad-scale">SCALE 1:2.5 · THIRD ANGLE</span>
+      </div>
+      <div class="cad-canvas">
+        <svg id="cadSvg" viewBox="0 0 900 620" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Technical drawing of the Quad-X airframe">
+<defs>
+              <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(232,238,241,.5)" stroke-width="1"/>
+              </pattern>
+              <marker id="arrC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+                <path d="M0 0L10 5L0 10z" fill="#58c4e6"/>
+              </marker>
+              <marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0L10 5L0 10z" fill="#ff6a2b"/>
+              </marker>
+            </defs>
+
+            <!-- ============ PLAN VIEW ============ -->
+            <g id="viewPlan" stroke-linecap="round" stroke-linejoin="round">
+              <!-- title labels -->
+              <g font-family="IBM Plex Mono, monospace" font-size="13" fill="#5f6c74" letter-spacing="1.5">
+                <text x="24" y="34">PLAN VIEW — ROTOR LAYOUT</text>
+                <text x="876" y="34" text-anchor="end">DWG MFLY-6DOF-01 · SHEET 1/4</text>
+              </g>
+              <!-- centerlines -->
+              <g stroke="#e0665a" stroke-width="1" stroke-dasharray="14 5 2 5" opacity=".75">
+                <line x1="430" y1="80" x2="430" y2="540"/>
+                <line x1="170" y1="330" x2="690" y2="330"/>
+              </g>
+              <!-- frame plate -->
+              <rect x="358" y="238" width="144" height="184" rx="16" fill="rgba(232,238,241,.04)" stroke="#e8eef1" stroke-width="1.6"/>
+              <rect x="372" y="252" width="116" height="156" rx="9" fill="none" stroke="rgba(232,238,241,.34)" stroke-width="1"/>
+              <circle cx="430" cy="284" r="17" fill="none" stroke="#e8eef1" stroke-width="1.4"/>
+              <circle cx="430" cy="284" r="7" fill="none" stroke="rgba(232,238,241,.5)" stroke-width="1"/>
+              <rect x="392" y="336" width="76" height="42" fill="none" stroke="#e8eef1" stroke-width="1.3"/>
+              <g stroke="rgba(232,238,241,.4)" stroke-width="1">
+                <line x1="392" y1="350" x2="468" y2="350"/><line x1="392" y1="364" x2="468" y2="364"/>
+              </g>
+              <!-- arms -->
+              <g stroke="#dfe7ea" stroke-width="7">
+                <line x1="430" y1="330" x2="534" y2="226"/>
+                <line x1="430" y1="330" x2="326" y2="434"/>
+                <line x1="430" y1="330" x2="326" y2="226"/>
+                <line x1="430" y1="330" x2="534" y2="434"/>
+              </g>
+              <g stroke="#0f1418" stroke-width="2.4">
+                <line x1="430" y1="330" x2="534" y2="226"/>
+                <line x1="430" y1="330" x2="326" y2="434"/>
+                <line x1="430" y1="330" x2="326" y2="226"/>
+                <line x1="430" y1="330" x2="534" y2="434"/>
+              </g>
+              <!-- prop discs -->
+              <g fill="none" stroke="rgba(232,238,241,.32)" stroke-width="1.1" stroke-dasharray="3 5">
+                <circle cx="534" cy="226" r="72"/><circle cx="326" cy="226" r="72"/>
+                <circle cx="326" cy="434" r="72"/><circle cx="534" cy="434" r="72"/>
+              </g>
+              <!-- rotor swirl arrows -->
+              <g fill="none" stroke="#ff6a2b" stroke-width="1.7" marker-end="url(#arrO)">
+                <path d="M504 168 A 70 70 0 0 1 572 159"/>
+                <path d="M358 293 A 70 70 0 0 0 287 270"/>
+                <path d="M287 390 A 70 70 0 0 1 356 499"/>
+                <path d="M592 498 A 70 70 0 0 0 577 405" transform="translate(-98 -64)"/>
+              </g>
+              <!-- hubs -->
+              <g fill="#0f1418" stroke="#e8eef1" stroke-width="1.8">
+                <circle cx="534" cy="226" r="15"/><circle cx="326" cy="226" r="15"/>
+                <circle cx="326" cy="434" r="15"/><circle cx="534" cy="434" r="15"/>
+              </g>
+              <g fill="none" stroke="rgba(232,238,241,.6)" stroke-width="1">
+                <circle cx="534" cy="226" r="6"/><circle cx="326" cy="226" r="6"/>
+                <circle cx="326" cy="434" r="6"/><circle cx="534" cy="434" r="6"/>
+              </g>
+              <!-- motor labels -->
+              <g font-family="IBM Plex Mono, monospace" font-size="13" fill="#e8eef1" text-anchor="middle">
+                <text x="534" y="146" fill="#ff8b57">M0 · FR</text>
+                <text x="326" y="146" fill="#ff8b57">M2 · FL</text>
+                <text x="326" y="516" fill="#ff8b57">M1 · RL</text>
+                <text x="534" y="516" fill="#ff8b57">M3 · RR</text>
+              </g>
+              <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#5f6c74" text-anchor="middle">
+                <text x="534" y="160">CCW</text><text x="326" y="160">CW</text>
+                <text x="326" y="530">CCW</text><text x="534" y="530">CW</text>
+              </g>
+              <!-- balloon callouts -->
+              <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#e8eef1">
+                <g stroke="rgba(232,238,241,.5)" stroke-width="1" fill="none">
+                  <polyline points="616,206 660,162 700,162"/>
+                  <polyline points="244,206 200,162 160,162"/>
+                  <polyline points="244,454 200,498 160,498"/>
+                  <polyline points="616,454 660,498 700,498"/>
+                </g>
+                <g fill="#0f1418" stroke="#e8eef1" stroke-width="1.2">
+                  <circle cx="712" cy="162" r="13"/><circle cx="148" cy="162" r="13"/>
+                  <circle cx="148" cy="498" r="13"/><circle cx="712" cy="498" r="13"/>
+                </g>
+                <text x="712" y="166" text-anchor="middle">4</text><text x="148" y="166" text-anchor="middle">4</text>
+                <text x="148" y="502" text-anchor="middle">4</text><text x="712" y="502" text-anchor="middle">4</text>
+                <text x="732" y="158" font-size="10.5" fill="#95a3ab">PROP</text>
+                <text x="106" y="158" font-size="10.5" fill="#95a3ab" text-anchor="end">ARM</text>
+                <text x="106" y="494" font-size="10.5" fill="#95a3ab" text-anchor="end">MOTOR</text>
+                <text x="732" y="494" font-size="10.5" fill="#95a3ab">PLATE</text>
+              </g>
+              <!-- overall span dimension -->
+              <g stroke="#58c4e6" stroke-width="1">
+                <line x1="254" y1="452" x2="254" y2="580"/>
+                <line x1="606" y1="452" x2="606" y2="580"/>
+                <line x1="262" y1="566" x2="598" y2="566" marker-start="url(#arrC)" marker-end="url(#arrC)"/>
+              </g>
+              <rect x="376" y="555" width="108" height="22" fill="#0a0d10"/>
+              <text x="430" y="571" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#58c4e6">0.850 SPAN</text>
+              <!-- arm dimension (rotated) -->
+              <g transform="translate(494 300) rotate(-45)" stroke="#58c4e6" stroke-width="1">
+                <line x1="0" y1="-30" x2="0" y2="0"/>
+                <line x1="150" y1="-30" x2="150" y2="0"/>
+                <line x1="4" y1="-18" x2="146" y2="-18" marker-start="url(#arrC)" marker-end="url(#arrC)"/>
+              </g>
+              <g transform="translate(558 268) rotate(-45)" text-anchor="middle">
+                <rect x="-56" y="-10" width="112" height="20" fill="#0a0d10"/>
+                <text x="0" y="4" font-family="IBM Plex Mono, monospace" font-size="13" fill="#58c4e6">4× 0.250 ARM</text>
+              </g>
+              <!-- datum -->
+              <g fill="#e8eef1">
+                <path d="M430 62 L418 80 L442 80 Z" fill="none" stroke="#e8eef1" stroke-width="1.2"/>
+                <text x="430" y="54" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13">A</text>
+              </g>
+              <!-- notes -->
+              <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#5f6c74">
+                <text x="24" y="566">NOTES:</text>
+                <text x="24" y="582">1. ARM 0.250 TYP · 45° PATTERN</text>
+                <text x="24" y="598">2. MOTOR ORDER FR · RL · FL · RR</text>
+                <text x="876" y="598" text-anchor="end">THROTTLES CLAMPED [0,1]</text>
+              </g>
+            </g>
+
+            <!-- ============ SECTION A-A ============ -->
+            <g id="viewSection" style="display:none" stroke-linecap="round" stroke-linejoin="round">
+              <g font-family="IBM Plex Mono, monospace" font-size="13" fill="#5f6c74" letter-spacing="1.5">
+                <text x="24" y="34">SECTION A–A — AIRFRAME STACK</text>
+                <text x="876" y="34" text-anchor="end">DWG MFLY-6DOF-01 · SHEET 2/4</text>
+              </g>
+              <!-- ground line -->
+              <line x1="70" y1="540" x2="830" y2="540" stroke="rgba(232,238,241,.45)" stroke-width="1"/>
+              <g stroke="rgba(232,238,241,.22)" stroke-width="1">
+                <line x1="90" y1="540" x2="76" y2="556"/><line x1="150" y1="540" x2="136" y2="556"/>
+                <line x1="210" y1="540" x2="196" y2="556"/><line x1="270" y1="540" x2="256" y2="556"/>
+                <line x1="330" y1="540" x2="316" y2="556"/><line x1="390" y1="540" x2="376" y2="556"/>
+                <line x1="450" y1="540" x2="436" y2="556"/><line x1="510" y1="540" x2="496" y2="556"/>
+                <line x1="570" y1="540" x2="556" y2="556"/><line x1="630" y1="540" x2="616" y2="556"/>
+                <line x1="690" y1="540" x2="676" y2="556"/><line x1="750" y1="540" x2="736" y2="556"/>
+                <line x1="810" y1="540" x2="796" y2="556"/>
+              </g>
+              <!-- landing skids -->
+              <g fill="none" stroke="#e8eef1" stroke-width="2">
+                <path d="M250 518 V480 H342 M610 518 V480 H518"/>
+                <line x1="250" y1="518" x2="330" y2="518"/><line x1="530" y1="518" x2="610" y2="518"/>
+                <line x1="300" y1="480" x2="282" y2="518"/><line x1="560" y1="480" x2="578" y2="518"/>
+              </g>
+              <!-- lower plate (hatched) -->
+              <rect x="320" y="432" width="220" height="16" fill="url(#hatch)" stroke="#e8eef1" stroke-width="1.6"/>
+              <!-- standoffs -->
+              <g stroke="#e8eef1" stroke-width="1.4" fill="none">
+                <rect x="338" y="330" width="14" height="102"/><rect x="508" y="330" width="14" height="102"/>
+                <line x1="336" y1="346" x2="354" y2="346"/><line x1="336" y1="414" x2="354" y2="414"/>
+                <line x1="506" y1="346" x2="524" y2="346"/><line x1="506" y1="414" x2="524" y2="414"/>
+              </g>
+              <!-- battery -->
+              <rect x="374" y="356" width="112" height="62" fill="rgba(255,106,43,.1)" stroke="#ff6a2b" stroke-width="1.6"/>
+              <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#ff8b57">
+                <text x="430" y="384" text-anchor="middle">4S · 1.5 kg AUW</text>
+                <text x="430" y="399" text-anchor="middle">Ixx 0.029 · Izz 0.055</text>
+              </g>
+              <!-- upper plate (hatched) -->
+              <rect x="306" y="314" width="248" height="16" fill="url(#hatch)" stroke="#e8eef1" stroke-width="1.6"/>
+              <!-- flight controller -->
+              <rect x="386" y="278" width="88" height="36" fill="rgba(232,238,241,.07)" stroke="#e8eef1" stroke-width="1.4"/>
+              <text x="430" y="300" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#95a3ab">FCU</text>
+              <!-- motor + prop on left arm end -->
+              <g>
+                <rect x="262" y="296" width="44" height="18" fill="none" stroke="#e8eef1" stroke-width="1.4"/>
+                <rect x="268" y="256" width="32" height="40" fill="url(#hatch)" stroke="#e8eef1" stroke-width="1.5"/>
+                <line x1="284" y1="256" x2="284" y2="232" stroke="#e8eef1" stroke-width="2.4"/>
+                <rect x="196" y="226" width="176" height="6" rx="3" fill="#e8eef1"/>
+                <line x1="150" y1="229" x2="424" y2="229" stroke="rgba(232,238,241,.3)" stroke-width="1" stroke-dasharray="10 4 2 4"/>
+              </g>
+              <!-- mirror motor on right -->
+              <g opacity=".45">
+                <rect x="594" y="296" width="44" height="18" fill="none" stroke="#e8eef1" stroke-width="1.4"/>
+                <rect x="600" y="256" width="32" height="40" fill="url(#hatch)" stroke="#e8eef1" stroke-width="1.5"/>
+                <line x1="616" y1="256" x2="616" y2="232" stroke="#e8eef1" stroke-width="2.4"/>
+                <rect x="560" y="226" width="120" height="6" rx="3" fill="#e8eef1"/>
+              </g>
+              <!-- thrust arrow -->
+              <g stroke="#ff6a2b" stroke-width="1.8" fill="none" marker-end="url(#arrO)">
+                <path d="M430 540 C 430 500, 402 470, 402 380"/>
+                <path d="M470 246 L470 168"/>
+              </g>
+              <text x="486" y="180" font-family="IBM Plex Mono, monospace" font-size="13" fill="#ff8b57">THRUST N</text>
+              <!-- dimensions -->
+              <g stroke="#58c4e6" stroke-width="1">
+                <line x1="318" y1="330" x2="196" y2="330"/>
+                <line x1="318" y1="432" x2="196" y2="432"/>
+                <line x1="208" y1="326" x2="208" y2="436" marker-start="url(#arrC)" marker-end="url(#arrC)"/>
+              </g>
+              <rect x="158" y="370" width="96" height="20" fill="#0a0d10"/>
+              <text x="206" y="384" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#58c4e6">0.102 STACK</text>
+              <!-- notes -->
+              <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#5f6c74">
+                <text x="24" y="586">PLATES: CARBON · SECTION HATCH SHOWN · UNITS MM</text>
+                <text x="876" y="586" text-anchor="end">GROUND DATUM Z = 0</text>
+              </g>
+            </g>
+        </svg>
+      </div>
+      <div class="cad-foot">
+        <span>X <b id="curX">430</b> &nbsp; Y <b id="curY">330</b> &nbsp; mm</span>
+        <span data-zh="图层：几何 · 尺寸 · 中心线">LAYER: <b>GEOMETRY · DIMENSIONS · CENTERLINES</b></span>
+        <span>DWG MFLY-6DOF-01 · ISO 128</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================ MIXER CONSOLE -->
+<section class="mixer section-pad" id="mixer" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow"><span data-zh="05 — 分配控制台">05 &nbsp;— Allocation console</span></p>
+        <h2>Feed the<br><em>mixer.</em></h2>
+      </div>
+      <p class="sec-note" data-zh="Quad-X 默认参数：机臂 0.25 m，总推力 32 N，偏航系数 0.05。每一路油门在正向力矩被报告之前钳位到 [0, 1]。">Quad-X defaults: 0.25 m arms, 32 N total, yaw coefficient 0.05. Every throttle is clamped to [0, 1] before the wrench is reported.</p>
+    </div>
+    <div class="console plate-dark reveal">
+      <div class="console-top">
+        <span data-zh="单元 01 — 实时分配">UNIT 01 — LIVE ALLOCATION</span>
+        <span><b id="stTop">WITHIN ENVELOPE</b></span>
+      </div>
+      <div class="console-body">
+        <div class="console-in">
+          <div class="block-title"><span data-zh="指令向量">Command vector</span><b data-zh="实时输入">LIVE INPUT</b></div>
+          <div class="ctl"><label for="cT"><span data-zh="推力 N">Thrust N</span><output id="oT">12.0</output></label><input id="cT" type="range" min="0" max="32" step="0.5" value="12"></div>
+          <div class="ctl"><label for="cR"><span data-zh="滚转力矩 N·m">Roll torque N·m</span><output id="oR">+0.60</output></label><input id="cR" type="range" min="-3" max="3" step="0.05" value="0.6"></div>
+          <div class="ctl"><label for="cP"><span data-zh="俯仰力矩 N·m">Pitch torque N·m</span><output id="oP">-0.45</output></label><input id="cP" type="range" min="-3" max="3" step="0.05" value="-0.45"></div>
+          <div class="ctl"><label for="cY"><span data-zh="偏航力矩 N·m">Yaw torque N·m</span><output id="oY">+0.18</output></label><input id="cY" type="range" min="-1" max="1" step="0.02" value="0.18"></div>
+        </div>
+        <div class="console-out">
+          <div class="block-title"><span data-zh="归一化油门 — quad_x">Normalized throttle — quad_x</span><b id="stTag">IN ENVELOPE</b></div>
+          <div class="meter" id="r0"><label><b>M0</b> FR · CCW</label><div class="rail"><i id="v0"></i></div><output id="m0">0.000</output></div>
+          <div class="meter" id="r1"><label><b>M1</b> RL · CCW</label><div class="rail"><i id="v1"></i></div><output id="m1">0.000</output></div>
+          <div class="meter" id="r2"><label><b>M2</b> FL · CW</label><div class="rail"><i id="v2"></i></div><output id="m2">0.000</output></div>
+          <div class="meter" id="r3"><label><b>M3</b> RR · CW</label><div class="rail"><i id="v3"></i></div><output id="m3">0.000</output></div>
+          <div class="mixer-sum">
+            <span><span data-zh="推力合计">SUM THRUST</span> <b id="sumT">0.0 N</b> / 32.0 N</span>
+            <span class="st" id="stTxt">Every throttle inside [0, 1]</span>
+          </div>
+        </div>
+      </div>
+      <div class="mixer-foot" data-zh="由 moonfly/mixer 实时计算 · docs/engine/moonfly.js 为 MoonBit 编译产物">Computed live by <b>moonfly/mixer</b> · docs/engine/moonfly.js is compiled from MoonBit</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================ STUDIO RENDER -->
+<section class="studio grain" id="studio">
+  <div class="studio-stage">
+    <img src="assets/render-quad.jpg" alt="Studio render of a carbon-fiber quadcopter airframe in exploded view">
+  </div>
+  <div class="studio-shade"></div>
+  <div class="studio-callouts" aria-hidden="true">
+    <svg viewBox="0 0 1536 928" preserveAspectRatio="none">
+<g font-family="IBM Plex Mono, monospace" font-size="15" letter-spacing="1.6" fill="#f0f2f4">
+        <text x="400" y="88"><tspan fill="#ff5a1a">01</tspan><tspan dx="10">ROTOR MODEL</tspan></text>
+        <text x="400" y="110" font-size="12.5" fill="#9ba4ab" letter-spacing="0.8">k_t 1.2e-5 · k_q 2.0e-7</text>
+        <text x="1470" y="76" text-anchor="end"><tspan fill="#ff5a1a">02</tspan><tspan dx="10">MIXER</tspan></text>
+        <text x="1470" y="98" font-size="12.5" fill="#9ba4ab" letter-spacing="0.8" text-anchor="end">Quad-X · clamp [0, 1]</text>
+        <text x="420" y="822"><tspan fill="#ff5a1a">03</tspan><tspan dx="10">PLANT</tspan></text>
+        <text x="420" y="844" font-size="12.5" fill="#9ba4ab" letter-spacing="0.8">Quadrotor6DoF · 13 states</text>
+        <text x="1490" y="852" text-anchor="end"><tspan fill="#ff5a1a">04</tspan><tspan dx="10">GUIDANCE</tspan></text>
+        <text x="1490" y="874" font-size="12.5" fill="#9ba4ab" letter-spacing="0.8" text-anchor="end">quaternion PD · 2.0 N·m</text>
+      </g>
+      <line x1="404" y1="128" x2="546" y2="185"/>
+      <circle class="core" cx="556" cy="190" r="3.4"/>
+      <circle class="dot" cx="567" cy="196" r="12"/>
+      <line x1="1238" y1="104" x2="1094" y2="142"/>
+      <circle class="core" cx="1082" cy="147" r="3.4"/>
+      <circle class="dot" cx="1068" cy="154" r="12"/>
+      <line x1="432" y1="798" x2="602" y2="582"/>
+      <circle class="core" cx="615" cy="572" r="3.4"/>
+      <circle class="dot" cx="626" cy="562" r="12"/>
+      <line x1="1236" y1="832" x2="1188" y2="632"/>
+      <circle class="core" cx="1181" cy="615" r="3.4"/>
+      <circle class="dot" cx="1174" cy="600" r="12"/>
+    </svg>
+  </div>
+  <div class="studio-in">
+    <div class="studio-copy reveal">
+      <p class="eyebrow"><span data-zh="06 — 棚拍图版">06 &nbsp;— Studio plate</span></p>
+      <h2>Machined<br><span class="thin">to fly</span><span class="o">.</span></h2>
+      <p data-zh="每个模块只承担一件机械式的任务：旋翼推力随空气密度变薄；分配器在报告力矩之前完成钳位；刚体模型用 RK4 积分；控制器只返回有界的指令。这张渲染图标注了其中四个。"><b>Every module has one mechanical job.</b> Rotor thrust and torque thin out with air density; allocation clamps before the wrench is reported; the plant integrates with RK4; the controllers return bounded commands. Four of them are annotated here.</p>
+      <div style="display:flex;gap:.8rem;flex-wrap:wrap">
+        <a class="btn" href="lab.html" data-zh="打开飞行实验室">Open the flight lab</a>
+        <a class="btn line" href="api.html" data-zh="API 参考">API reference</a>
+      </div>
+      <div class="studio-stats">
+        <div><b>06</b><span data-zh="模块">modules</span></div>
+        <div><b>04</b><span data-zh="编译目标">targets</span></div>
+        <div><b>05</b><span data-zh="已证定律">proved laws</span></div>
+        <div><b>13</b><span data-zh="四旋翼状态">quad states</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================ FLIGHT LOG -->
+<section class="log section-pad" id="log">
+  <div class="wrap">
+    <div class="log-grid">
+      <div class="reveal">
+        <p class="eyebrow"><span data-zh="07 — 飞行日志">07 &nbsp;— Flight log</span></p>
+        <h2>Two seconds<br>of <em>hover.</em></h2>
+        <p class="lead" data-zh="1.5 kg 四旋翼的悬停推力是 14.71 N。给它 1.2 倍悬停推力并跑 200 步、每步 10 ms，飞行器会在两秒内升到 3.92 m——下面这段记录就是库真正打印出来的内容。">Hover thrust for a 1.5 kg quadrotor is 14.71 N. Command 1.2× that for 200 steps of ten milliseconds and the vehicle climbs to 3.92 m — every line of the transcript below is what the library prints.</p>
+        <div style="display:flex;gap:1.6rem;flex-wrap:wrap">
+          <a class="link-arrow" href="guide.html" data-zh="阅读指南">Read the guide <span aria-hidden="true">&#8594;</span></a>
+          <a class="link-arrow quiet" href="lab.html" data-zh="在实验室里拖动轨迹">Scrub the trace in the lab</a>
+        </div>
+      </div>
+      <div class="codebox reveal">
+        <div class="code-head"><span>src/examples/01-quad-hover &nbsp;/&nbsp; main.mbt</span><b>MoonBit</b></div>
+<pre data-lang="mbt"><code><span class="tok-k">fn</span> main {
+  <span class="tok-k">let</span> atm = @moonfly.isa(<span class="tok-n">0.0</span>)
+  println(<span class="tok-s">"ISA 0m rho="</span> + atm.density_kg_m3.to_string())
+  <span class="tok-k">let</span> quad = @vehicle.Quadrotor6DoF::new()
+  <span class="tok-k">let mut</span> s = @linear.Vec::of([
+    <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>,
+    <span class="tok-n">1.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>,
+    <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>,
+  ])
+  <span class="tok-k">let</span> u = @linear.Vec::of([
+    @moonfly.hover_thrust(<span class="tok-n">1.5</span>) * <span class="tok-n">1.2</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>,
+  ])
+  <span class="tok-k">for</span> _i = <span class="tok-n">0</span>; _i &lt; <span class="tok-n">200</span>; _i = _i + <span class="tok-n">1</span> {
+    s = quad.step(s, u, <span class="tok-n">0.01</span>)
+  }
+  println(<span class="tok-s">"Quad 2s z="</span> + s.get(<span class="tok-n">2</span>).to_string() + <span class="tok-s">" vz="</span> + s.get(<span class="tok-n">5</span>).to_string())
+}</code></pre>
+        <div class="code-out"><span class="lbl">stdout</span><div>ISA 0m rho=1.225000018124288</div><div>Quad 2s z=3.92266000000001 vz=3.92266000000001</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================ FINAL -->
+<section class="final" id="final">
+  <div class="final-bg">
+    <img class="only-light" src="assets/sky-open.jpg" alt="" aria-hidden="true">
+    <img class="only-dark" src="assets/sky-dusk.jpg" alt="" aria-hidden="true">
+  </div>
+  <div class="final-tint"></div>
+  <div class="final-in reveal">
+    <p class="eyebrow" data-zh="开始爬升">Begin the climb</p>
+    <h2>The horizon is yours<br>to <em>compute.</em></h2>
+    <p data-zh="安装这个包，选一种载体，把回路指向开阔天空。指南从第一行代码走到闭合控制回路，飞行实验室里每一步都来自真实编译的库。">Install the package, pick a vehicle and point it at the open sky. The guide walks from the first line to a closed loop; every number in the lab comes from the compiled library.</p>
+    <div class="hero-cta">
+      <a class="link-arrow" href="guide.html"><span data-zh="打开指南">Open the guide</span> <span aria-hidden="true">&#8594;</span></a>
+      <a class="link-arrow quiet" href="lab.html" data-zh="进入飞行实验室">Enter the flight lab</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot">
+    <span>moonbitstack/moonfly &nbsp;·&nbsp; Apache-2.0</span>
+    <nav aria-label="Footer">
+      <a href="index.html" data-zh="主页">Home</a>
+      <a href="guide.html" data-zh="指南">Guide</a>
+      <a href="api.html" data-zh="API 参考">API</a>
+      <a href="lab.html" data-zh="飞行实验室">Flight lab</a>
+      <a href="https://github.com/moonbitstack/moonfly">GitHub</a>
+    </nav>
+    <span data-zh="在开阔天空下打造">Built under the open sky</span>
+  </div>
+</footer>
+
+<script type="module">
+import * as engine from "./engine/moonfly.js";
+
+const $ = (id) => document.getElementById(id);
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const langOf = () => (document.documentElement.lang.toLowerCase().startsWith("zh") ? "zh" : "en");
+const L = (en, zh) => (langOf() === "zh" ? zh : en);
+
+/* ----- hero parallax ----- */
+const hero = $("hero"), heroBg = $("heroBg"), heroCopy = document.querySelector(".hero-copy");
+function parallax() {
+  if (reduced) return;
+  const y = window.scrollY || 0, hh = hero.offsetHeight;
+  if (y < hh * 1.2) {
+    heroBg.style.transform = `translate3d(0,${(y * 0.28).toFixed(1)}px,0) scale(1.04)`;
+    if (heroCopy) {
+      heroCopy.style.transform = `translate3d(0,${(y * 0.12).toFixed(1)}px,0)`;
+      heroCopy.style.opacity = Math.max(0, 1 - y / (hh * 0.82)).toFixed(3);
+    }
+  }
+}
+window.addEventListener("scroll", parallax, { passive: true });
+
+/* ----- ISA ascent ----- */
+const slider = $("altSlider"), tint = $("climbTint");
+const groups = (n) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+function updateISA() {
+  const h = parseFloat(slider.value);
+  const s = JSON.parse(engine.moonfly_isa(h));
+  $("altBig").textContent = groups(h);
+  $("rdT").textContent = s.t.toFixed(2) + " K";
+  $("rdP").textContent = groups(s.p) + " Pa";
+  $("rdR").textContent = s.rho.toFixed(4) + " kg/m³";
+  $("rdA").textContent = s.a.toFixed(1) + " m/s";
+  const k = h / 20000;
+  tint.style.background = `linear-gradient(100deg, rgba(5,18,33,${(0.74 + 0.2 * k).toFixed(3)}) 0%, rgba(8,28,50,${(0.4 + 0.3 * k).toFixed(3)}) 46%, rgba(8,29,52,${(0.1 + 0.35 * k).toFixed(3)}) 100%)`;
+}
+slider.addEventListener("input", updateISA);
+updateISA();
+
+/* ----- CAD plate ----- */
+const viewPlan = $("viewPlan"), viewSection = $("viewSection"), cadSvg = $("cadSvg");
+document.querySelectorAll(".cad-tab").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".cad-tab").forEach((b) => b.setAttribute("aria-selected", "false"));
+    btn.setAttribute("aria-selected", "true");
+    const v = btn.dataset.view;
+    viewPlan.style.display = v === "plan" ? "" : "none";
+    viewSection.style.display = v === "section" ? "" : "none";
+  });
+});
+cadSvg.addEventListener("pointermove", (e) => {
+  const r = cadSvg.getBoundingClientRect();
+  const scale = Math.min(r.width / 900, r.height / 620);
+  const ox = (r.width - 900 * scale) / 2, oy = (r.height - 620 * scale) / 2;
+  const x = (e.clientX - r.left - ox) / scale, y = (e.clientY - r.top - oy) / scale;
+  if (x >= 0 && x <= 900 && y >= 0 && y <= 620) {
+    $("curX").textContent = x.toFixed(0);
+    $("curY").textContent = y.toFixed(0);
+  }
+});
+
+/* ----- mixer console ----- */
+const cT = $("cT"), cR = $("cR"), cP = $("cP"), cY = $("cY");
+const clamp01 = (u) => (u < 0 ? 0 : (u > 1 ? 1 : u));
+const sgn = (v) => (v >= 0 ? "+" : "") + v.toFixed(2);
+function updateMix() {
+  const T = parseFloat(cT.value), R = parseFloat(cR.value), P = parseFloat(cP.value), Y = parseFloat(cY.value);
+  $("oT").textContent = T.toFixed(1);
+  $("oR").textContent = sgn(R);
+  $("oP").textContent = sgn(P);
+  $("oY").textContent = sgn(Y);
+  const res = JSON.parse(engine.moonfly_mix(T, R, P, Y, 0.25, 32.0, 0.05));
+  for (let i = 0; i < 4; i += 1) {
+    $("v" + i).style.width = (clamp01(res.throttles[i]) * 100).toFixed(1) + "%";
+    $("m" + i).textContent = res.throttles[i].toFixed(3);
+    $("r" + i).classList.toggle("sat", res.throttles[i] <= 0 || res.throttles[i] >= 1);
+  }
+  $("sumT").textContent = res.thrust.toFixed(1) + " N";
+  const top = $("stTop"), tag = $("stTag"), txt = $("stTxt");
+  top.textContent = res.clamped ? "SATURATED — CLAMPED" : "WITHIN ENVELOPE";
+  top.classList.toggle("warn", res.clamped);
+  tag.textContent = res.clamped ? "SATURATED" : "IN ENVELOPE";
+  tag.style.color = res.clamped ? "var(--accent)" : "#7fe08f";
+  txt.textContent = res.clamped
+    ? L("One or more throttles reached the 0 / 1 rail", "至少一路油门触到 0 / 1 边界")
+    : L("Every throttle inside [0, 1]", "四路油门均在 [0, 1] 内");
+  txt.className = res.clamped ? "st warn" : "st";
+}
+[cT, cR, cP, cY].forEach((el) => el.addEventListener("input", updateMix));
+document.addEventListener("moonfly:lang", updateMix);
+updateMix();
+</script>
+</body>
+</html>

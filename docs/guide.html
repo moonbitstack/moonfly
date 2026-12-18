@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide — moonfly</title>
+<meta name="description" content="A progressive guide to moonfly: atmosphere, aerodynamics, mixers, 6-DoF plants, guidance laws and the contract loop.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20120%20120'%3E%3Cstyle%3E%40media(prefers-color-scheme:dark)%7B.m%7Bfill:%23f3eee2%7D.s%7Bfill:%23f0a35e%7D%7D%3C/style%3E%3Cpath%20class='m'%20d='M89.12%2050.60C89.20%2051.37%2089.86%2053.57%2090.12%2055.05C90.38%2056.53%2090.56%2058.02%2090.65%2059.50C90.74%2060.98%2090.74%2062.47%2090.65%2063.94C90.55%2065.41%2090.37%2066.87%2090.10%2068.31C89.83%2069.74%2089.47%2071.16%2089.03%2072.54C88.59%2073.92%2088.06%2075.28%2087.45%2076.58C86.85%2077.88%2086.16%2079.15%2085.40%2080.37C84.65%2081.58%2083.81%2082.74%2082.91%2083.84C82.02%2084.94%2081.05%2085.99%2080.03%2086.96C79.01%2087.94%2077.92%2088.85%2076.80%2089.68C75.67%2090.52%2074.49%2091.29%2073.27%2091.97C72.06%2092.65%2070.80%2093.26%2069.51%2093.79C68.23%2094.32%2066.91%2094.76%2065.57%2095.12C64.24%2095.48%2062.88%2095.76%2061.52%2095.95C60.16%2096.14%2058.78%2096.25%2057.41%2096.27C56.04%2096.29%2054.66%2096.23%2053.31%2096.08C51.95%2095.93%2050.60%2095.70%2049.27%2095.38C47.95%2095.07%2046.64%2094.67%2045.37%2094.19C44.10%2093.72%2042.85%2093.16%2041.65%2092.54C40.45%2091.91%2039.28%2091.20%2038.17%2090.43C37.06%2089.67%2035.99%2088.82%2034.98%2087.92C33.98%2087.02%2033.02%2086.06%2032.13%2085.04C31.25%2084.02%2030.42%2082.95%2029.67%2081.83C28.91%2080.71%2028.22%2079.54%2027.61%2078.34C27.01%2077.14%2026.47%2075.89%2026.02%2074.62C25.56%2073.35%2025.18%2072.04%2024.89%2070.73C24.60%2069.41%2024.39%2068.06%2024.26%2066.72C24.14%2065.38%2024.10%2064.01%2024.14%2062.66C24.18%2061.31%2024.31%2059.96%2024.53%2058.62C24.74%2057.28%2025.04%2055.95%2025.42%2054.65C25.79%2053.35%2026.26%2052.06%2026.80%2050.81C27.34%2049.57%2027.96%2048.35%2028.65%2047.18C29.34%2046.00%2030.12%2044.87%2030.95%2043.79C31.79%2042.71%2032.70%2041.68%2033.66%2040.71C34.63%2039.74%2035.67%2038.83%2036.75%2037.98C37.83%2037.14%2038.98%2036.36%2040.16%2035.66C41.35%2034.96%2042.58%2034.33%2043.85%2033.78C45.12%2033.23%2046.43%2032.75%2047.76%2032.36C49.09%2031.98%2050.40%2031.67%2051.83%2031.45C53.26%2031.23%2054.78%2031.26%2056.35%2031.03C57.93%2030.80%2059.69%2030.40%2061.26%2030.06C62.83%2029.72%2064.32%2029.38%2065.79%2029.01C67.26%2028.65%2068.69%2028.28%2070.08%2027.89C71.47%2027.50%2072.82%2027.10%2074.15%2026.68C75.47%2026.27%2076.76%2025.84%2078.02%2025.41C79.28%2024.97%2080.51%2024.53%2081.71%2024.07C82.92%2023.61%2084.10%2023.15%2085.26%2022.67C86.42%2022.20%2087.55%2021.72%2088.67%2021.23C89.79%2020.74%2090.89%2020.24%2091.98%2019.73C93.07%2019.23%2094.14%2018.72%2095.20%2018.20C96.27%2017.68%2097.32%2017.16%2098.36%2016.63C99.41%2016.10%20100.45%2015.56%20101.49%2015.02C102.54%2014.49%20103.57%2013.94%20104.61%2013.39C105.65%2012.84%20106.69%2012.29%20107.74%2011.73C108.79%2011.17%20109.85%2010.61%20110.91%2010.03C111.97%209.45%20113.60%208.59%20114.11%208.25C114.63%207.91%20114.02%208.04%20114.00%208.00C113.98%207.96%20114.02%208.04%20114.00%208.00C113.98%207.96%20114.48%207.59%20113.89%207.75C113.29%207.91%20111.56%208.55%20110.43%208.97C109.29%209.38%20108.18%209.82%20107.07%2010.26C105.96%2010.69%20104.86%2011.12%20103.77%2011.56C102.68%2011.99%20101.59%2012.42%20100.51%2012.85C99.42%2013.28%2098.34%2013.71%2097.25%2014.13C96.17%2014.55%2095.08%2014.97%2093.99%2015.38C92.89%2015.79%2091.80%2016.20%2090.69%2016.60C89.58%2017.00%2088.46%2017.39%2087.33%2017.77C86.20%2018.16%2085.05%2018.54%2083.89%2018.90C82.73%2019.27%2081.55%2019.63%2080.35%2019.98C79.15%2020.33%2077.93%2020.66%2076.68%2020.99C75.43%2021.32%2074.16%2021.64%2072.85%2021.94C71.55%2022.25%2070.22%2022.54%2068.85%2022.82C67.48%2023.10%2066.09%2023.37%2064.65%2023.63C63.21%2023.88%2061.72%2024.12%2060.22%2024.35C58.72%2024.57%2057.18%2024.84%2055.65%2024.97C54.11%2025.10%2052.61%2024.97%2051.02%2025.13C49.43%2025.30%2047.71%2025.58%2046.09%2025.96C44.47%2026.34%2042.86%2026.83%2041.29%2027.42C39.73%2028.01%2038.19%2028.70%2036.71%2029.49C35.23%2030.28%2033.79%2031.17%2032.42%2032.14C31.06%2033.11%2029.74%2034.18%2028.50%2035.33C27.27%2036.47%2026.09%2037.70%2025.02%2039.00C23.94%2040.29%2022.93%2041.67%2022.02%2043.10C21.12%2044.52%2020.30%2046.02%2019.58%2047.56C18.87%2049.09%2018.24%2050.68%2017.73%2052.30C17.22%2053.92%2016.80%2055.58%2016.50%2057.25C16.20%2058.92%2016.01%2060.62%2015.92%2062.32C15.84%2064.02%2015.86%2065.73%2016.00%2067.43C16.13%2069.12%2016.38%2070.83%2016.73%2072.49C17.09%2074.15%2017.55%2075.81%2018.11%2077.42C18.68%2079.02%2019.35%2080.60%2020.12%2082.12C20.89%2083.64%2021.76%2085.13%2022.71%2086.54C23.67%2087.94%2024.73%2089.30%2025.86%2090.57C26.99%2091.85%2028.21%2093.05%2029.50%2094.17C30.78%2095.28%2032.15%2096.32%2033.57%2097.26C34.99%2098.19%2036.48%2099.04%2038.00%2099.79C39.53%20100.53%2041.11%20101.18%2042.72%20101.72C44.32%20102.26%2045.98%20102.69%2047.64%20103.02C49.29%20103.34%2050.99%20103.56%2052.67%20103.67C54.35%20103.77%2056.05%20103.77%2057.73%20103.66C59.41%20103.55%2061.09%20103.32%2062.74%20103.00C64.38%20102.67%2066.01%20102.23%2067.60%20101.69C69.18%20101.16%2070.74%20100.51%2072.23%2099.78C73.72%2099.04%2075.18%2098.21%2076.56%2097.29C77.94%2096.37%2079.27%2095.35%2080.51%2094.27C81.76%2093.19%2082.94%2092.01%2084.02%2090.78C85.11%2089.55%2086.12%2088.24%2087.04%2086.88C87.95%2085.53%2088.78%2084.11%2089.51%2082.65C90.24%2081.20%2090.87%2079.69%2091.40%2078.16C91.93%2076.63%2092.35%2075.06%2092.68%2073.49C93.00%2071.91%2093.22%2070.31%2093.33%2068.72C93.44%2067.12%2093.45%2065.52%2093.35%2063.93C93.26%2062.35%2093.05%2060.77%2092.75%2059.23C92.44%2057.68%2092.04%2056.15%2091.52%2054.68C91.00%2053.21%2090.04%2051.11%2089.64%2050.43C89.24%2049.75%2089.04%2049.83%2089.12%2050.60Z'%20fill='%2312222e'/%3E%3Ccircle%20class='s'%20cx='108'%20cy='30'%20r='4.6'%20fill='%23dd9a52'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;500;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IBM+Plex+Mono:wght@400;500&family=Italiana&family=Jost:wght@200;300;400;500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-zh="跳到正文">Skip to content</a>
+
+<header class="nav solid" id="nav">
+  <a class="brand" href="index.html" aria-label="moonfly home">
+    <span class="brand-mark" data-logo><svg viewBox="0 0 120 120" aria-hidden="true"><path class="mark" d="M89.12 50.60C89.20 51.37 89.86 53.57 90.12 55.05C90.38 56.53 90.56 58.02 90.65 59.50C90.74 60.98 90.74 62.47 90.65 63.94C90.55 65.41 90.37 66.87 90.10 68.31C89.83 69.74 89.47 71.16 89.03 72.54C88.59 73.92 88.06 75.28 87.45 76.58C86.85 77.88 86.16 79.15 85.40 80.37C84.65 81.58 83.81 82.74 82.91 83.84C82.02 84.94 81.05 85.99 80.03 86.96C79.01 87.94 77.92 88.85 76.80 89.68C75.67 90.52 74.49 91.29 73.27 91.97C72.06 92.65 70.80 93.26 69.51 93.79C68.23 94.32 66.91 94.76 65.57 95.12C64.24 95.48 62.88 95.76 61.52 95.95C60.16 96.14 58.78 96.25 57.41 96.27C56.04 96.29 54.66 96.23 53.31 96.08C51.95 95.93 50.60 95.70 49.27 95.38C47.95 95.07 46.64 94.67 45.37 94.19C44.10 93.72 42.85 93.16 41.65 92.54C40.45 91.91 39.28 91.20 38.17 90.43C37.06 89.67 35.99 88.82 34.98 87.92C33.98 87.02 33.02 86.06 32.13 85.04C31.25 84.02 30.42 82.95 29.67 81.83C28.91 80.71 28.22 79.54 27.61 78.34C27.01 77.14 26.47 75.89 26.02 74.62C25.56 73.35 25.18 72.04 24.89 70.73C24.60 69.41 24.39 68.06 24.26 66.72C24.14 65.38 24.10 64.01 24.14 62.66C24.18 61.31 24.31 59.96 24.53 58.62C24.74 57.28 25.04 55.95 25.42 54.65C25.79 53.35 26.26 52.06 26.80 50.81C27.34 49.57 27.96 48.35 28.65 47.18C29.34 46.00 30.12 44.87 30.95 43.79C31.79 42.71 32.70 41.68 33.66 40.71C34.63 39.74 35.67 38.83 36.75 37.98C37.83 37.14 38.98 36.36 40.16 35.66C41.35 34.96 42.58 34.33 43.85 33.78C45.12 33.23 46.43 32.75 47.76 32.36C49.09 31.98 50.40 31.67 51.83 31.45C53.26 31.23 54.78 31.26 56.35 31.03C57.93 30.80 59.69 30.40 61.26 30.06C62.83 29.72 64.32 29.38 65.79 29.01C67.26 28.65 68.69 28.28 70.08 27.89C71.47 27.50 72.82 27.10 74.15 26.68C75.47 26.27 76.76 25.84 78.02 25.41C79.28 24.97 80.51 24.53 81.71 24.07C82.92 23.61 84.10 23.15 85.26 22.67C86.42 22.20 87.55 21.72 88.67 21.23C89.79 20.74 90.89 20.24 91.98 19.73C93.07 19.23 94.14 18.72 95.20 18.20C96.27 17.68 97.32 17.16 98.36 16.63C99.41 16.10 100.45 15.56 101.49 15.02C102.54 14.49 103.57 13.94 104.61 13.39C105.65 12.84 106.69 12.29 107.74 11.73C108.79 11.17 109.85 10.61 110.91 10.03C111.97 9.45 113.60 8.59 114.11 8.25C114.63 7.91 114.02 8.04 114.00 8.00C113.98 7.96 114.02 8.04 114.00 8.00C113.98 7.96 114.48 7.59 113.89 7.75C113.29 7.91 111.56 8.55 110.43 8.97C109.29 9.38 108.18 9.82 107.07 10.26C105.96 10.69 104.86 11.12 103.77 11.56C102.68 11.99 101.59 12.42 100.51 12.85C99.42 13.28 98.34 13.71 97.25 14.13C96.17 14.55 95.08 14.97 93.99 15.38C92.89 15.79 91.80 16.20 90.69 16.60C89.58 17.00 88.46 17.39 87.33 17.77C86.20 18.16 85.05 18.54 83.89 18.90C82.73 19.27 81.55 19.63 80.35 19.98C79.15 20.33 77.93 20.66 76.68 20.99C75.43 21.32 74.16 21.64 72.85 21.94C71.55 22.25 70.22 22.54 68.85 22.82C67.48 23.10 66.09 23.37 64.65 23.63C63.21 23.88 61.72 24.12 60.22 24.35C58.72 24.57 57.18 24.84 55.65 24.97C54.11 25.10 52.61 24.97 51.02 25.13C49.43 25.30 47.71 25.58 46.09 25.96C44.47 26.34 42.86 26.83 41.29 27.42C39.73 28.01 38.19 28.70 36.71 29.49C35.23 30.28 33.79 31.17 32.42 32.14C31.06 33.11 29.74 34.18 28.50 35.33C27.27 36.47 26.09 37.70 25.02 39.00C23.94 40.29 22.93 41.67 22.02 43.10C21.12 44.52 20.30 46.02 19.58 47.56C18.87 49.09 18.24 50.68 17.73 52.30C17.22 53.92 16.80 55.58 16.50 57.25C16.20 58.92 16.01 60.62 15.92 62.32C15.84 64.02 15.86 65.73 16.00 67.43C16.13 69.12 16.38 70.83 16.73 72.49C17.09 74.15 17.55 75.81 18.11 77.42C18.68 79.02 19.35 80.60 20.12 82.12C20.89 83.64 21.76 85.13 22.71 86.54C23.67 87.94 24.73 89.30 25.86 90.57C26.99 91.85 28.21 93.05 29.50 94.17C30.78 95.28 32.15 96.32 33.57 97.26C34.99 98.19 36.48 99.04 38.00 99.79C39.53 100.53 41.11 101.18 42.72 101.72C44.32 102.26 45.98 102.69 47.64 103.02C49.29 103.34 50.99 103.56 52.67 103.67C54.35 103.77 56.05 103.77 57.73 103.66C59.41 103.55 61.09 103.32 62.74 103.00C64.38 102.67 66.01 102.23 67.60 101.69C69.18 101.16 70.74 100.51 72.23 99.78C73.72 99.04 75.18 98.21 76.56 97.29C77.94 96.37 79.27 95.35 80.51 94.27C81.76 93.19 82.94 92.01 84.02 90.78C85.11 89.55 86.12 88.24 87.04 86.88C87.95 85.53 88.78 84.11 89.51 82.65C90.24 81.20 90.87 79.69 91.40 78.16C91.93 76.63 92.35 75.06 92.68 73.49C93.00 71.91 93.22 70.31 93.33 68.72C93.44 67.12 93.45 65.52 93.35 63.93C93.26 62.35 93.05 60.77 92.75 59.23C92.44 57.68 92.04 56.15 91.52 54.68C91.00 53.21 90.04 51.11 89.64 50.43C89.24 49.75 89.04 49.83 89.12 50.60Z"/><circle class="sun" cx="108" cy="30" r="4.6"/></svg></span>
+    <span><b>moon<i>fly</i></b><small>MoonBit flight dynamics</small></span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="index.html#openness" data-zh="开阔">Openness</a>
+    <a href="index.html#ascent" data-zh="爬升">Ascent</a>
+    <a href="index.html#packages" data-zh="六个包">Packages</a>
+    <a href="index.html#airframe" data-zh="图纸">Airframe</a>
+    <a href="index.html#mixer" data-zh="分配">Mixer</a>
+    <a href="index.html#studio" data-zh="棚拍">Studio</a>
+    <a href="index.html#log" data-zh="飞行日志">Flight log</a>
+    <a href="guide.html" aria-current="page" data-zh="指南">Guide</a>
+    <a href="api.html" data-zh="API">API</a>
+    <a href="lab.html" data-zh="实验室">Lab</a>
+  </nav>
+  <div class="nav-tools">
+    <button class="tool-btn" id="langBtn" type="button" aria-label="Switch language" title="Switch language"><span class="lang-label">中文</span></button>
+    <button class="tool-btn" id="themeBtn" type="button" aria-label="Theme" aria-expanded="false" aria-controls="themeMenu" title="Theme">
+      <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+      <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z"/></svg>
+    </button>
+    <a class="nav-gh" href="https://github.com/moonbitstack/moonfly" target="_blank" rel="noopener" aria-label="GitHub repository">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.1-.76.41-1.27.74-1.56-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.42.36.79 1.08.79 2.18v3.23c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+      <span>GitHub</span>
+    </a>
+    <div class="theme-menu" id="themeMenu" hidden>
+      <h4 data-zh="外观模式">Appearance</h4>
+      <label class="theme-opt"><input type="radio" name="theme-mode" value="system" checked><span><b data-zh="跟随系统">System</b><span data-zh="首次访问默认，跟随系统深浅色">Follows the operating system (default)</span></span></label>
+      <label class="theme-opt"><input type="radio" name="theme-mode" value="light"><span><b data-zh="白昼 · Open Sky">Open Sky — light</b><span data-zh="日光纸面与开阔天空">Daylight paper and open sky</span></span></label>
+      <label class="theme-opt"><input type="radio" name="theme-mode" value="dark"><span><b data-zh="暗夜 · Golden Hour">Golden Hour — dark</b><span data-zh="暮色天空与暖金强调">Dusk palette and amber accents</span></span></label>
+      <label class="theme-opt"><input type="radio" name="theme-mode" value="scheduled"><span><b data-zh="定时切换">Scheduled</b><span data-zh="所选时区 07:00–19:00 为白昼，其余为暗夜">Light 07:00–19:00 in the chosen zone, dark otherwise</span></span></label>
+      <div class="tz-row">
+        <label for="tzSelect" data-zh="时区（IANA）">Time zone (IANA)</label>
+        <select class="tz-select" id="tzSelect" aria-label="IANA time zone"></select>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<header class="page-head">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Home</a> / <span data-zh="指南">Guide</span></p>
+    <p class="eyebrow"><span data-zh="递进式指南">Progressive guide</span></p>
+    <h1>From first import<br>to a <em>closed loop.</em></h1>
+    <p class="lead" data-zh="七个步骤走完整套库：先读一柱空气，再算升阻与旋翼，接着把力矩分给四只电机，驱动四旋翼与火箭，交给制导律，最后用契约把它们接成闭环。每段代码都原样通过编译，每段输出都由当前源码实跑得到。">Seven steps through the whole library: read a column of air, compute lift and rotor thrust, allocate torque to four motors, step a quadrotor and a rocket, hand them to the guidance laws, and close the loop through the contract. Every listing compiles as written and every output was printed by the current source.</p>
+  </div>
+</header>
+
+<div class="wrap doc">
+  <aside class="toc" aria-label="Guide contents">
+    <div class="toc-h" data-zh="本页内容">On this page</div>
+    <a href="#install" data-zh="01 安装与第一口空气">01 &nbsp;Install and take the air</a>
+    <a href="#aero" data-zh="02 升力、阻力与旋翼">02 &nbsp;Lift, drag and rotors</a>
+    <a href="#mixer" data-zh="03 分配到电机">03 &nbsp;Allocate to the motors</a>
+    <a href="#plants" data-zh="04 四旋翼与火箭">04 &nbsp;Step a quadrotor and a rocket</a>
+    <a href="#guidance" data-zh="05 制导与控制律">05 &nbsp;Guidance laws</a>
+    <a href="#loop" data-zh="06 闭合成回路">06 &nbsp;Close the loop</a>
+    <a href="#laws" data-zh="07 证明与目标">07 &nbsp;Prove and ship everywhere</a>
+  </aside>
+
+  <div>
+    <!-- ============================================ 1 -->
+    <section class="guide-sec" id="install">
+      <p class="eyebrow"><span data-zh="01 — 起步">01 &nbsp;— Getting started</span></p>
+      <h2>Install and take the air</h2>
+      <p data-zh="把库加进项目，然后导入需要的包。根包 <code>moonbitstack/moonfly</code> 提供最常用的入口；子包各自只做一件事。">Add the module to a project and import the packages you need. The root package <code>moonbitstack/moonfly</code> exposes the common entry points; each subpackage does one job.</p>
+      <div class="codeblock">
+        <div class="codeblock__bar"><span>shell</span></div>
+<pre data-lang="bash"><code>moon add moonbitstack/moonfly
+
+moon add moonbitstack/moonfly/aero
+moon add moonbitstack/moonfly/mixer
+moon add moonbitstack/moonfly/vehicle
+moon add moonbitstack/moonfly/guidance
+moon add moonbitstack/moonfly/laws</code></pre>
+      </div>
+      <p data-zh="每一次飞行都从同一柱空气开始。<code>@moonfly.isa</code> 返回海平面的标准状态；子包 <code>@aero.isa</code> 覆盖整个 0–20 km 高度范围，包括 11 km 的对流层顶。">Every flight starts from the same column of air. <code>@moonfly.isa</code> returns sea-level conditions; <code>@aero.isa</code> covers the full 0–20 km range, including the tropopause at 11 km.</p>
+      <div class="codeblock">
+        <div class="codeblock__bar"><span>MoonBit</span><b>guide_1.mbt</b></div>
+<pre data-lang="mbt"><code><span class="tok-k">test</span> <span class="tok-s">"guide first air"</span> {
+  <span class="tok-k">let</span> atm = @moonfly.isa(<span class="tok-n">0.0</span>)
+  println(atm.density_kg_m3)
+  println(atm.speed_of_sound_m_s)
+  <span class="tok-k">let</span> high = @aero.isa(<span class="tok-n">11000.0</span>)
+  println(high.temperature_k)
+}</code></pre>
+        <div class="code-out"><span class="lbl">stdout</span><div>1.225000018124288
+340.293988026089
+216.64999999999998</div></div>
+      </div>
+      <div class="note" data-zh="<b>单位：</b>所有量都是 SI 单位。高度是海拔米数，温度开尔文，气压帕斯卡，密度 kg/m³，声速 m/s。小于零的高度会被钳到海平面。"><b>Units:</b> everything is SI. Altitude is metres above sea level, temperature kelvin, pressure pascal, density kg/m³ and sound speed m/s. Altitudes below zero clamp to sea level.</div>
+    </section>
+
+    <!-- ============================================ 2 -->
+    <section class="guide-sec" id="aero">
+      <p class="eyebrow"><span data-zh="02 — 气动">02 &nbsp;— Aerodynamics</span></p>
+      <h2>Lift, drag and rotors</h2>
+      <p data-zh="<code>AeroPolar</code> 用一条线性升力曲线和抛物诱导阻力给出升力与阻力；<code>RotorModel</code> 把角速度与密度比换成推力与扭矩。默认参数都在文档注释里写明了来处。"><code>AeroPolar</code> gives lift and drag from a linear lift curve and parabolic induced drag; <code>RotorModel</code> turns angular speed and the density ratio into thrust and torque. Defaults are documented on each constructor.</p>
+      <div class="codeblock">
+        <div class="codeblock__bar"><span>MoonBit</span><b>guide_2.mbt</b></div>
+<pre data-lang="mbt"><code><span class="tok-k">test</span> <span class="tok-s">"guide polar and rotor"</span> {
+  <span class="tok-k">let</span> polar = @aero.AeroPolar::new()
+  <span class="tok-k">let</span> (lift, drag) = polar.forces(<span class="tok-n">0.08</span>, <span class="tok-n">20.0</span>, <span class="tok-n">1.225</span>, <span class="tok-n">0.5</span>)
+  println(<span class="tok-s">"lift="</span> + lift.to_string())
+  println(<span class="tok-s">"drag="</span> + drag.to_string())
+  <span class="tok-k">let</span> rotor = @aero.RotorModel::new()
+  <span class="tok-k">let</span> (t, q) = rotor.thrust_torque(<span class="tok-n">900.0</span>, <span class="tok-n">1.225</span>)
+  println(<span class="tok-s">"thrust="</span> + t.to_string())
+  println(<span class="tok-s">"torque="</span> + q.to_string())
+}</code></pre>
+        <div class="code-out"><span class="lbl">stdout</span><div>lift=78.4
+drag=5.3204199999999995
+thrust=9.72
+torque=0.162</div></div>
+      </div>
+      <p data-zh="升力随攻角线性增长，阻力里除了零升阻力，还包含随升力平方增长的诱导项。旋翼推力与角速度平方成正比，并按密度比缩放，所以高空会自然掉推力，无需额外写特例。">Lift grows linearly with angle of attack; drag carries the zero-lift term plus an induced part that grows with the square of lift. Rotor thrust is proportional to angular speed squared and scales with the density ratio, so high-altitude thrust loss falls out without a special case.</p>
+      <table>
+        <thead><tr><th>Item</th><th data-zh="默认值">Default</th><th data-zh="说明">Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>cl0</td><td>0.2</td><td data-zh="零攻角升力系数">lift coefficient at zero angle of attack</td></tr>
+          <tr><td>cl_alpha</td><td>5.5</td><td data-zh="升力线斜率，每弧度">lift slope per radian</td></tr>
+          <tr><td>cd0</td><td>0.025</td><td data-zh="零升阻力">zero-lift drag</td></tr>
+          <tr><td>k_induced</td><td>0.045</td><td data-zh="诱导阻力因子">induced drag factor</td></tr>
+          <tr><td>k_thrust</td><td>1.2e-5</td><td data-zh="推力系数">thrust coefficient</td></tr>
+          <tr><td>k_torque</td><td>2.0e-7</td><td data-zh="扭矩系数">torque coefficient</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ============================================ 3 -->
+    <section class="guide-sec" id="mixer">
+      <p class="eyebrow"><span data-zh="03 — 控制分配">03 &nbsp;— Allocation</span></p>
+      <h2>Allocate to the motors</h2>
+      <p data-zh="<code>QuadXMixer::mix</code> 把总推力与三轴力矩解成四路归一化油门，电机顺序为 0 前右（逆时针）、1 后左（逆时针）、2 前左（顺时针）、3 后右（顺时针），沿 45° 机臂布置。每一路先钳位到 [0, 1]，再由 <code>forward_wrench</code> 映射回实际能产生的力矩。"><code>QuadXMixer::mix</code> solves collective thrust and three torques for four normalized throttles. Motor 0 is front-right (CCW), 1 rear-left (CCW), 2 front-left (CW) and 3 rear-right (CW) on 45° arms. Every throttle clamps to [0, 1] before <code>forward_wrench</code> maps it back to the wrench actually produced.</p>
+      <div class="codeblock">
+        <div class="codeblock__bar"><span>MoonBit</span><b>guide_3.mbt</b></div>
+<pre data-lang="mbt"><code><span class="tok-k">test</span> <span class="tok-s">"guide mixer"</span> {
+  <span class="tok-k">let</span> mixer = @mixer.QuadXMixer::new()
+  <span class="tok-k">let</span> u = mixer.mix(<span class="tok-n">16.0</span>, <span class="tok-n">0.3</span>, <span class="tok-n">-0.25</span>, <span class="tok-n">0.08</span>)
+  println(<span class="tok-s">"M0="</span> + u[<span class="tok-n">0</span>].to_string())
+  println(<span class="tok-s">"M1="</span> + u[<span class="tok-n">1</span>].to_string())
+  println(<span class="tok-s">"M2="</span> + u[<span class="tok-n">2</span>].to_string())
+  println(<span class="tok-s">"M3="</span> + u[<span class="tok-n">3</span>].to_string())
+  <span class="tok-k">let</span> (wt, wr, wp, wy) = mixer.forward_wrench(u)
+  <span class="tok-k">let</span> wrench = wt.to_string() + <span class="tok-s">", "</span> + wr.to_string() + <span class="tok-s">", "</span> + wp.to_string() + <span class="tok-s">", "</span> + wy.to_string()
+  println(<span class="tok-s">"wrench="</span> + wrench)
+  <span class="tok-k">let</span> saturated = mixer.mix(<span class="tok-n">32.0</span>, <span class="tok-n">4.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>)
+  println(<span class="tok-s">"sat M1="</span> + saturated[<span class="tok-n">1</span>].to_string())
+}</code></pre>
+        <div class="code-out"><span class="lbl">stdout</span><div>M0=0.4527728175868497
+M1=0.6472271824131504
+M2=0.45883883476483184
+M3=0.4411611652351682
+wrench=16, 0.30000000000000016, -0.2500000000000002, 0.08000000000000006
+sat M1=1</div></div>
+      </div>
+      <div class="note" data-zh="<b>先钳位，再给力矩：</b>请求超出机臂几何能给出的最大滚转力矩时，左侧两只电机同时顶到 1，<code>forward_wrench</code> 报回的是 2.0 N·m，而不是你请求的 4.0。"><b>Clamp first, report second:</b> when the request exceeds what the arm geometry can deliver in roll, both left motors hit 1 and <code>forward_wrench</code> reports 2.0 N·m instead of the requested 4.0.</div>
+      <p data-zh="固定翼用 <code>FixedWingMixer</code> 把俯仰、滚转、偏航命令分给左右副翼与方向舵，并把舵面偏转限制在 0.45 rad 内，油门同样钳位。">For fixed wings, <code>FixedWingMixer</code> splits roll, pitch and yaw into left and right ailerons plus rudder, clamps every surface to 0.45 rad and clamps the throttle the same way.</p>
+      <div class="codeblock">
+        <div class="codeblock__bar"><span>MoonBit</span><b>guide_3b.mbt</b></div>
+<pre data-lang="mbt"><code><span class="tok-k">test</span> <span class="tok-s">"guide fixed wing"</span> {
+  <span class="tok-k">let</span> wing = @mixer.FixedWingMixer::new()
+  <span class="tok-k">let</span> (la, ra, rud, thr) = wing.mix(<span class="tok-n">0.5</span>, <span class="tok-n">0.25</span>, <span class="tok-n">0.4</span>, <span class="tok-n">0.5</span>)
+  println(<span class="tok-s">"aileron="</span> + la.to_string() + <span class="tok-s">" / "</span> + ra.to_string())
+  println(<span class="tok-s">"rudder="</span> + rud.to_string() + <span class="tok-s">" throttle="</span> + thr.to_string())
+}</code></pre>
+        <div class="code-out"><span class="lbl">stdout</span><div>aileron=0.3375 / -0.1125
+rudder=0.18 throttle=0.5</div></div>
+      </div>
+    </section>
+
+    <!-- ============================================ 4 -->
+    <section class="guide-sec" id="plants">
+      <p class="eyebrow"><span data-zh="04 — 刚体模型">04 &nbsp;— Rigid-body plants</span></p>
+      <h2>Step a quadrotor and a rocket</h2>
+      <p data-zh="四旋翼有 13 个状态：ENU 位置与速度、四元数姿态、机体系角速度。控制量是总推力与三轴力矩。<code>step</code> 用 RK4 推进，并在每步之后归一化四元数、把标量部翻正。">The quadrotor carries 13 states: ENU position and velocity, quaternion attitude, and body rates. The control is collective thrust plus three body torques. <code>step</code> advances with RK4, then re-normalizes the quaternion and makes its scalar part non-negative.</p>
+      <div class="codeblock">
+        <div class="codeblock__bar"><span>MoonBit</span><b>guide_4.mbt</b></div>
+<pre data-lang="mbt"><code><span class="tok-k">test</span> <span class="tok-s">"guide quad and rocket"</span> {
+  <span class="tok-k">let</span> quad = @vehicle.Quadrotor6DoF::new()
+  <span class="tok-k">let mut</span> s = @linear.Vec::of([
+    <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">1.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>,
+    <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>,
+  ])
+  <span class="tok-k">let</span> u = @linear.Vec::of([@moonfly.hover_thrust(<span class="tok-n">1.5</span>) * <span class="tok-n">1.2</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>])
+  <span class="tok-k">for</span> _i = <span class="tok-n">0</span>; _i &lt; <span class="tok-n">200</span>; _i = _i + <span class="tok-n">1</span> {
+    s = quad.step(s, u, <span class="tok-n">0.01</span>)
+  }
+  println(<span class="tok-s">"z="</span> + s.get(<span class="tok-n">2</span>).to_string())
+  println(<span class="tok-s">"vz="</span> + s.get(<span class="tok-n">5</span>).to_string())
+
+  <span class="tok-k">let</span> rocket = @vehicle.Rocket6DoF::new()
+  <span class="tok-k">let</span> plant = rocket.dynamics()
+  <span class="tok-k">let mut</span> rs = @linear.Vec::of([<span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">15.0</span>])
+  <span class="tok-k">let</span> ru = @linear.Vec::of([<span class="tok-n">400.0</span>])
+  <span class="tok-k">for</span> _i = <span class="tok-n">0</span>; _i &lt; <span class="tok-n">50</span>; _i = _i + <span class="tok-n">1</span> {
+    rs = @moonfly.step_model(plant, rs, ru, <span class="tok-n">0.02</span>)
+  }
+  println(<span class="tok-s">"alt="</span> + rs.get(<span class="tok-n">0</span>).to_string())
+  println(<span class="tok-s">"vz="</span> + rs.get(<span class="tok-n">1</span>).to_string())
+  println(<span class="tok-s">"mass="</span> + rs.get(<span class="tok-n">2</span>).to_string())
+}</code></pre>
+        <div class="code-out"><span class="lbl">stdout</span><div>z=3.92266000000001
+vz=3.92266000000001
+alt=8.476427864840346
+vz=16.990627790911077
+mass=14.81459705218585</div></div>
+      </div>
+      <p data-zh="火箭只有三个状态：高度、垂速与质量；推力把推进剂按 <code>thrust / (Isp · g)</code> 烧掉，阻力按 ISA 密度与速度平方计算，质量降到干重时推力自动截止。">The rocket has three states: altitude, vertical speed and mass. Thrust burns propellant at <code>thrust / (Isp · g)</code>, drag follows ISA density and speed squared, and thrust cuts out once the mass reaches dry mass.</p>
+    </section>
+
+    <!-- ============================================ 5 -->
+    <section class="guide-sec" id="guidance">
+      <p class="eyebrow"><span data-zh="05 — 控制律">05 &nbsp;— Control laws</span></p>
+      <h2>Guidance laws</h2>
+      <p data-zh="三个控制律各管一段：四元数 PD 控制器实现 <code>@contract.Controller</code> 并输出限幅力矩；TECS 把总能量误差分给油门与俯仰；L1 把偏航角变成侧向加速度。">Three laws, one each: a quaternion PD controller implements <code>@contract.Controller</code> and returns clamped torques; TECS splits energy error between throttle and pitch; L1 turns track angle into lateral acceleration.</p>
+      <div class="codeblock">
+        <div class="codeblock__bar"><span>MoonBit</span><b>guide_5.mbt</b></div>
+<pre data-lang="mbt"><code><span class="tok-k">test</span> <span class="tok-s">"guide guidance"</span> {
+  <span class="tok-k">let</span> tecs = @guidance.TecsController::new()
+  <span class="tok-k">let</span> (throttle, pitch) = tecs.compute(<span class="tok-n">100.0</span>, <span class="tok-n">120.0</span>, <span class="tok-n">18.0</span>, <span class="tok-n">22.0</span>, <span class="tok-n">9.80665</span>)
+  println(<span class="tok-s">"throttle="</span> + throttle.to_string() + <span class="tok-s">" pitch="</span> + pitch.to_string())
+  <span class="tok-k">let</span> l1 = @guidance.L1LateralGuidance::new()
+  println(<span class="tok-s">"alat="</span> + l1.lateral_accel(<span class="tok-n">20.0</span>, <span class="tok-n">0.2</span>).to_string())
+  <span class="tok-k">let</span> ctrl = @guidance.QuatAttitudeController::new(kp=<span class="tok-n">100.0</span>, kd=<span class="tok-n">0.0</span>, max_torque=<span class="tok-n">1.5</span>)
+  <span class="tok-k">let</span> tau = @contract.Controller::update(
+    ctrl,
+    @linear.Vec::of([<span class="tok-n">1.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>]),
+    @linear.Vec::of([<span class="tok-n">0.9800665778412416</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.19866933079506122</span>, <span class="tok-n">0.0</span>]),
+    <span class="tok-n">0.01</span>,
+  )
+  println(<span class="tok-s">"ty="</span> + tau.get(<span class="tok-n">1</span>).to_string())
+}</code></pre>
+        <div class="code-out"><span class="lbl">stdout</span><div>throttle=1 pitch=0.45
+alat=1.9617730948274863
+ty=1.5</div></div>
+      </div>
+      <div class="note" data-zh="<b>四元数与负四元数等价：</b>控制器在算误差前先看两四元数点积的符号，把 <code>q</code> 与 <code>-q</code> 折叠到同一个半球，避免绕远路翻转。"><b>q and -q are one attitude:</b> before forming the error, the controller inspects the dot product and folds the pair into the same hemisphere, so a negated target never asks for a long-way flip.</div>
+    </section>
+
+    <!-- ============================================ 6 -->
+    <section class="guide-sec" id="loop">
+      <p class="eyebrow"><span data-zh="06 — 组装闭环">06 &nbsp;— Close the loop</span></p>
+      <h2>Close the loop through the contract</h2>
+      <p data-zh="把四元事件接起来：控制器读姿态状态并给力矩，混控器把推力与力矩分给四只电机并发回真实可实现的力与力矩，模型前进一步。整个回路只通过 <code>Controller</code> 与 <code>Model</code> 两个契约交流，换一种载体不动一行控制代码。">Wire the four pieces together: the controller reads attitude state and returns torque, the mixer allocates thrust and torque to four motors and hands back the wrench they can actually make, and the model takes one step. The loop talks only through <code>Controller</code> and <code>Model</code>; swapping the plant leaves the control code untouched.</p>
+      <div class="codeblock">
+        <div class="codeblock__bar"><span>MoonBit</span><b>guide_6.mbt</b></div>
+<pre data-lang="mbt"><code><span class="tok-k">test</span> <span class="tok-s">"guide closed loop"</span> {
+  <span class="tok-k">let</span> quad = @vehicle.Quadrotor6DoF::new()
+  <span class="tok-k">let</span> model = quad.dynamics()
+  <span class="tok-k">let</span> ctrl = @guidance.QuatAttitudeController::new()
+  <span class="tok-k">let</span> mixer = @mixer.QuadXMixer::new()
+  <span class="tok-k">let mut</span> state = @linear.Vec::of([
+    <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">1.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>,
+    <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>,
+  ])
+  <span class="tok-k">let</span> target = @linear.Vec::of([
+    <span class="tok-n">0.9961946980917455</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.08715574274765817</span>, <span class="tok-n">0.0</span>,
+  ])
+  <span class="tok-k">for</span> _i = <span class="tok-n">0</span>; _i &lt; <span class="tok-n">120</span>; _i = _i + <span class="tok-n">1</span> {
+    <span class="tok-k">let</span> att = @linear.Vec::of([
+      state.get(<span class="tok-n">6</span>), state.get(<span class="tok-n">7</span>), state.get(<span class="tok-n">8</span>), state.get(<span class="tok-n">9</span>), state.get(<span class="tok-n">10</span>),
+      state.get(<span class="tok-n">11</span>), state.get(<span class="tok-n">12</span>),
+    ])
+    <span class="tok-k">let</span> torque = @moonfly.update_controller(ctrl, att, target, <span class="tok-n">0.01</span>)
+    <span class="tok-k">let</span> u = mixer.mix(
+      @moonfly.hover_thrust(<span class="tok-n">1.5</span>), torque.get(<span class="tok-n">0</span>), torque.get(<span class="tok-n">1</span>), torque.get(<span class="tok-n">2</span>),
+    )
+    <span class="tok-k">let</span> (thrust, tx, ty, tz) = mixer.forward_wrench(u)
+    state = @moonfly.step_model(model, state, @linear.Vec::of([thrust, tx, ty, tz]), <span class="tok-n">0.01</span>)
+  }
+  println(<span class="tok-s">"z="</span> + state.get(<span class="tok-n">2</span>).to_string())
+  println(<span class="tok-s">"qy="</span> + state.get(<span class="tok-n">8</span>).to_string())
+}</code></pre>
+        <div class="code-out"><span class="lbl">stdout</span><div>z=-0.02600956852420417
+qy=0.07579981232457896</div></div>
+      </div>
+      <p data-zh="1.2 秒之后，四旋翼的姿态四元数 y 分量从 0 收敛到目标 0.087 附近的 0.0758，同时因为倾斜而略微损失高度。这就是完整闭环：姿态误差 → 力矩 → 四路油门 → 实际力矩 → RK4 一步。">After 1.2 s the quaternion y component has moved from 0 to 0.0758 against a target of 0.087, while a tilted vehicle gives up a little altitude. That is the whole loop: attitude error, torque, four throttles, realized wrench, one RK4 step.</p>
+    </section>
+
+    <!-- ============================================ 7 -->
+    <section class="guide-sec" id="laws">
+      <p class="eyebrow"><span data-zh="07 — 证明与目标">07 &nbsp;— Proofs and targets</span></p>
+      <h2>Prove and ship everywhere</h2>
+      <p data-zh="五条不变量以 <code>moon prove</code> 的目标形式写在 <code>moonfly/laws</code> 中，纯函数形式也可以在测试里直接调用。它们和其余包一样，同时面向 wasm、wasm-gc、js 与 native 四个目标。">Five invariants live in <code>moonfly/laws</code> as proof goals for <code>moon prove</code>, and their pure functions can also be called directly from tests. Like every other package they build for wasm, wasm-gc, js and native together.</p>
+      <div class="codeblock">
+        <div class="codeblock__bar"><span>MoonBit</span><b>guide_7.mbt</b></div>
+<pre data-lang="mbt"><code><span class="tok-k">test</span> <span class="tok-s">"guide laws"</span> {
+  assert_true(@laws.law_isa_lapse_monotone(<span class="tok-n">0</span>, <span class="tok-n">5000</span>, <span class="tok-n">288</span>, <span class="tok-n">256</span>))
+  assert_true(@laws.law_mixer_thrust_sum(<span class="tok-n">1</span>, <span class="tok-n">2</span>, <span class="tok-n">3</span>, <span class="tok-n">4</span>))
+  println(<span class="tok-s">"laws hold"</span>)
+}</code></pre>
+        <div class="code-out"><span class="lbl">stdout</span><div>laws hold</div></div>
+      </div>
+      <p data-zh="本地跑完整四目标只需要一条命令：">Run the whole suite on all four targets with one command:</p>
+      <div class="codeblock">
+        <div class="codeblock__bar"><span>shell</span></div>
+<pre data-lang="bash"><code>moon test --target all
+moon prove src/laws</code></pre>
+      </div>
+      <div class="note" data-zh="<b>下一步：</b>打开 <a href='lab.html'>飞行实验室</a> 拖动实时轨迹与分配控制台，或者翻阅 <a href='api.html'>API 参考</a> 查看每个公开项与其默认参数。"><b>Next:</b> open the <a href="lab.html">flight lab</a> to scrub live traces and turn the allocation console, or read the <a href="api.html">API reference</a> for every public item and its defaults.</div>
+      <div class="pager">
+        <a class="link-arrow" href="index.html" data-zh="返回主页">Back to home</a>
+        <a class="link-arrow" href="lab.html" data-zh="前往飞行实验室">Open the flight lab <span aria-hidden="true">&#8594;</span></a>
+      </div>
+    </section>
+  </div>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot">
+    <span>moonbitstack/moonfly &nbsp;·&nbsp; Apache-2.0</span>
+    <nav aria-label="Footer">
+      <a href="index.html" data-zh="主页">Home</a>
+      <a href="guide.html" data-zh="指南">Guide</a>
+      <a href="api.html" data-zh="API 参考">API</a>
+      <a href="lab.html" data-zh="飞行实验室">Flight lab</a>
+      <a href="https://github.com/moonbitstack/moonfly">GitHub</a>
+    </nav>
+    <span data-zh="在开阔天空下打造">Built under the open sky</span>
+  </div>
+</footer>
+</body>
+</html>

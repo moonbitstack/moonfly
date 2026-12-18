@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flight lab — moonfly</title>
+<meta name="description" content="Interactive flight lab: scrub a quadrotor hop and a rocket flight, turn the allocation console, TECS, L1 and attitude controller, all computed by compiled MoonBit.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20120%20120'%3E%3Cstyle%3E%40media(prefers-color-scheme:dark)%7B.m%7Bfill:%23f3eee2%7D.s%7Bfill:%23f0a35e%7D%7D%3C/style%3E%3Cpath%20class='m'%20d='M89.12%2050.60C89.20%2051.37%2089.86%2053.57%2090.12%2055.05C90.38%2056.53%2090.56%2058.02%2090.65%2059.50C90.74%2060.98%2090.74%2062.47%2090.65%2063.94C90.55%2065.41%2090.37%2066.87%2090.10%2068.31C89.83%2069.74%2089.47%2071.16%2089.03%2072.54C88.59%2073.92%2088.06%2075.28%2087.45%2076.58C86.85%2077.88%2086.16%2079.15%2085.40%2080.37C84.65%2081.58%2083.81%2082.74%2082.91%2083.84C82.02%2084.94%2081.05%2085.99%2080.03%2086.96C79.01%2087.94%2077.92%2088.85%2076.80%2089.68C75.67%2090.52%2074.49%2091.29%2073.27%2091.97C72.06%2092.65%2070.80%2093.26%2069.51%2093.79C68.23%2094.32%2066.91%2094.76%2065.57%2095.12C64.24%2095.48%2062.88%2095.76%2061.52%2095.95C60.16%2096.14%2058.78%2096.25%2057.41%2096.27C56.04%2096.29%2054.66%2096.23%2053.31%2096.08C51.95%2095.93%2050.60%2095.70%2049.27%2095.38C47.95%2095.07%2046.64%2094.67%2045.37%2094.19C44.10%2093.72%2042.85%2093.16%2041.65%2092.54C40.45%2091.91%2039.28%2091.20%2038.17%2090.43C37.06%2089.67%2035.99%2088.82%2034.98%2087.92C33.98%2087.02%2033.02%2086.06%2032.13%2085.04C31.25%2084.02%2030.42%2082.95%2029.67%2081.83C28.91%2080.71%2028.22%2079.54%2027.61%2078.34C27.01%2077.14%2026.47%2075.89%2026.02%2074.62C25.56%2073.35%2025.18%2072.04%2024.89%2070.73C24.60%2069.41%2024.39%2068.06%2024.26%2066.72C24.14%2065.38%2024.10%2064.01%2024.14%2062.66C24.18%2061.31%2024.31%2059.96%2024.53%2058.62C24.74%2057.28%2025.04%2055.95%2025.42%2054.65C25.79%2053.35%2026.26%2052.06%2026.80%2050.81C27.34%2049.57%2027.96%2048.35%2028.65%2047.18C29.34%2046.00%2030.12%2044.87%2030.95%2043.79C31.79%2042.71%2032.70%2041.68%2033.66%2040.71C34.63%2039.74%2035.67%2038.83%2036.75%2037.98C37.83%2037.14%2038.98%2036.36%2040.16%2035.66C41.35%2034.96%2042.58%2034.33%2043.85%2033.78C45.12%2033.23%2046.43%2032.75%2047.76%2032.36C49.09%2031.98%2050.40%2031.67%2051.83%2031.45C53.26%2031.23%2054.78%2031.26%2056.35%2031.03C57.93%2030.80%2059.69%2030.40%2061.26%2030.06C62.83%2029.72%2064.32%2029.38%2065.79%2029.01C67.26%2028.65%2068.69%2028.28%2070.08%2027.89C71.47%2027.50%2072.82%2027.10%2074.15%2026.68C75.47%2026.27%2076.76%2025.84%2078.02%2025.41C79.28%2024.97%2080.51%2024.53%2081.71%2024.07C82.92%2023.61%2084.10%2023.15%2085.26%2022.67C86.42%2022.20%2087.55%2021.72%2088.67%2021.23C89.79%2020.74%2090.89%2020.24%2091.98%2019.73C93.07%2019.23%2094.14%2018.72%2095.20%2018.20C96.27%2017.68%2097.32%2017.16%2098.36%2016.63C99.41%2016.10%20100.45%2015.56%20101.49%2015.02C102.54%2014.49%20103.57%2013.94%20104.61%2013.39C105.65%2012.84%20106.69%2012.29%20107.74%2011.73C108.79%2011.17%20109.85%2010.61%20110.91%2010.03C111.97%209.45%20113.60%208.59%20114.11%208.25C114.63%207.91%20114.02%208.04%20114.00%208.00C113.98%207.96%20114.02%208.04%20114.00%208.00C113.98%207.96%20114.48%207.59%20113.89%207.75C113.29%207.91%20111.56%208.55%20110.43%208.97C109.29%209.38%20108.18%209.82%20107.07%2010.26C105.96%2010.69%20104.86%2011.12%20103.77%2011.56C102.68%2011.99%20101.59%2012.42%20100.51%2012.85C99.42%2013.28%2098.34%2013.71%2097.25%2014.13C96.17%2014.55%2095.08%2014.97%2093.99%2015.38C92.89%2015.79%2091.80%2016.20%2090.69%2016.60C89.58%2017.00%2088.46%2017.39%2087.33%2017.77C86.20%2018.16%2085.05%2018.54%2083.89%2018.90C82.73%2019.27%2081.55%2019.63%2080.35%2019.98C79.15%2020.33%2077.93%2020.66%2076.68%2020.99C75.43%2021.32%2074.16%2021.64%2072.85%2021.94C71.55%2022.25%2070.22%2022.54%2068.85%2022.82C67.48%2023.10%2066.09%2023.37%2064.65%2023.63C63.21%2023.88%2061.72%2024.12%2060.22%2024.35C58.72%2024.57%2057.18%2024.84%2055.65%2024.97C54.11%2025.10%2052.61%2024.97%2051.02%2025.13C49.43%2025.30%2047.71%2025.58%2046.09%2025.96C44.47%2026.34%2042.86%2026.83%2041.29%2027.42C39.73%2028.01%2038.19%2028.70%2036.71%2029.49C35.23%2030.28%2033.79%2031.17%2032.42%2032.14C31.06%2033.11%2029.74%2034.18%2028.50%2035.33C27.27%2036.47%2026.09%2037.70%2025.02%2039.00C23.94%2040.29%2022.93%2041.67%2022.02%2043.10C21.12%2044.52%2020.30%2046.02%2019.58%2047.56C18.87%2049.09%2018.24%2050.68%2017.73%2052.30C17.22%2053.92%2016.80%2055.58%2016.50%2057.25C16.20%2058.92%2016.01%2060.62%2015.92%2062.32C15.84%2064.02%2015.86%2065.73%2016.00%2067.43C16.13%2069.12%2016.38%2070.83%2016.73%2072.49C17.09%2074.15%2017.55%2075.81%2018.11%2077.42C18.68%2079.02%2019.35%2080.60%2020.12%2082.12C20.89%2083.64%2021.76%2085.13%2022.71%2086.54C23.67%2087.94%2024.73%2089.30%2025.86%2090.57C26.99%2091.85%2028.21%2093.05%2029.50%2094.17C30.78%2095.28%2032.15%2096.32%2033.57%2097.26C34.99%2098.19%2036.48%2099.04%2038.00%2099.79C39.53%20100.53%2041.11%20101.18%2042.72%20101.72C44.32%20102.26%2045.98%20102.69%2047.64%20103.02C49.29%20103.34%2050.99%20103.56%2052.67%20103.67C54.35%20103.77%2056.05%20103.77%2057.73%20103.66C59.41%20103.55%2061.09%20103.32%2062.74%20103.00C64.38%20102.67%2066.01%20102.23%2067.60%20101.69C69.18%20101.16%2070.74%20100.51%2072.23%2099.78C73.72%2099.04%2075.18%2098.21%2076.56%2097.29C77.94%2096.37%2079.27%2095.35%2080.51%2094.27C81.76%2093.19%2082.94%2092.01%2084.02%2090.78C85.11%2089.55%2086.12%2088.24%2087.04%2086.88C87.95%2085.53%2088.78%2084.11%2089.51%2082.65C90.24%2081.20%2090.87%2079.69%2091.40%2078.16C91.93%2076.63%2092.35%2075.06%2092.68%2073.49C93.00%2071.91%2093.22%2070.31%2093.33%2068.72C93.44%2067.12%2093.45%2065.52%2093.35%2063.93C93.26%2062.35%2093.05%2060.77%2092.75%2059.23C92.44%2057.68%2092.04%2056.15%2091.52%2054.68C91.00%2053.21%2090.04%2051.11%2089.64%2050.43C89.24%2049.75%2089.04%2049.83%2089.12%2050.60Z'%20fill='%2312222e'/%3E%3Ccircle%20class='s'%20cx='108'%20cy='30'%20r='4.6'%20fill='%23dd9a52'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;500;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IBM+Plex+Mono:wght@400;500&family=Italiana&family=Jost:wght@200;300;400;500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+<style>
+.lab-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.2rem, 2.6vw, 2rem); }
+.grp + .grp { margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+.grp h3 { font-family: var(--mono); font-size: .58rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 .8rem; }
+.playbtn { appearance: none; cursor: pointer; background: transparent; color: var(--ink); border: 1px solid var(--line); font-family: var(--mono); font-size: .6rem; letter-spacing: .12em; text-transform: uppercase; padding: .5rem .8rem; }
+.playbtn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+@media (max-width: 1020px) { .lab-three { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-zh="跳到正文">Skip to content</a>
+
+<header class="nav solid" id="nav">
+  <a class="brand" href="index.html" aria-label="moonfly home">
+    <span class="brand-mark" data-logo><svg viewBox="0 0 120 120" aria-hidden="true"><path class="mark" d="M89.12 50.60C89.20 51.37 89.86 53.57 90.12 55.05C90.38 56.53 90.56 58.02 90.65 59.50C90.74 60.98 90.74 62.47 90.65 63.94C90.55 65.41 90.37 66.87 90.10 68.31C89.83 69.74 89.47 71.16 89.03 72.54C88.59 73.92 88.06 75.28 87.45 76.58C86.85 77.88 86.16 79.15 85.40 80.37C84.65 81.58 83.81 82.74 82.91 83.84C82.02 84.94 81.05 85.99 80.03 86.96C79.01 87.94 77.92 88.85 76.80 89.68C75.67 90.52 74.49 91.29 73.27 91.97C72.06 92.65 70.80 93.26 69.51 93.79C68.23 94.32 66.91 94.76 65.57 95.12C64.24 95.48 62.88 95.76 61.52 95.95C60.16 96.14 58.78 96.25 57.41 96.27C56.04 96.29 54.66 96.23 53.31 96.08C51.95 95.93 50.60 95.70 49.27 95.38C47.95 95.07 46.64 94.67 45.37 94.19C44.10 93.72 42.85 93.16 41.65 92.54C40.45 91.91 39.28 91.20 38.17 90.43C37.06 89.67 35.99 88.82 34.98 87.92C33.98 87.02 33.02 86.06 32.13 85.04C31.25 84.02 30.42 82.95 29.67 81.83C28.91 80.71 28.22 79.54 27.61 78.34C27.01 77.14 26.47 75.89 26.02 74.62C25.56 73.35 25.18 72.04 24.89 70.73C24.60 69.41 24.39 68.06 24.26 66.72C24.14 65.38 24.10 64.01 24.14 62.66C24.18 61.31 24.31 59.96 24.53 58.62C24.74 57.28 25.04 55.95 25.42 54.65C25.79 53.35 26.26 52.06 26.80 50.81C27.34 49.57 27.96 48.35 28.65 47.18C29.34 46.00 30.12 44.87 30.95 43.79C31.79 42.71 32.70 41.68 33.66 40.71C34.63 39.74 35.67 38.83 36.75 37.98C37.83 37.14 38.98 36.36 40.16 35.66C41.35 34.96 42.58 34.33 43.85 33.78C45.12 33.23 46.43 32.75 47.76 32.36C49.09 31.98 50.40 31.67 51.83 31.45C53.26 31.23 54.78 31.26 56.35 31.03C57.93 30.80 59.69 30.40 61.26 30.06C62.83 29.72 64.32 29.38 65.79 29.01C67.26 28.65 68.69 28.28 70.08 27.89C71.47 27.50 72.82 27.10 74.15 26.68C75.47 26.27 76.76 25.84 78.02 25.41C79.28 24.97 80.51 24.53 81.71 24.07C82.92 23.61 84.10 23.15 85.26 22.67C86.42 22.20 87.55 21.72 88.67 21.23C89.79 20.74 90.89 20.24 91.98 19.73C93.07 19.23 94.14 18.72 95.20 18.20C96.27 17.68 97.32 17.16 98.36 16.63C99.41 16.10 100.45 15.56 101.49 15.02C102.54 14.49 103.57 13.94 104.61 13.39C105.65 12.84 106.69 12.29 107.74 11.73C108.79 11.17 109.85 10.61 110.91 10.03C111.97 9.45 113.60 8.59 114.11 8.25C114.63 7.91 114.02 8.04 114.00 8.00C113.98 7.96 114.02 8.04 114.00 8.00C113.98 7.96 114.48 7.59 113.89 7.75C113.29 7.91 111.56 8.55 110.43 8.97C109.29 9.38 108.18 9.82 107.07 10.26C105.96 10.69 104.86 11.12 103.77 11.56C102.68 11.99 101.59 12.42 100.51 12.85C99.42 13.28 98.34 13.71 97.25 14.13C96.17 14.55 95.08 14.97 93.99 15.38C92.89 15.79 91.80 16.20 90.69 16.60C89.58 17.00 88.46 17.39 87.33 17.77C86.20 18.16 85.05 18.54 83.89 18.90C82.73 19.27 81.55 19.63 80.35 19.98C79.15 20.33 77.93 20.66 76.68 20.99C75.43 21.32 74.16 21.64 72.85 21.94C71.55 22.25 70.22 22.54 68.85 22.82C67.48 23.10 66.09 23.37 64.65 23.63C63.21 23.88 61.72 24.12 60.22 24.35C58.72 24.57 57.18 24.84 55.65 24.97C54.11 25.10 52.61 24.97 51.02 25.13C49.43 25.30 47.71 25.58 46.09 25.96C44.47 26.34 42.86 26.83 41.29 27.42C39.73 28.01 38.19 28.70 36.71 29.49C35.23 30.28 33.79 31.17 32.42 32.14C31.06 33.11 29.74 34.18 28.50 35.33C27.27 36.47 26.09 37.70 25.02 39.00C23.94 40.29 22.93 41.67 22.02 43.10C21.12 44.52 20.30 46.02 19.58 47.56C18.87 49.09 18.24 50.68 17.73 52.30C17.22 53.92 16.80 55.58 16.50 57.25C16.20 58.92 16.01 60.62 15.92 62.32C15.84 64.02 15.86 65.73 16.00 67.43C16.13 69.12 16.38 70.83 16.73 72.49C17.09 74.15 17.55 75.81 18.11 77.42C18.68 79.02 19.35 80.60 20.12 82.12C20.89 83.64 21.76 85.13 22.71 86.54C23.67 87.94 24.73 89.30 25.86 90.57C26.99 91.85 28.21 93.05 29.50 94.17C30.78 95.28 32.15 96.32 33.57 97.26C34.99 98.19 36.48 99.04 38.00 99.79C39.53 100.53 41.11 101.18 42.72 101.72C44.32 102.26 45.98 102.69 47.64 103.02C49.29 103.34 50.99 103.56 52.67 103.67C54.35 103.77 56.05 103.77 57.73 103.66C59.41 103.55 61.09 103.32 62.74 103.00C64.38 102.67 66.01 102.23 67.60 101.69C69.18 101.16 70.74 100.51 72.23 99.78C73.72 99.04 75.18 98.21 76.56 97.29C77.94 96.37 79.27 95.35 80.51 94.27C81.76 93.19 82.94 92.01 84.02 90.78C85.11 89.55 86.12 88.24 87.04 86.88C87.95 85.53 88.78 84.11 89.51 82.65C90.24 81.20 90.87 79.69 91.40 78.16C91.93 76.63 92.35 75.06 92.68 73.49C93.00 71.91 93.22 70.31 93.33 68.72C93.44 67.12 93.45 65.52 93.35 63.93C93.26 62.35 93.05 60.77 92.75 59.23C92.44 57.68 92.04 56.15 91.52 54.68C91.00 53.21 90.04 51.11 89.64 50.43C89.24 49.75 89.04 49.83 89.12 50.60Z"/><circle class="sun" cx="108" cy="30" r="4.6"/></svg></span>
+    <span><b>moon<i>fly</i></b><small>MoonBit flight dynamics</small></span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="index.html#openness" data-zh="开阔">Openness</a>
+    <a href="index.html#ascent" data-zh="爬升">Ascent</a>
+    <a href="index.html#packages" data-zh="六个包">Packages</a>
+    <a href="index.html#airframe" data-zh="图纸">Airframe</a>
+    <a href="index.html#mixer" data-zh="分配">Mixer</a>
+    <a href="index.html#studio" data-zh="棚拍">Studio</a>
+    <a href="index.html#log" data-zh="飞行日志">Flight log</a>
+    <a href="guide.html" data-zh="指南">Guide</a>
+    <a href="api.html" data-zh="API">API</a>
+    <a href="lab.html" aria-current="page" data-zh="实验室">Lab</a>
+  </nav>
+  <div class="nav-tools">
+    <button class="tool-btn" id="langBtn" type="button" aria-label="Switch language" title="Switch language"><span class="lang-label">中文</span></button>
+    <button class="tool-btn" id="themeBtn" type="button" aria-label="Theme" aria-expanded="false" aria-controls="themeMenu" title="Theme">
+      <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+      <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z"/></svg>
+    </button>
+    <a class="nav-gh" href="https://github.com/moonbitstack/moonfly" target="_blank" rel="noopener" aria-label="GitHub repository">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.1-.76.41-1.27.74-1.56-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.42.36.79 1.08.79 2.18v3.23c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+      <span>GitHub</span>
+    </a>
+    <div class="theme-menu" id="themeMenu" hidden>
+      <h4 data-zh="外观模式">Appearance</h4>
+      <label class="theme-opt"><input type="radio" name="theme-mode" value="system" checked><span><b data-zh="跟随系统">System</b><span data-zh="首次访问默认，跟随系统深浅色">Follows the operating system (default)</span></span></label>
+      <label class="theme-opt"><input type="radio" name="theme-mode" value="light"><span><b data-zh="白昼 · Open Sky">Open Sky — light</b><span data-zh="日光纸面与开阔天空">Daylight paper and open sky</span></span></label>
+      <label class="theme-opt"><input type="radio" name="theme-mode" value="dark"><span><b data-zh="暗夜 · Golden Hour">Golden Hour — dark</b><span data-zh="暮色天空与暖金强调">Dusk palette and amber accents</span></span></label>
+      <label class="theme-opt"><input type="radio" name="theme-mode" value="scheduled"><span><b data-zh="定时切换">Scheduled</b><span data-zh="所选时区 07:00–19:00 为白昼，其余为暗夜">Light 07:00–19:00 in the chosen zone, dark otherwise</span></span></label>
+      <div class="tz-row">
+        <label for="tzSelect" data-zh="时区（IANA）">Time zone (IANA)</label>
+        <select class="tz-select" id="tzSelect" aria-label="IANA time zone"></select>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<header class="page-head lab-hero">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Home</a> / <span data-zh="飞行实验室">Flight lab</span></p>
+    <p class="eyebrow"><span data-zh="交互展示">Interactive showcase</span></p>
+    <h1>The flight lab.</h1>
+    <p class="lead" data-zh="下面每一块面板都由 MoonBit 编译出的真实库驱动：轨迹来自 200 步与 1801 步 RK4 积分，分配、TECS、L1 与姿态控制器逐帧调用导出的函数。拖动滑块，读到的就是库算出的数。">Every panel below is driven by the real library compiled from MoonBit: the traces come from 200-step and 1801-step RK4 runs, and allocation, TECS, L1 and the attitude controller call the exported functions live. Drag a control and you read what the library computed.</p>
+  </div>
+</header>
+
+<div class="wrap lab-grid">
+  <!-- ================= A: TRAJECTORY ================= -->
+  <section class="panel" id="bench">
+    <div class="panel-head">
+      <span><span data-zh="面板 A">Panel A</span> &nbsp;/&nbsp; <span data-zh="轨迹台">Trajectory bench</span></span>
+      <div class="seg" role="tablist" aria-label="Vehicle">
+        <button type="button" role="tab" aria-selected="true" data-trace="quad" data-zh="四旋翼悬停跃升">Quad hop</button>
+        <button type="button" role="tab" aria-selected="false" data-trace="rocket" data-zh="火箭上升">Rocket flight</button>
+      </div>
+    </div>
+    <div class="trace-layout">
+      <div class="trace-plot">
+        <svg id="traceSvg" viewBox="0 0 860 360" role="img" aria-label="Trajectory plot"></svg>
+      </div>
+      <div class="trace-side">
+        <div class="slider-row">
+          <label for="tSlider"><span data-zh="时间">Time</span><output id="tLabel">0.00 s</output></label>
+          <input id="tSlider" type="range" min="0" max="200" step="1" value="0" aria-label="Simulation sample">
+        </div>
+        <div class="readouts">
+          <div><span data-zh="高度">Altitude</span><b><span id="rA">0</span><small>m</small></b></div>
+          <div><span data-zh="垂速">Vertical speed</span><b><span id="rV">0</span><small>m/s</small></b></div>
+          <div><span id="rXLabel">Roll</span><b><span id="rX">0</span><small id="rXUnit">deg</small></b></div>
+          <div><span id="rYLabel">Thrust</span><b><span id="rY">0</span><small id="rYUnit">N</small></b></div>
+        </div>
+        <button class="playbtn" id="playBtn" type="button" data-zh="暂停">Pause</button>
+        <p class="lab-note" id="traceNote"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= B + C ================= -->
+  <div class="lab-two">
+    <section class="panel" id="alloc">
+      <div class="panel-head">
+        <span><span data-zh="面板 B">Panel B</span> &nbsp;/&nbsp; <span data-zh="控制分配">Allocation</span></span>
+        <b id="allocState">IN ENVELOPE</b>
+      </div>
+      <div class="panel-body">
+        <div class="lab-ctl">
+          <label for="mT"><span data-zh="总推力 N">Thrust N</span><output id="mTo">12.0</output></label>
+          <input id="mT" type="range" min="0" max="32" step="0.5" value="12">
+          <label for="mR"><span data-zh="滚转力矩 N·m">Roll torque N·m</span><output id="mRo">+0.60</output></label>
+          <input id="mR" type="range" min="-3" max="3" step="0.05" value="0.6">
+          <label for="mP"><span data-zh="俯仰力矩 N·m">Pitch torque N·m</span><output id="mPo">-0.45</output></label>
+          <input id="mP" type="range" min="-3" max="3" step="0.05" value="-0.45">
+          <label for="mY"><span data-zh="偏航力矩 N·m">Yaw torque N·m</span><output id="mYo">+0.18</output></label>
+          <input id="mY" type="range" min="-1" max="1" step="0.02" value="0.18">
+        </div>
+        <div class="motor-bars">
+          <div class="meter" id="mr0"><label><b>M0</b> FR · CCW</label><div class="rail"><i id="mv0"></i></div><output id="mm0">0.000</output></div>
+          <div class="meter" id="mr1"><label><b>M1</b> RL · CCW</label><div class="rail"><i id="mv1"></i></div><output id="mm1">0.000</output></div>
+          <div class="meter" id="mr2"><label><b>M2</b> FL · CW</label><div class="rail"><i id="mv2"></i></div><output id="mm2">0.000</output></div>
+          <div class="meter" id="mr3"><label><b>M3</b> RR · CW</label><div class="rail"><i id="mv3"></i></div><output id="mm3">0.000</output></div>
+        </div>
+        <p class="lab-note" id="allocNote">QuadXMixer::new() defaults: 0.25 m arms, 32 N, yaw 0.05.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="air">
+      <div class="panel-head">
+        <span><span data-zh="面板 C">Panel C</span> &nbsp;/&nbsp; <span data-zh="标准大气柱">Atmosphere column</span></span>
+        <b>ISA 0–20 KM</b>
+      </div>
+      <div class="panel-body">
+        <svg id="isaSvg" viewBox="0 0 520 240" role="img" aria-label="Density against altitude" style="display:block;width:100%;height:auto">
+          <rect x="44" y="16" width="452" height="180" fill="none" stroke="var(--line)" stroke-width="1"/>
+          <g id="isaGrid" stroke="var(--line-2)" stroke-width="1"></g>
+          <path id="isaCurve" fill="none" stroke="var(--accent)" stroke-width="2"></path>
+          <line id="isaLine" x1="44" y1="196" x2="496" y2="196" stroke="var(--ink-3)" stroke-width="1" stroke-dasharray="3 3"></line>
+          <circle id="isaDot" cx="44" cy="196" r="4" fill="var(--ink)"></circle>
+          <g font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink-3)">
+            <text x="10" y="24">20 km</text><text x="12" y="110">10 km</text><text x="22" y="200">0</text>
+            <text x="44" y="224">0</text><text x="470" y="224">1.225</text>
+            <text x="44" y="238" font-size="8.5" letter-spacing="1">DENSITY KG/M³</text>
+          </g>
+        </svg>
+        <div class="lab-ctl" style="margin-top:1rem">
+          <label for="aSlider"><span data-zh="高度 m">Altitude m</span><output id="aOut">0 m</output></label>
+          <input id="aSlider" type="range" min="0" max="20000" step="100" value="0">
+        </div>
+        <div class="readouts" style="margin-top:.4rem">
+          <div><span data-zh="温度">Temperature</span><b><span id="aT">288.15</span><small>K</small></b></div>
+          <div><span data-zh="气压">Pressure</span><b><span id="aP">101325</span><small>Pa</small></b></div>
+          <div><span data-zh="密度">Density</span><b><span id="aR">1.2250</span><small>kg/m³</small></b></div>
+          <div><span data-zh="声速">Sound speed</span><b><span id="aS">340.3</span><small>m/s</small></b></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= D: GUIDANCE ================= -->
+  <section class="panel" id="guidance">
+    <div class="panel-head">
+      <span><span data-zh="面板 D">Panel D</span> &nbsp;/&nbsp; <span data-zh="制导台">Guidance bench</span></span>
+      <b data-zh="实时求解">LIVE SOLVE</b>
+    </div>
+    <div class="panel-body">
+      <div class="lab-three">
+        <div>
+          <div class="grp">
+            <h3>TecsController</h3>
+            <div class="lab-ctl">
+              <label for="gAltRef"><span data-zh="目标高度 m（当前 100）">Altitude ref m (current 100)</span><output id="gAltRefO">120</output></label>
+              <input id="gAltRef" type="range" min="50" max="200" step="1" value="120">
+              <label for="gSpdRef"><span data-zh="目标速度 m/s（当前 18）">Speed ref m/s (current 18)</span><output id="gSpdRefO">22</output></label>
+              <input id="gSpdRef" type="range" min="10" max="40" step="0.5" value="22">
+            </div>
+            <div class="readouts">
+              <div><span data-zh="油门">Throttle</span><b><span id="gThr">1.000</span></b></div>
+              <div><span data-zh="俯仰指令">Pitch cmd</span><b><span id="gPitch">0.450</span><small>rad</small></b></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="grp">
+            <h3>L1LateralGuidance</h3>
+            <div class="lab-ctl">
+              <label for="gGs"><span data-zh="地速 m/s">Ground speed m/s</span><output id="gGsO">20</output></label>
+              <input id="gGs" type="range" min="5" max="40" step="0.5" value="20">
+              <label for="gEta"><span data-zh="航迹夹角 rad">Track angle rad</span><output id="gEtaO">0.20</output></label>
+              <input id="gEta" type="range" min="-0.4" max="0.4" step="0.01" value="0.2">
+            </div>
+            <div class="readouts">
+              <div><span data-zh="侧向加速度">Lateral accel</span><b><span id="gAlat">1.962</span><small>m/s²</small></b></div>
+              <div><span data-zh="周期 / 阻尼">Period / damping</span><b><span>18 s</span><small>0.707</small></b></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="grp">
+            <h3>QuatAttitudeController</h3>
+            <div class="lab-ctl">
+              <label for="gRoll"><span data-zh="目标滚转角 deg">Target roll deg</span><output id="gRollO">20</output></label>
+              <input id="gRoll" type="range" min="-30" max="30" step="1" value="20">
+              <label for="gRate"><span data-zh="当前滚转角速度 rad/s">Body roll rate rad/s</span><output id="gRateO">0.0</output></label>
+              <input id="gRate" type="range" min="-2" max="2" step="0.1" value="0">
+            </div>
+            <div class="readouts">
+              <div><span>tx</span><b><span id="gTx">0.000</span><small>N·m</small></b></div>
+              <div><span>ty / tz</span><b><span id="gTyz">0.000</span></b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="lab-note" data-zh="TECS 与 L1 使用默认增益；姿态控制器 kp 6.0、kd 1.8、单轴限幅 2.0 N·m。">TECS and L1 use their default gains; the attitude controller runs kp 6.0, kd 1.8 and a 2.0 N·m per-axis torque limit.</p>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot">
+    <span>moonbitstack/moonfly &nbsp;·&nbsp; Apache-2.0</span>
+    <nav aria-label="Footer">
+      <a href="index.html" data-zh="主页">Home</a>
+      <a href="guide.html" data-zh="指南">Guide</a>
+      <a href="api.html" data-zh="API 参考">API</a>
+      <a href="lab.html" data-zh="飞行实验室">Flight lab</a>
+      <a href="https://github.com/moonbitstack/moonfly">GitHub</a>
+    </nav>
+    <span data-zh="在开阔天空下打造">Built under the open sky</span>
+  </div>
+</footer>
+
+<script type="module">
+import * as engine from "./engine/moonfly.js";
+
+const $ = (id) => document.getElementById(id);
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const langOf = () => (document.documentElement.lang.toLowerCase().startsWith("zh") ? "zh" : "en");
+const L = (en, zh) => (langOf() === "zh" ? zh : en);
+const SVGNS = "http://www.w3.org/2000/svg";
+
+/* ============================================================ A: trace */
+const hover = JSON.parse(engine.moonfly_hover_trace(0.01, 200));
+const rocket = JSON.parse(engine.moonfly_rocket_trace(0.05, 1200, 600));
+const DATA = {
+  quad: {
+    dt: hover.dt, n: hover.z.length,
+    alt: hover.z, vz: hover.vz, x: hover.roll, y: hover.thrust,
+    xLabel: ["Roll", "滚转"], xUnit: "deg", yLabel: ["Thrust", "推力"], yUnit: "N",
+    altDigits: 2, vzDigits: 2, xDigits: 1, yDigits: 1,
+    note: ["200 RK4 steps at 10 ms with a 0.04 N·m roll pulse for the first 0.15 s.", "200 步 RK4，步长 10 ms；前 0.15 s 施加 0.04 N·m 滚转力矩脉冲。"],
+    altMax: 4.2, vzMin: -0.2, vzMax: 4.0
+  },
+  rocket: {
+    dt: rocket.dt, n: rocket.alts.length,
+    alt: rocket.alts, vz: rocket.vz, x: rocket.mass, y: rocket.thrust,
+    xLabel: ["Mass", "质量"], xUnit: "kg", yLabel: ["Thrust", "推力"], yUnit: "N",
+    altDigits: 1, vzDigits: 1, xDigits: 2, yDigits: 1,
+    note: ["400 N burn until the 5 kg tank empties, then coast: 1801 samples at 50 ms.", "400 N 燃烧至 5 kg 推进剂耗尽后滑行：1801 个采样，步长 50 ms。"],
+    altMax: 7000, vzMin: -200, vzMax: 800
+  }
+};
+let kind = "quad", cur = 0, playing = !reduced, lastTs = 0, rafId = 0;
+
+const svg = $("traceSvg");
+const W = 860, H = 360, X0 = 56, X1 = 836, Y0 = 26, Y1 = 300;
+function el(name, attrs) {
+  const e = document.createElementNS(SVGNS, name);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  return e;
+}
+function drawTrace() {
+  const d = DATA[kind];
+  svg.innerHTML = "";
+  const gGrid = el("g", { stroke: "var(--line-2)", "stroke-width": "1" });
+  for (let i = 0; i <= 4; i += 1) {
+    const y = Y0 + (Y1 - Y0) * i / 4;
+    gGrid.appendChild(el("line", { x1: X0, y1: y, x2: X1, y2: y }));
+  }
+  for (let i = 0; i <= 4; i += 1) {
+    const x = X0 + (X1 - X0) * i / 4;
+    gGrid.appendChild(el("line", { x1: x, y1: Y0, x2: x, y2: Y1 }));
+  }
+  svg.appendChild(gGrid);
+  svg.appendChild(el("rect", { x: X0, y: Y0, width: X1 - X0, height: Y1 - Y0, fill: "none", stroke: "var(--line)", "stroke-width": "1.2" }));
+
+  const xOf = (i) => X0 + (X1 - X0) * i / (d.n - 1);
+  const yAlt = (v) => Y1 - (Y1 - Y0) * Math.max(0, Math.min(1, v / d.altMax));
+  const yVz = (v) => Y1 - (Y1 - Y0) * Math.max(0, Math.min(1, (v - d.vzMin) / (d.vzMax - d.vzMin)));
+
+  const altPath = [], vzPath = [];
+  for (let i = 0; i < d.n; i += 1) {
+    altPath.push((i ? "L" : "M") + xOf(i).toFixed(1) + " " + yAlt(d.alt[i]).toFixed(1));
+    vzPath.push((i ? "L" : "M") + xOf(i).toFixed(1) + " " + yVz(d.vz[i]).toFixed(1));
+  }
+  svg.appendChild(el("path", { d: vzPath.join(""), fill: "none", stroke: "var(--accent-2)", "stroke-width": "1.4", "stroke-dasharray": "4 4", opacity: ".85" }));
+  svg.appendChild(el("path", { d: altPath.join(""), fill: "none", stroke: "var(--accent)", "stroke-width": "2.4", "stroke-linejoin": "round" }));
+
+  const axis = el("g", { "font-family": "IBM Plex Mono, monospace", "font-size": "10", fill: "var(--ink-3)", "letter-spacing": "1" });
+  const mk = (txt, x, y, anchor) => {
+    const t = el("text", { x, y, "text-anchor": anchor || "start" });
+    t.textContent = txt; axis.appendChild(t);
+  };
+  mk("ALT m", X0, 16);
+  mk(kind === "quad" ? "4.2" : "7000", X0 - 8, Y0 + 4, "end");
+  mk("0", X0 - 8, Y1 + 4, "end");
+  mk("VZ m/s", X1, 16, "end");
+  mk("0 s", X0, Y1 + 20);
+  mk(((d.n - 1) * d.dt).toFixed(kind === "quad" ? 2 : 1) + " s", X1, Y1 + 20, "end");
+  mk(L("solid: altitude", "实线：高度") + "   " + L("dashed: vertical speed", "虚线：垂速"), X0 + 120, Y1 + 20);
+  svg.appendChild(axis);
+
+  svg.appendChild(el("line", { id: "playLine", x1: X0, y1: Y0, x2: X0, y2: Y1, stroke: "var(--ink-3)", "stroke-width": "1", "stroke-dasharray": "3 3" }));
+  svg.appendChild(el("circle", { id: "dotAlt", cx: X0, cy: Y1, r: "5", fill: "var(--accent)", stroke: "var(--paper)", "stroke-width": "1.6" }));
+  svg.appendChild(el("circle", { id: "dotVz", cx: X0, cy: Y1, r: "4", fill: "var(--accent-2)", stroke: "var(--paper)", "stroke-width": "1.4" }));
+
+  $("tSlider").max = String(d.n - 1);
+  $("rXLabel").textContent = L(d.xLabel[0], d.xLabel[1]);
+  $("rYLabel").textContent = L(d.yLabel[0], d.yLabel[1]);
+  $("rXUnit").textContent = d.xUnit;
+  $("rYUnit").textContent = d.yUnit;
+  $("traceNote").textContent = L(d.note[0], d.note[1]);
+  cur = 0;
+  showTrace(0);
+}
+function showTrace(i) {
+  const d = DATA[kind];
+  cur = Math.max(0, Math.min(d.n - 1, i));
+  const xOf = (k) => X0 + (X1 - X0) * k / (d.n - 1);
+  const yAlt = (v) => Y1 - (Y1 - Y0) * Math.max(0, Math.min(1, v / d.altMax));
+  const yVz = (v) => Y1 - (Y1 - Y0) * Math.max(0, Math.min(1, (v - d.vzMin) / (d.vzMax - d.vzMin)));
+  const x = xOf(cur);
+  const line = $("playLine"), dotA = $("dotAlt"), dotV = $("dotVz");
+  if (!line) return;
+  line.setAttribute("x1", x); line.setAttribute("x2", x);
+  dotA.setAttribute("cx", x); dotA.setAttribute("cy", yAlt(d.alt[cur]));
+  dotV.setAttribute("cx", x); dotV.setAttribute("cy", yVz(d.vz[cur]));
+  $("tSlider").value = String(cur);
+  $("tLabel").textContent = (cur * d.dt).toFixed(2) + " s";
+  $("rA").textContent = d.alt[cur].toFixed(d.altDigits);
+  $("rV").textContent = d.vz[cur].toFixed(d.vzDigits);
+  $("rX").textContent = d.x[cur].toFixed(d.xDigits);
+  $("rY").textContent = d.y[cur].toFixed(d.yDigits);
+}
+function tick(ts) {
+  if (!playing) return;
+  if (!lastTs) lastTs = ts;
+  const elapsed = ts - lastTs;
+  const stepMs = kind === "quad" ? 12 : 5;
+  if (elapsed >= stepMs) {
+    lastTs = ts;
+    let next = cur + 1;
+    if (next >= DATA[kind].n) next = 0;
+    showTrace(next);
+  }
+  rafId = requestAnimationFrame(tick);
+}
+function setPlaying(on) {
+  playing = on && !reduced;
+  $("playBtn").textContent = playing ? L("Pause", "暂停") : L("Play", "播放");
+  if (playing) { lastTs = 0; cancelAnimationFrame(rafId); rafId = requestAnimationFrame(tick); }
+  else cancelAnimationFrame(rafId);
+}
+$("playBtn").addEventListener("click", () => setPlaying(!playing));
+$("tSlider").addEventListener("input", (e) => { setPlaying(false); showTrace(parseInt(e.target.value, 10)); });
+document.querySelectorAll("[data-trace]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-trace]").forEach((b) => b.setAttribute("aria-selected", "false"));
+    btn.setAttribute("aria-selected", "true");
+    kind = btn.dataset.trace;
+    drawTrace();
+    setPlaying(!reduced);
+  });
+});
+drawTrace();
+setPlaying(!reduced);
+
+/* ============================================================ B: allocation */
+const mixClamp = (u) => (u < 0 ? 0 : (u > 1 ? 1 : u));
+const sgn = (v) => (v >= 0 ? "+" : "") + v.toFixed(2);
+function updateMix() {
+  const T = parseFloat($("mT").value), R = parseFloat($("mR").value), P = parseFloat($("mP").value), Y = parseFloat($("mY").value);
+  $("mTo").textContent = T.toFixed(1); $("mRo").textContent = sgn(R); $("mPo").textContent = sgn(P); $("mYo").textContent = sgn(Y);
+  const res = JSON.parse(engine.moonfly_mix(T, R, P, Y, 0.25, 32.0, 0.05));
+  for (let i = 0; i < 4; i += 1) {
+    $("mv" + i).style.width = (mixClamp(res.throttles[i]) * 100).toFixed(1) + "%";
+    $("mm" + i).textContent = res.throttles[i].toFixed(3);
+    $("mr" + i).classList.toggle("sat", res.clamped && (res.throttles[i] <= 0 || res.throttles[i] >= 1));
+  }
+  const st = $("allocState");
+  st.textContent = res.clamped ? L("SATURATED — CLAMPED", "饱和 — 已钳位") : L("IN ENVELOPE", "包线内");
+  st.style.color = res.clamped ? "var(--accent)" : "var(--ink-2)";
+  $("allocNote").textContent = res.clamped
+    ? L("Realized wrench: thrust " + res.thrust.toFixed(1) + " N, roll " + res.roll.toFixed(2) + " N·m, pitch " + res.pitch.toFixed(2) + " N·m, yaw " + res.yaw.toFixed(2) + " N·m.", "实际输出：推力 " + res.thrust.toFixed(1) + " N，滚转 " + res.roll.toFixed(2) + " N·m，俯仰 " + res.pitch.toFixed(2) + " N·m，偏航 " + res.yaw.toFixed(2) + " N·m。")
+    : L("QuadXMixer::new() defaults: 0.25 m arms, 32 N, yaw 0.05. Requested wrench realized exactly.", "QuadXMixer::new() 默认：0.25 m 机臂，32 N，偏航系数 0.05；请求力矩被精确实现。");
+}
+["mT", "mR", "mP", "mY"].forEach((id) => $(id).addEventListener("input", updateMix));
+document.addEventListener("moonfly:lang", updateMix);
+updateMix();
+
+/* ============================================================ C: atmosphere */
+function drawIsaCurve() {
+  let d = "";
+  for (let i = 0; i <= 80; i += 1) {
+    const h = i / 80 * 20000;
+    const s = JSON.parse(engine.moonfly_isa(h));
+    const x = (46 + (s.rho / 1.225) * 446).toFixed(1);
+    const y = (196 - (h / 20000) * 180).toFixed(1);
+    d += (i ? "L" : "M") + x + " " + y;
+  }
+  $("isaCurve").setAttribute("d", d);
+}
+function updateIso() {
+  const h = parseFloat($("aSlider").value);
+  const s = JSON.parse(engine.moonfly_isa(h));
+  const groups = (n) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  $("aOut").textContent = groups(h) + " m";
+  $("aT").textContent = s.t.toFixed(2);
+  $("aP").textContent = groups(s.p);
+  $("aR").textContent = s.rho.toFixed(4);
+  $("aS").textContent = s.a.toFixed(1);
+  const x = 46 + (s.rho / 1.225) * 446, y = 196 - (h / 20000) * 180;
+  $("isaLine").setAttribute("y1", y.toFixed(1)); $("isaLine").setAttribute("y2", y.toFixed(1));
+  $("isaDot").setAttribute("cx", x.toFixed(1)); $("isaDot").setAttribute("cy", y.toFixed(1));
+}
+drawIsaCurve();
+$("aSlider").addEventListener("input", updateIso);
+updateIso();
+
+/* ============================================================ D: guidance */
+function updateTecs() {
+  const altRef = parseFloat($("gAltRef").value), spdRef = parseFloat($("gSpdRef").value);
+  $("gAltRefO").textContent = altRef.toFixed(0);
+  $("gSpdRefO").textContent = spdRef.toFixed(1);
+  const r = JSON.parse(engine.moonfly_tecs(100, altRef, 18, spdRef, 9.80665));
+  $("gThr").textContent = r.throttle.toFixed(3);
+  $("gPitch").textContent = r.pitch.toFixed(3);
+}
+function updateL1() {
+  const gs = parseFloat($("gGs").value), eta = parseFloat($("gEta").value);
+  $("gGsO").textContent = gs.toFixed(1);
+  $("gEtaO").textContent = eta.toFixed(2);
+  $("gAlat").textContent = engine.moonfly_l1(gs, eta, 18, 0.707).toFixed(3);
+}
+function updateAtt() {
+  const deg = parseFloat($("gRoll").value), rate = parseFloat($("gRate").value);
+  $("gRollO").textContent = deg.toFixed(0);
+  $("gRateO").textContent = rate.toFixed(1);
+  const half = deg * Math.PI / 180 / 2;
+  const r = JSON.parse(engine.moonfly_attitude(
+    1, 0, 0, 0, rate, 0, 0,
+    Math.cos(half), Math.sin(half), 0, 0,
+    6.0, 1.8, 2.0
+  ));
+  $("gTx").textContent = r.tx.toFixed(3);
+  $("gTyz").textContent = r.ty.toFixed(3) + " / " + r.tz.toFixed(3);
+}
+["gAltRef", "gSpdRef"].forEach((id) => $(id).addEventListener("input", updateTecs));
+["gGs", "gEta"].forEach((id) => $(id).addEventListener("input", updateL1));
+["gRoll", "gRate"].forEach((id) => $(id).addEventListener("input", updateAtt));
+updateTecs(); updateL1(); updateAtt();
+</script>
+</body>
+</html>
