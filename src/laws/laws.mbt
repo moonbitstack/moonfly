@@ -1,4 +1,6 @@
 ///|
+/// A higher altitude is never warmer in the troposphere: if `h1 <= h2` and the
+/// temperatures differ by at most 10000, then `t1 >= t2`.
 pub fn law_isa_lapse_monotone(
   h1 : Int32,
   h2 : Int32,
@@ -12,6 +14,7 @@ pub fn law_isa_lapse_monotone(
 }
 
 ///|
+/// A throttle already inside `[lo, hi]` passes the clamp unchanged.
 pub fn law_throttle_clamped(
   u : Int32,
   lo : Int32,
@@ -24,6 +27,7 @@ pub fn law_throttle_clamped(
 }
 
 ///|
+/// A quaternion with non-negative scalar part is already in canonical sign.
 pub fn law_quat_sign_canonical(
   w : Int32,
 ) -> Bool where {
@@ -34,6 +38,7 @@ pub fn law_quat_sign_canonical(
 }
 
 ///|
+/// Non-negative motor thrusts sum to a non-negative total.
 pub fn law_mixer_thrust_sum(
   m1 : Int32,
   m2 : Int32,
@@ -47,6 +52,7 @@ pub fn law_mixer_thrust_sum(
 }
 
 ///|
+/// Kinetic plus potential energy of a gliding vehicle never goes negative.
 pub fn law_glide_energy_nonneg(
   ke : Int32,
   pe : Int32,

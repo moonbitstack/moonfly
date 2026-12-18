@@ -10,6 +10,7 @@ fn clamp(v : Double, lo : Double, hi : Double) -> Double {
 }
 
 ///|
+/// Quaternion PD attitude controller with a per-axis torque limit.
 #derive(Eq, Debug)
 pub(all) struct QuatAttitudeController {
   kp : Double
@@ -18,6 +19,8 @@ pub(all) struct QuatAttitudeController {
 }
 
 ///|
+/// Build an attitude controller. Defaults are proportional gain 6.0, derivative
+/// gain 1.8 and a 2.0 N m torque limit per axis.
 pub fn QuatAttitudeController::new(
   kp~ : Double = 6.0,
   kd~ : Double = 1.8,
@@ -27,9 +30,9 @@ pub fn QuatAttitudeController::new(
 }
 
 ///|
-/// Implements `@contract.Controller`:
-/// state = [qw, qx, qy, qz, wx, wy, wz], target = [qw_ref, qx_ref, qy_ref, qz_ref]
-/// returns torque vector [tx, ty, tz].
+/// Implements `@contract.Controller`: state is
+/// `[qw, qx, qy, qz, wx, wy, wz]`, target is `[qw_ref, qx_ref, qy_ref, qz_ref]`,
+/// and the returned vector is the clamped body torque `[tx, ty, tz]`.
 pub impl @contract.Controller for QuatAttitudeController with fn update(
   self,
   state,
@@ -68,6 +71,7 @@ pub impl @contract.Controller for QuatAttitudeController with fn reset(_self) {
 }
 
 ///|
+/// Total Energy Control System gains and throttle bounds.
 #derive(Eq, Debug)
 pub(all) struct TecsController {
   kp_e : Double
@@ -77,6 +81,8 @@ pub(all) struct TecsController {
 }
 
 ///|
+/// Build a TECS controller. Defaults are energy gain 0.05, balance gain 0.04
+/// and throttle bounds [0, 1].
 pub fn TecsController::new(
   kp_e~ : Double = 0.05,
   kp_b~ : Double = 0.04,
@@ -87,7 +93,9 @@ pub fn TecsController::new(
 }
 
 ///|
-/// Total Energy Control System (TECS): returns (throttle, pitch_cmd_rad).
+/// Total Energy Control System: returns `(throttle, pitch_cmd_rad)`. Specific
+/// energy error drives throttle, the imbalance between potential and kinetic
+/// energy drives pitch, and pitch is clamped to +/-0.45 rad.
 pub fn TecsController::compute(
   self : TecsController,
   alt : Double,
@@ -110,6 +118,7 @@ pub fn TecsController::compute(
 }
 
 ///|
+/// L1 lateral guidance parameters: path period and damping ratio.
 #derive(Eq, Debug)
 pub(all) struct L1LateralGuidance {
   l1_period : Double
@@ -117,6 +126,8 @@ pub(all) struct L1LateralGuidance {
 }
 
 ///|
+/// Build an L1 lateral guidance law. Defaults are an 18 s period and a damping
+/// ratio of 0.707.
 pub fn L1LateralGuidance::new(
   l1_period~ : Double = 18.0,
   l1_damping~ : Double = 0.707,
@@ -125,6 +136,8 @@ pub fn L1LateralGuidance::new(
 }
 
 ///|
+/// Lateral acceleration command for ground speed `ground_speed` and the angle
+/// `eta_rad` between the velocity vector and the L1 reference point.
 pub fn L1LateralGuidance::lateral_accel(
   self : L1LateralGuidance,
   ground_speed : Double,

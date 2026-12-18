@@ -21,6 +21,8 @@ fn clamp(v : Double, lo : Double, hi : Double) -> Double {
 }
 
 ///|
+/// Quad-X allocation geometry: arm length, total thrust ceiling per vehicle and
+/// the yaw torque produced by one newton of differential thrust.
 #derive(Eq, Debug)
 pub(all) struct QuadXMixer {
   arm_m : Double
@@ -29,6 +31,8 @@ pub(all) struct QuadXMixer {
 }
 
 ///|
+/// Build a Quad-X mixer. Defaults are a 0.25 m arm, 32 N total thrust and a
+/// yaw coefficient of 0.05 m.
 pub fn QuadXMixer::new(
   arm_m~ : Double = 0.25,
   max_thrust_n~ : Double = 32.0,
@@ -38,8 +42,9 @@ pub fn QuadXMixer::new(
 }
 
 ///|
-/// Allocate (thrust, roll, pitch, yaw) to 4 Quad-X motor throttles in [0, 1].
-/// Motor geometry: 0=FR(CCW), 1=RL(CCW), 2=FL(CW), 3=RR(CW) at 45 deg.
+/// Allocate collective `thrust_n` and body torques to four Quad-X throttles in
+/// [0, 1]. Motor order is 0 front-right (CCW), 1 rear-left (CCW), 2 front-left
+/// (CW), 3 rear-right (CW) on 45-degree arms. Each throttle is clamped.
 pub fn QuadXMixer::mix(
   self : QuadXMixer,
   thrust_n : Double,
@@ -62,6 +67,8 @@ pub fn QuadXMixer::mix(
 }
 
 ///|
+/// Forward wrench of four normalized throttles: returns total thrust in newtons
+/// and body torques in newton-metres. Out-of-range throttles clamp to [0, 1].
 pub fn QuadXMixer::forward_wrench(
   self : QuadXMixer,
   throttles : Array[Double],
@@ -80,12 +87,14 @@ pub fn QuadXMixer::forward_wrench(
 }
 
 ///|
+/// Fixed-wing surface mixer with a symmetric deflection limit in radians.
 #derive(Eq, Debug)
 pub(all) struct FixedWingMixer {
   max_deflection_rad : Double
 }
 
 ///|
+/// Build a fixed-wing mixer. The default maximum deflection is 0.45 rad.
 pub fn FixedWingMixer::new(
   max_deflection_rad~ : Double = 0.45,
 ) -> FixedWingMixer {
@@ -93,6 +102,8 @@ pub fn FixedWingMixer::new(
 }
 
 ///|
+/// Mix roll, pitch and yaw commands into `(left_aileron, right_aileron, rudder,
+/// throttle)`. Surface deflections clamp to the mixer limit and throttle to [0, 1].
 pub fn FixedWingMixer::mix(
   self : FixedWingMixer,
   roll_cmd : Double,

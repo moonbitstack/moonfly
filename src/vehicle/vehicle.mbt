@@ -1,4 +1,6 @@
 ///|
+/// Rigid-body quadrotor parameters: mass, gravity, principal inertias and a
+/// linear drag coefficient.
 #derive(Eq, Debug)
 pub(all) struct Quadrotor6DoF {
   mass_kg : Double
@@ -10,6 +12,8 @@ pub(all) struct Quadrotor6DoF {
 }
 
 ///|
+/// Build a quadrotor. Defaults are a 1.5 kg airframe, gravity 9.80665 m/s^2,
+/// inertias 0.029 / 0.029 / 0.055 kg m^2 and no linear drag.
 pub fn Quadrotor6DoF::new(
   mass_kg~ : Double = 1.5,
   gravity~ : Double = 9.80665,
@@ -22,9 +26,10 @@ pub fn Quadrotor6DoF::new(
 }
 
 ///|
-/// 6-DoF rigid-body quadrotor dynamics in ENU (Z-up) frame.
-/// State: [px, py, pz, vx, vy, vz, qw, qx, qy, qz, wx, wy, wz]
-/// Control: [thrust_n, tau_x, tau_y, tau_z]
+/// 6-DoF rigid-body quadrotor dynamics in an ENU (Z-up) frame, integrated with
+/// RK4. State: `[px, py, pz, vx, vy, vz, qw, qx, qy, qz, wx, wy, wz]`; control:
+/// `[thrust_n, tau_x, tau_y, tau_z]`. Body thrust rotates through the quaternion
+/// and gravity acts along -Z.
 pub fn Quadrotor6DoF::dynamics(self : Quadrotor6DoF) -> @contract.Dynamics {
   let f = fn(x : @linear.Vec, u : @linear.Vec, _t : Double) -> @linear.Vec {
     let vx = x.get(3)
@@ -81,6 +86,8 @@ pub fn Quadrotor6DoF::dynamics(self : Quadrotor6DoF) -> @contract.Dynamics {
 }
 
 ///|
+/// Advance one step with RK4 and return the next state with the quaternion
+/// re-normalized and its scalar part made non-negative.
 pub fn Quadrotor6DoF::step(
   self : Quadrotor6DoF,
   state : @linear.Vec,
@@ -105,6 +112,8 @@ pub fn Quadrotor6DoF::step(
 }
 
 ///|
+/// Vertical sounding-rocket parameters: dry mass, propellant mass, specific
+/// impulse, drag coefficient, reference area and gravity.
 #derive(Eq, Debug)
 pub(all) struct Rocket6DoF {
   dry_mass_kg : Double
@@ -116,6 +125,8 @@ pub(all) struct Rocket6DoF {
 }
 
 ///|
+/// Build a vertical rocket. Defaults are 10 kg dry, 5 kg propellant, 220 s
+/// specific impulse, drag coefficient 0.45, 0.02 m^2 reference area.
 pub fn Rocket6DoF::new(
   dry_mass_kg~ : Double = 10.0,
   prop_mass_kg~ : Double = 5.0,
@@ -128,8 +139,10 @@ pub fn Rocket6DoF::new(
 }
 
 ///|
-/// Vertical sounding-rocket dynamics with ISA aerodynamic drag and Tsiolkovsky propellant burn.
-/// State: [alt_m, vel_z, mass_kg], Control: [thrust_n]
+/// Vertical sounding-rocket dynamics with ISA aerodynamic drag and
+/// Tsiolkovsky propellant burn. State: `[alt_m, vel_z, mass_kg]`; control:
+/// `[thrust_n]`. Thrust cuts out once mass reaches dry mass, and drag opposes
+/// the vertical velocity.
 pub fn Rocket6DoF::dynamics(self : Rocket6DoF) -> @contract.Dynamics {
   let f = fn(x : @linear.Vec, u : @linear.Vec, _t : Double) -> @linear.Vec {
     let alt = x.get(0)

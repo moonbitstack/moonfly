@@ -1,4 +1,6 @@
 ///|
+/// Atmosphere state at one altitude: temperature, pressure, density and the
+/// local speed of sound.
 #derive(Eq, Debug)
 pub(all) struct IsaState {
   temperature_k : Double
@@ -8,7 +10,8 @@ pub(all) struct IsaState {
 }
 
 ///|
-/// International Standard Atmosphere (ISA) model for troposphere & lower stratosphere (0..20 km).
+/// International Standard Atmosphere for the troposphere and lower
+/// stratosphere (0 to 20 km). Altitudes below sea level clamp to 0.
 pub fn isa(alt_m : Double) -> IsaState {
   let h = if alt_m < 0.0 { 0.0 } else { alt_m }
   let g0 = 9.80665
@@ -38,6 +41,8 @@ pub fn isa(alt_m : Double) -> IsaState {
 }
 
 ///|
+/// Linear lift curve with parabolic induced drag: `cl = cl0 + cl_alpha * alpha`,
+/// `cd = cd0 + k_induced * cl^2`.
 #derive(Eq, Debug)
 pub(all) struct AeroPolar {
   cl0 : Double
@@ -47,6 +52,8 @@ pub(all) struct AeroPolar {
 }
 
 ///|
+/// Build a polar. Defaults model a light aircraft wing: zero-lift angle 0.2 rad,
+/// lift slope 5.5 per radian, drag 0.025 at zero lift, induced factor 0.045.
 pub fn AeroPolar::new(
   cl0~ : Double = 0.2,
   cl_alpha~ : Double = 5.5,
@@ -57,6 +64,8 @@ pub fn AeroPolar::new(
 }
 
 ///|
+/// Lift and drag forces for angle of attack `alpha_rad`, airspeed `airspeed`,
+/// air density `rho` and reference area `area_m2`.
 pub fn AeroPolar::forces(
   self : AeroPolar,
   alpha_rad : Double,
@@ -71,6 +80,7 @@ pub fn AeroPolar::forces(
 }
 
 ///|
+/// Thrust and torque coefficients of one rotor, measured at standard density.
 #derive(Eq, Debug)
 pub(all) struct RotorModel {
   k_thrust : Double
@@ -78,6 +88,8 @@ pub(all) struct RotorModel {
 }
 
 ///|
+/// Build a rotor model. Defaults are a small multirotor motor: thrust
+/// coefficient 1.2e-5 and torque coefficient 2.0e-7.
 pub fn RotorModel::new(
   k_thrust~ : Double = 1.2e-5,
   k_torque~ : Double = 2.0e-7,
@@ -86,6 +98,8 @@ pub fn RotorModel::new(
 }
 
 ///|
+/// Thrust in newtons and aerodynamic torque in newton-metres at angular speed
+/// `omega_rad_s` and air density `rho`, scaled by the density ratio to sea level.
 pub fn RotorModel::thrust_torque(
   self : RotorModel,
   omega_rad_s : Double,
