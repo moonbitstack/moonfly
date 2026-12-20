@@ -121,6 +121,10 @@ moon prove src/laws
 - **API reference** — [api.html](https://moonbitstack.github.io/moonfly/api.html): every public value, type, field, method and trait implementation for all six packages.
 - **Flight lab** — [lab.html](https://moonbitstack.github.io/moonfly/lab.html): interactive traces, allocation, ISA column, TECS, L1 and attitude controller.
 
+## Conformance
+
+CI verifies all targets on `ubuntu-26.04`, `macos-26`, and `windows-2025`, and runs a parallel `conformance` job covering `moon prove src/laws` formal invariants, `scripts/verify_fly_ref.py`, `moon test` conformance suite. An `e2e` job also exercises the rendered user-facing interface.
+
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE).
