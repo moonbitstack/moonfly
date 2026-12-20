@@ -1,0 +1,42 @@
+midsceneVersion: 1.17.7
+cacheId: moonfly-site
+caches:
+  - type: plan
+    prompt: Click the "Section A–A" tab
+    yamlWorkflow: |
+      tasks:
+        - name: Click the "Section A–A" tab
+          flow:
+            - aiTap: ''
+              locate: the "SECTION A–A" tab next to PLAN VIEW
+  - type: plan
+    prompt: Click the "Lab" navigation link
+    yamlWorkflow: |
+      tasks:
+        - name: Click the "Lab" navigation link
+          flow:
+            - aiTap: ''
+              locate: the "Lab" navigation link in the top navigation bar
+  - type: plan
+    prompt: Click the "Rocket flight" tab
+    yamlWorkflow: |
+      tasks:
+        - name: Click the "Rocket flight" tab
+          flow:
+            - aiTap: ''
+              locate: the "ROCKET FLIGHT" tab button
+  - type: locate
+    prompt: the "SECTION A–A" tab next to PLAN VIEW
+    cache:
+      xpaths:
+        - /html/body/main[1]/section[5]/div[1]/div[2]/div[1]/button[normalize-space()="Section A–A"]
+  - type: locate
+    prompt: the "Lab" navigation link in the top navigation bar
+    cache:
+      xpaths:
+        - /html/body/header[1]/nav[1]/a[normalize-space()="Lab"]
+  - type: locate
+    prompt: the "ROCKET FLIGHT" tab button
+    cache:
+      xpaths:
+        - /html/body/main[1]/div[1]/section[1]/div[1]/div[1]/button[normalize-space()="Rocket flight"]

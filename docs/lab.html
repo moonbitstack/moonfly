@@ -409,11 +409,24 @@ updateMix();
 
 /* ============================================================ C: atmosphere */
 function drawIsaCurve() {
+  const grid = $("isaGrid");
+  if (grid && !grid.childNodes.length) {
+    for (const hKm of [5, 10, 15]) {
+      const y = (196 - (hKm / 20) * 180).toFixed(1);
+      grid.appendChild(el("line", { x1: 44, y1: y, x2: 496, y2: y }));
+    }
+    for (let i = 1; i <= 3; i += 1) {
+      const x = (44 + (452 * i) / 4).toFixed(1);
+      grid.appendChild(el("line", { x1: x, y1: 16, x2: x, y2: 196 }));
+    }
+    const yTrop = (196 - (11000 / 20000) * 180).toFixed(1);
+    grid.appendChild(el("line", { x1: 44, y1: yTrop, x2: 496, y2: yTrop, stroke: "var(--accent-2)", "stroke-dasharray": "4 4", opacity: "0.7" }));
+  }
   let d = "";
   for (let i = 0; i <= 80; i += 1) {
     const h = i / 80 * 20000;
     const s = JSON.parse(engine.moonfly_isa(h));
-    const x = (46 + (s.rho / 1.225) * 446).toFixed(1);
+    const x = (44 + (s.rho / 1.225) * 452).toFixed(1);
     const y = (196 - (h / 20000) * 180).toFixed(1);
     d += (i ? "L" : "M") + x + " " + y;
   }
@@ -428,7 +441,7 @@ function updateIso() {
   $("aP").textContent = groups(s.p);
   $("aR").textContent = s.rho.toFixed(4);
   $("aS").textContent = s.a.toFixed(1);
-  const x = 46 + (s.rho / 1.225) * 446, y = 196 - (h / 20000) * 180;
+  const x = 44 + (s.rho / 1.225) * 452, y = 196 - (h / 20000) * 180;
   $("isaLine").setAttribute("y1", y.toFixed(1)); $("isaLine").setAttribute("y2", y.toFixed(1));
   $("isaDot").setAttribute("cx", x.toFixed(1)); $("isaDot").setAttribute("cy", y.toFixed(1));
 }

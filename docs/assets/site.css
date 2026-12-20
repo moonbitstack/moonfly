@@ -113,7 +113,7 @@ a { color: inherit; }
     background: rgba(238, 244, 240, .24);
   }
   .plate-dark pre:hover::-webkit-scrollbar-thumb, .plate-dark .scroll:hover::-webkit-scrollbar-thumb {
-    background: var(--orange);
+    background: var(--orange, #ff6a2b);
   }
 }
 @supports not selector(::-webkit-scrollbar) {
@@ -513,7 +513,7 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 24px; background: #
 .studio .btn:hover { background: #ff8b57; border-color: #ff8b57; }
 .studio .btn.line { background: transparent; color: #f0f2f4; border-color: rgba(240, 242, 244, .3); }
 .studio .btn.line:hover { border-color: #f0f2f4; background: rgba(240, 242, 244, .06); }
-.studio-callouts { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.studio-callouts { position: absolute; z-index: 3; right: 0; top: 50%; transform: translateY(-50%); width: min(76vw, calc(100vh * 1.57)); aspect-ratio: 1536 / 928; pointer-events: none; }
 .studio-callouts svg { width: 100%; height: 100%; display: block; }
 .studio-callouts .lead-line { stroke: rgba(240, 242, 244, .5); stroke-width: 1; }
 .studio-callouts .ring { fill: none; stroke: #ff6a2b; stroke-width: 1.5; }
@@ -709,7 +709,7 @@ footer.site-foot { background: var(--paper); padding: 1.8rem 0 2rem; border-top:
 .motor-bars .rail { height: 14px; background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 10%), color-mix(in srgb, var(--ink) 4%, transparent); position: relative; border: 1px solid var(--line); }
 .motor-bars .rail i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent); transition: width .1s linear; }
 .motor-bars .meter.sat .rail i { background: var(--ink); }
-.motor-bars .meter output { font-family: var(--mono); font-size: .74rem; text-align: right; }
+.motor-bars .meter output { font-family: var(--mono); font-size: .74rem; text-align: right; color: var(--ink); }
 .lab-note { font-family: var(--mono); font-size: .6rem; letter-spacing: .06em; color: var(--ink-3); margin: .9rem 0 0; }
 .gauge-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; margin-bottom: 1rem; }
 .gauge { text-align: center; }

@@ -66,10 +66,12 @@
   <div class="hero-shade"></div>
   <svg class="flight-path" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <path class="dash" d="M-40 620 C 260 560, 420 430, 700 420 C 980 410, 1140 300, 1480 236" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1"/>
-    <g transform="translate(1066 332) rotate(-14)" fill="rgba(255,255,255,.9)">
-      <path d="M0 0 L18 -3 L22 0 L18 3 Z"/>
-      <path d="M6 -2 L10 -11 L12 -11 L11 -2 Z"/>
-      <path d="M6 2 L10 11 L12 11 L11 2 Z"/>
+    <g transform="translate(1067.5 348.25) rotate(-17.37)" fill="rgba(255,255,255,.92)">
+      <path d="M-2 0 L2 -1.7 L16 -1.9 L23 0 L16 1.9 L2 1.7 Z"/>
+      <path d="M14 -1.6 L6.5 -12.5 L3.8 -12.5 L9.2 -1.4 Z"/>
+      <path d="M14 1.6 L6.5 12.5 L3.8 12.5 L9.2 1.4 Z"/>
+      <path d="M3.8 -1.2 L0.2 -5.4 L-1.6 -5.4 L1.2 -1.0 Z"/>
+      <path d="M3.8 1.2 L0.2 5.4 L-1.6 5.4 L1.2 1.0 Z"/>
     </g>
   </svg>
   <div class="hero-inner">
@@ -197,7 +199,7 @@
         <p class="eyebrow"><span data-zh="04 — 机体图纸">04 &nbsp;— Airframe, drawing plate</span></p>
         <h2>Drawn to<br><em>tolerance.</em></h2>
       </div>
-      <p class="sec-note" data-zh="参考四旋翼的正投影与剖面：45° 布局的 0.25 m 机臂、0.850 m 全展、32 N 推力上限。实体几何、尺寸链与中心线，都对应库里真实存在的默认参数。">Plan and section of the reference Quad-X: 0.25 m arms on 45°, 0.850 m span, 32 N thrust ceiling. Geometry, dimensions and centerlines map straight onto the library defaults.</p>
+      <p class="sec-note" data-zh="参考四旋翼的正投影与剖面：45° 布局的 0.25 m 机臂、0.600 m 全展、32 N 推力上限。实体几何、尺寸链与中心线，都对应库里真实存在的默认参数。">Plan and section of the reference Quad-X: 0.25 m arms on 45°, 0.600 m span, 32 N thrust ceiling. Geometry, dimensions and centerlines map straight onto the library defaults.</p>
     </div>
     <div class="cad-frame plate-dark reveal">
       <div class="cad-bar" role="tablist" aria-label="Drawing view">
@@ -228,7 +230,7 @@
               </g>
               <!-- centerlines -->
               <g stroke="#e0665a" stroke-width="1" stroke-dasharray="14 5 2 5" opacity=".75">
-                <line x1="430" y1="80" x2="430" y2="540"/>
+                <line x1="430" y1="80" x2="430" y2="516"/>
                 <line x1="170" y1="330" x2="690" y2="330"/>
               </g>
               <!-- frame plate -->
@@ -260,10 +262,10 @@
               </g>
               <!-- rotor swirl arrows -->
               <g fill="none" stroke="#ff6a2b" stroke-width="1.7" marker-end="url(#arrO)">
-                <path d="M504 168 A 70 70 0 0 1 572 159"/>
-                <path d="M358 293 A 70 70 0 0 0 287 270"/>
-                <path d="M287 390 A 70 70 0 0 1 356 499"/>
-                <path d="M592 498 A 70 70 0 0 0 577 405" transform="translate(-98 -64)"/>
+                <path d="M565.0 270.2 A 54 54 0 0 0 572.2 187.8"/>
+                <path d="M295.0 270.2 A 54 54 0 0 1 287.8 187.8"/>
+                <path d="M295.0 389.8 A 54 54 0 0 0 287.8 472.2"/>
+                <path d="M565.0 389.8 A 54 54 0 0 1 572.2 472.2"/>
               </g>
               <!-- hubs -->
               <g fill="#0f1418" stroke="#e8eef1" stroke-width="1.8">
@@ -276,62 +278,66 @@
               </g>
               <!-- motor labels -->
               <g font-family="IBM Plex Mono, monospace" font-size="13" fill="#e8eef1" text-anchor="middle">
-                <text x="534" y="146" fill="#ff8b57">M0 · FR</text>
-                <text x="326" y="146" fill="#ff8b57">M2 · FL</text>
-                <text x="326" y="516" fill="#ff8b57">M1 · RL</text>
-                <text x="534" y="516" fill="#ff8b57">M3 · RR</text>
+                <text x="534" y="134" fill="#ff8b57">M0 · FR</text>
+                <text x="326" y="134" fill="#ff8b57">M2 · FL</text>
+                <text x="326" y="526" fill="#ff8b57">M1 · RL</text>
+                <text x="534" y="526" fill="#ff8b57">M3 · RR</text>
               </g>
               <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#5f6c74" text-anchor="middle">
-                <text x="534" y="160">CCW</text><text x="326" y="160">CW</text>
-                <text x="326" y="530">CCW</text><text x="534" y="530">CW</text>
+                <text x="534" y="148">CCW</text><text x="326" y="148">CW</text>
+                <text x="326" y="540">CCW</text><text x="534" y="540">CW</text>
               </g>
               <!-- balloon callouts -->
               <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#e8eef1">
                 <g stroke="rgba(232,238,241,.5)" stroke-width="1" fill="none">
-                  <polyline points="616,206 660,162 700,162"/>
-                  <polyline points="244,206 200,162 160,162"/>
-                  <polyline points="244,454 200,498 160,498"/>
-                  <polyline points="616,454 660,498 700,498"/>
+                  <polyline points="378,278 262,162 161,162"/>
+                  <polyline points="600.8,199.0 638,162 699,162"/>
+                  <polyline points="315.4,444.6 262,498 161,498"/>
+                  <polyline points="502,392 608,498 699,498"/>
+                </g>
+                <g fill="#e8eef1">
+                  <circle cx="378" cy="278" r="2.4"/>
+                  <circle cx="600.8" cy="199.0" r="2.4"/>
+                  <circle cx="315.4" cy="444.6" r="2.4"/>
+                  <circle cx="502" cy="392" r="2.4"/>
                 </g>
                 <g fill="#0f1418" stroke="#e8eef1" stroke-width="1.2">
-                  <circle cx="712" cy="162" r="13"/><circle cx="148" cy="162" r="13"/>
+                  <circle cx="148" cy="162" r="13"/><circle cx="712" cy="162" r="13"/>
                   <circle cx="148" cy="498" r="13"/><circle cx="712" cy="498" r="13"/>
                 </g>
-                <text x="712" y="166" text-anchor="middle">4</text><text x="148" y="166" text-anchor="middle">4</text>
-                <text x="148" y="502" text-anchor="middle">4</text><text x="712" y="502" text-anchor="middle">4</text>
-                <text x="732" y="158" font-size="10.5" fill="#95a3ab">PROP</text>
-                <text x="106" y="158" font-size="10.5" fill="#95a3ab" text-anchor="end">ARM</text>
-                <text x="106" y="494" font-size="10.5" fill="#95a3ab" text-anchor="end">MOTOR</text>
-                <text x="732" y="494" font-size="10.5" fill="#95a3ab">PLATE</text>
+                <text x="148" y="166" text-anchor="middle">1</text><text x="712" y="166" text-anchor="middle">2</text>
+                <text x="148" y="502" text-anchor="middle">3</text><text x="712" y="502" text-anchor="middle">4</text>
+                <text x="128" y="166" font-size="10.5" fill="#95a3ab" text-anchor="end">ARM</text>
+                <text x="732" y="166" font-size="10.5" fill="#95a3ab">PROP</text>
+                <text x="128" y="502" font-size="10.5" fill="#95a3ab" text-anchor="end">MOTOR</text>
+                <text x="732" y="502" font-size="10.5" fill="#95a3ab">PLATE</text>
               </g>
               <!-- overall span dimension -->
               <g stroke="#58c4e6" stroke-width="1">
-                <line x1="254" y1="452" x2="254" y2="580"/>
-                <line x1="606" y1="452" x2="606" y2="580"/>
-                <line x1="262" y1="566" x2="598" y2="566" marker-start="url(#arrC)" marker-end="url(#arrC)"/>
+                <line x1="254" y1="452" x2="254" y2="588"/>
+                <line x1="606" y1="452" x2="606" y2="588"/>
+                <line x1="262" y1="576" x2="598" y2="576" marker-start="url(#arrC)" marker-end="url(#arrC)"/>
               </g>
-              <rect x="376" y="555" width="108" height="22" fill="#0a0d10"/>
-              <text x="430" y="571" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#58c4e6">0.850 SPAN</text>
-              <!-- arm dimension (rotated) -->
-              <g transform="translate(494 300) rotate(-45)" stroke="#58c4e6" stroke-width="1">
-                <line x1="0" y1="-30" x2="0" y2="0"/>
-                <line x1="150" y1="-30" x2="150" y2="0"/>
-                <line x1="4" y1="-18" x2="146" y2="-18" marker-start="url(#arrC)" marker-end="url(#arrC)"/>
-              </g>
-              <g transform="translate(558 268) rotate(-45)" text-anchor="middle">
-                <rect x="-56" y="-10" width="112" height="20" fill="#0a0d10"/>
-                <text x="0" y="4" font-family="IBM Plex Mono, monospace" font-size="13" fill="#58c4e6">4× 0.250 ARM</text>
-              </g>
-              <!-- datum -->
+              <rect x="370" y="565" width="120" height="22" fill="#0a0d10"/>
+              <text x="430" y="581" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#58c4e6">600 mm SPAN</text>
+              <!-- radial arm pitch circle dimension -->
+              <circle cx="430" cy="330" r="147.1" fill="none" stroke="#58c4e6" stroke-width="1" stroke-dasharray="10 4 2 4" opacity=".42"/>
+              <path d="M430 330 L573.9 299.4" fill="none" stroke="#58c4e6" stroke-width="1" marker-end="url(#arrC)"/>
+              <path d="M573.9 299.4 H622" fill="none" stroke="#58c4e6" stroke-width="1"/>
+              <text x="630" y="303.5" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#58c4e6">4× R 250 mm ARM</text>
+              <!-- section A-A cutting-plane datum -->
               <g fill="#e8eef1">
                 <path d="M430 62 L418 80 L442 80 Z" fill="none" stroke="#e8eef1" stroke-width="1.2"/>
                 <text x="430" y="54" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13">A</text>
+                <path d="M430 534 L418 516 L442 516 Z" fill="none" stroke="#e8eef1" stroke-width="1.2"/>
+                <text x="430" y="548" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13">A</text>
               </g>
               <!-- notes -->
               <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#5f6c74">
                 <text x="24" y="566">NOTES:</text>
-                <text x="24" y="582">1. ARM 0.250 TYP · 45° PATTERN</text>
+                <text x="24" y="582">1. ARM 250 mm TYP · 45°</text>
                 <text x="24" y="598">2. MOTOR ORDER FR · RL · FL · RR</text>
+                <text x="876" y="582" text-anchor="end">UNITS: MM</text>
                 <text x="876" y="598" text-anchor="end">THROTTLES CLAMPED [0,1]</text>
               </g>
             </g>
@@ -368,8 +374,8 @@
                 <line x1="506" y1="346" x2="524" y2="346"/><line x1="506" y1="414" x2="524" y2="414"/>
               </g>
               <!-- battery -->
-              <rect x="374" y="356" width="112" height="62" fill="rgba(255,106,43,.1)" stroke="#ff6a2b" stroke-width="1.6"/>
-              <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#ff8b57">
+              <rect x="358" y="356" width="144" height="62" fill="rgba(255,106,43,.1)" stroke="#ff6a2b" stroke-width="1.6"/>
+              <g font-family="IBM Plex Mono, monospace" font-size="10.2" fill="#ff8b57">
                 <text x="430" y="384" text-anchor="middle">4S · 1.5 kg AUW</text>
                 <text x="430" y="399" text-anchor="middle">Ixx 0.029 · Izz 0.055</text>
               </g>
@@ -391,22 +397,25 @@
                 <rect x="594" y="296" width="44" height="18" fill="none" stroke="#e8eef1" stroke-width="1.4"/>
                 <rect x="600" y="256" width="32" height="40" fill="url(#hatch)" stroke="#e8eef1" stroke-width="1.5"/>
                 <line x1="616" y1="256" x2="616" y2="232" stroke="#e8eef1" stroke-width="2.4"/>
-                <rect x="560" y="226" width="120" height="6" rx="3" fill="#e8eef1"/>
+                <rect x="528" y="226" width="176" height="6" rx="3" fill="#e8eef1"/>
+                <line x1="476" y1="229" x2="750" y2="229" stroke="rgba(232,238,241,.3)" stroke-width="1" stroke-dasharray="10 4 2 4"/>
               </g>
-              <!-- thrust arrow -->
+              <!-- thrust and weight vectors -->
               <g stroke="#ff6a2b" stroke-width="1.8" fill="none" marker-end="url(#arrO)">
-                <path d="M430 540 C 430 500, 402 470, 402 380"/>
-                <path d="M470 246 L470 168"/>
+                <path d="M284 218 L284 150"/>
+                <path d="M616 218 L616 150" opacity=".55"/>
+                <path d="M430 448 L430 508"/>
               </g>
-              <text x="486" y="180" font-family="IBM Plex Mono, monospace" font-size="13" fill="#ff8b57">THRUST N</text>
+              <text x="298" y="162" font-family="IBM Plex Mono, monospace" font-size="13" fill="#ff8b57">ROTOR THRUST</text>
+              <text x="430" y="528" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#ff8b57">mg · 14.71 N</text>
               <!-- dimensions -->
               <g stroke="#58c4e6" stroke-width="1">
                 <line x1="318" y1="330" x2="196" y2="330"/>
                 <line x1="318" y1="432" x2="196" y2="432"/>
-                <line x1="208" y1="326" x2="208" y2="436" marker-start="url(#arrC)" marker-end="url(#arrC)"/>
+                <line x1="208" y1="334" x2="208" y2="428" marker-start="url(#arrC)" marker-end="url(#arrC)"/>
               </g>
-              <rect x="158" y="370" width="96" height="20" fill="#0a0d10"/>
-              <text x="206" y="384" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#58c4e6">0.102 STACK</text>
+              <rect x="148" y="370" width="116" height="20" fill="#0a0d10"/>
+              <text x="206" y="384" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#58c4e6">102 mm STACK</text>
               <!-- notes -->
               <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#5f6c74">
                 <text x="24" y="586">PLATES: CARBON · SECTION HATCH SHOWN · UNITS MM</text>
@@ -416,7 +425,7 @@
         </svg>
       </div>
       <div class="cad-foot">
-        <span>X <b id="curX">430</b> &nbsp; Y <b id="curY">330</b> &nbsp; mm</span>
+        <span>X <b id="curX">0</b> &nbsp; Y <b id="curY">0</b> &nbsp; mm</span>
         <span data-zh="图层：几何 · 尺寸 · 中心线">LAYER: <b>GEOMETRY · DIMENSIONS · CENTERLINES</b></span>
         <span>DWG MFLY-6DOF-01 · ISO 128</span>
       </div>
@@ -471,29 +480,29 @@
   </div>
   <div class="studio-shade"></div>
   <div class="studio-callouts" aria-hidden="true">
-    <svg viewBox="0 0 1536 928" preserveAspectRatio="none">
-<g font-family="IBM Plex Mono, monospace" font-size="15" letter-spacing="1.6" fill="#f0f2f4">
-        <text x="400" y="88"><tspan fill="#ff5a1a">01</tspan><tspan dx="10">ROTOR MODEL</tspan></text>
-        <text x="400" y="110" font-size="12.5" fill="#9ba4ab" letter-spacing="0.8">k_t 1.2e-5 · k_q 2.0e-7</text>
-        <text x="1470" y="76" text-anchor="end"><tspan fill="#ff5a1a">02</tspan><tspan dx="10">MIXER</tspan></text>
-        <text x="1470" y="98" font-size="12.5" fill="#9ba4ab" letter-spacing="0.8" text-anchor="end">Quad-X · clamp [0, 1]</text>
-        <text x="420" y="822"><tspan fill="#ff5a1a">03</tspan><tspan dx="10">PLANT</tspan></text>
-        <text x="420" y="844" font-size="12.5" fill="#9ba4ab" letter-spacing="0.8">Quadrotor6DoF · 13 states</text>
-        <text x="1490" y="852" text-anchor="end"><tspan fill="#ff5a1a">04</tspan><tspan dx="10">GUIDANCE</tspan></text>
-        <text x="1490" y="874" font-size="12.5" fill="#9ba4ab" letter-spacing="0.8" text-anchor="end">quaternion PD · 2.0 N·m</text>
+    <svg viewBox="0 0 1536 928" preserveAspectRatio="xMidYMid meet">
+      <g font-family="IBM Plex Mono, monospace" font-size="15" letter-spacing="1.6" fill="#f0f2f4">
+        <text x="480" y="84"><tspan class="no" fill="#ff6a2b">01</tspan><tspan dx="10">ROTOR MODEL</tspan></text>
+        <text class="sub" x="480" y="106" font-size="12.5" fill="#9ba4ab" letter-spacing="0.8">k_t 1.2e-5 · k_q 2.0e-7</text>
+        <text x="1468" y="84" text-anchor="end"><tspan class="no" fill="#ff6a2b">02</tspan><tspan dx="10">MIXER</tspan></text>
+        <text class="sub" x="1468" y="106" font-size="12.5" fill="#9ba4ab" letter-spacing="0.8" text-anchor="end">Quad-X · clamp [0, 1]</text>
+        <text x="480" y="838"><tspan class="no" fill="#ff6a2b">03</tspan><tspan dx="10">PLANT</tspan></text>
+        <text class="sub" x="480" y="860" font-size="12.5" fill="#9ba4ab" letter-spacing="0.8">Quadrotor6DoF · 13 states</text>
+        <text x="1468" y="838" text-anchor="end"><tspan class="no" fill="#ff6a2b">04</tspan><tspan dx="10">GUIDANCE</tspan></text>
+        <text class="sub" x="1468" y="860" font-size="12.5" fill="#9ba4ab" letter-spacing="0.8" text-anchor="end">quaternion PD · 2.0 N·m</text>
       </g>
-      <line x1="404" y1="128" x2="546" y2="185"/>
-      <circle class="core" cx="556" cy="190" r="3.4"/>
-      <circle class="dot" cx="567" cy="196" r="12"/>
-      <line x1="1238" y1="104" x2="1094" y2="142"/>
-      <circle class="core" cx="1082" cy="147" r="3.4"/>
-      <circle class="dot" cx="1068" cy="154" r="12"/>
-      <line x1="432" y1="798" x2="602" y2="582"/>
-      <circle class="core" cx="615" cy="572" r="3.4"/>
-      <circle class="dot" cx="626" cy="562" r="12"/>
-      <line x1="1236" y1="832" x2="1188" y2="632"/>
-      <circle class="core" cx="1181" cy="615" r="3.4"/>
-      <circle class="dot" cx="1174" cy="600" r="12"/>
+      <polyline class="lead-line" fill="none" points="480,118 592,118 666.8,191.9"/>
+      <circle class="ring" cx="676" cy="198" r="11"/>
+      <circle class="core" cx="676" cy="198" r="3.4"/>
+      <polyline class="lead-line" fill="none" points="1468,118 1284,118 1138.2,274.6"/>
+      <circle class="ring" cx="1130" cy="282" r="11"/>
+      <circle class="core" cx="1130" cy="282" r="3.4"/>
+      <polyline class="lead-line" fill="none" points="480,814 612,814 848.7,544.3"/>
+      <circle class="ring" cx="856" cy="536" r="11"/>
+      <circle class="core" cx="856" cy="536" r="3.4"/>
+      <polyline class="lead-line" fill="none" points="1468,814 1260,514 977,514"/>
+      <circle class="ring" cx="966" cy="514" r="11"/>
+      <circle class="core" cx="966" cy="514" r="3.4"/>
     </svg>
   </div>
   <div class="studio-in">
@@ -537,7 +546,7 @@
   <span class="tok-k">let mut</span> s = @linear.Vec::of([
     <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>,
     <span class="tok-n">1.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>,
-    <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>,
+    <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>,
   ])
   <span class="tok-k">let</span> u = @linear.Vec::of([
     @moonfly.hover_thrust(<span class="tok-n">1.5</span>) * <span class="tok-n">1.2</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>,
@@ -643,8 +652,9 @@ cadSvg.addEventListener("pointermove", (e) => {
   const ox = (r.width - 900 * scale) / 2, oy = (r.height - 620 * scale) / 2;
   const x = (e.clientX - r.left - ox) / scale, y = (e.clientY - r.top - oy) / scale;
   if (x >= 0 && x <= 900 && y >= 0 && y <= 620) {
-    $("curX").textContent = x.toFixed(0);
-    $("curY").textContent = y.toFixed(0);
+    const mm = 250 / (104 * Math.SQRT2);
+    $("curX").textContent = String(Math.round((x - 430) * mm));
+    $("curY").textContent = String(Math.round((330 - y) * mm));
   }
 });
 
@@ -666,9 +676,9 @@ function updateMix() {
   }
   $("sumT").textContent = res.thrust.toFixed(1) + " N";
   const top = $("stTop"), tag = $("stTag"), txt = $("stTxt");
-  top.textContent = res.clamped ? "SATURATED — CLAMPED" : "WITHIN ENVELOPE";
+  top.textContent = res.clamped ? L("SATURATED — CLAMPED", "饱和 — 已钳位") : L("WITHIN ENVELOPE", "包线内");
   top.classList.toggle("warn", res.clamped);
-  tag.textContent = res.clamped ? "SATURATED" : "IN ENVELOPE";
+  tag.textContent = res.clamped ? L("SATURATED", "已饱和") : L("IN ENVELOPE", "包线内");
   tag.style.color = res.clamped ? "var(--accent)" : "#7fe08f";
   txt.textContent = res.clamped
     ? L("One or more throttles reached the 0 / 1 rail", "至少一路油门触到 0 / 1 边界")
