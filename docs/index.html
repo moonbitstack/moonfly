@@ -543,18 +543,18 @@
   <span class="tok-k">let</span> atm = @moonfly.isa(<span class="tok-n">0.0</span>)
   println(<span class="tok-s">"ISA 0m rho="</span> + atm.density_kg_m3.to_string())
   <span class="tok-k">let</span> quad = @vehicle.Quadrotor6DoF::new()
-  <span class="tok-k">let mut</span> s = @linear.Vec::of([
+  <span class="tok-k">let mut</span> s = @spec.vof([
     <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>,
     <span class="tok-n">1.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>,
     <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>,
   ])
-  <span class="tok-k">let</span> u = @linear.Vec::of([
+  <span class="tok-k">let</span> u = @spec.vof([
     @moonfly.hover_thrust(<span class="tok-n">1.5</span>) * <span class="tok-n">1.2</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>,
   ])
   <span class="tok-k">for</span> _i = <span class="tok-n">0</span>; _i &lt; <span class="tok-n">200</span>; _i = _i + <span class="tok-n">1</span> {
     s = quad.step(s, u, <span class="tok-n">0.01</span>)
   }
-  println(<span class="tok-s">"Quad 2s z="</span> + s.get(<span class="tok-n">2</span>).to_string() + <span class="tok-s">" vz="</span> + s.get(<span class="tok-n">5</span>).to_string())
+  println(<span class="tok-s">"Quad 2s z="</span> + @spec.vget(s, <span class="tok-n">2</span>).to_string() + <span class="tok-s">" vz="</span> + @spec.vget(s, <span class="tok-n">5</span>).to_string())
 }</code></pre>
         <div class="code-out"><span class="lbl">stdout</span><div>ISA 0m rho=1.225000018124288</div><div>Quad 2s z=3.92266000000001 vz=3.92266000000001</div></div>
       </div>

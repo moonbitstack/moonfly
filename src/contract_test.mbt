@@ -2,20 +2,20 @@
 test "root facade steps models and controllers through the contract" {
   let quad = @vehicle.Quadrotor6DoF::new()
   let model = quad.dynamics()
-  let state = @linear.Vec::of([
+  let state = @spec.vof([
     0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
   ])
-  let u = @linear.Vec::of([@moonfly.hover_thrust(1.5), 0.0, 0.0, 0.0])
+  let u = @spec.vof([@moonfly.hover_thrust(1.5), 0.0, 0.0, 0.0])
   let after = @moonfly.step_model(model, state, u, 0.01)
-  assert_true(after.get(2).abs() < 1.0e-9)
-  assert_true(after.get(6) > 0.99)
+  assert_true(@spec.vget(after, 2).abs() < 1.0e-9)
+  assert_true(@spec.vget(after, 6) > 0.99)
 
   let ctrl = @guidance.QuatAttitudeController::new()
-  let att = @linear.Vec::of([1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
-  let tx = @linear.Vec::of([0.9961946980917455, 0.0, 0.08715574274765817, 0.0])
+  let att = @spec.vof([1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
+  let tx = @spec.vof([0.9961946980917455, 0.0, 0.08715574274765817, 0.0])
   let tau = @moonfly.update_controller(ctrl, att, tx, 0.01)
-  assert_true(tau.get(1) > 0.0)
-  assert_true(tau.get(0) == 0.0 && tau.get(2) == 0.0)
+  assert_true(@spec.vget(tau, 1) > 0.0)
+  assert_true(@spec.vget(tau, 0) == 0.0 && @spec.vget(tau, 2) == 0.0)
 }
 
 ///|

@@ -8,7 +8,7 @@ import {
   "moonbitstack/moonfly/guidance",
   "moonbitstack/moonfly/mixer",
   "moonbitstack/moonfly/vehicle",
-  "moonbitstack/moonmcl/linear",
+  "moonbitstack/moonmcl/spec",
 }
 
 supported_targets = "js"

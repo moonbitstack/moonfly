@@ -3,8 +3,8 @@ package "moonbitstack/moonfly"
 
 import {
   "moonbitstack/moonfly/aero",
-  "moonbitstack/moonmcl/contract",
-  "moonbitstack/moonmcl/linear",
+  "moonbitstack/moonmcl/spec",
+  "moonbitstack/moonvec",
 }
 
 // Values
@@ -12,9 +12,11 @@ pub fn hover_thrust(Double, gravity? : Double) -> Double
 
 pub fn isa(Double) -> @aero.IsaState
 
-pub fn step_model(&@contract.Model, @linear.Vec, @linear.Vec, Double) -> @linear.Vec
+pub fn run_sil(&@spec.Model, @moonvec.NDArray, (@moonvec.NDArray, Int32) -> @moonvec.NDArray, Double, Int32) -> @moonvec.NDArray
 
-pub fn update_controller(&@contract.Controller, @linear.Vec, @linear.Vec, Double) -> @linear.Vec
+pub fn step_model(&@spec.Model, @moonvec.NDArray, @moonvec.NDArray, Double) -> @moonvec.NDArray
+
+pub fn update_controller(&@spec.Controller, @moonvec.NDArray, @moonvec.NDArray, Double) -> @moonvec.NDArray
 
 // Errors
 

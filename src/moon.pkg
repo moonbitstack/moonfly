@@ -1,11 +1,14 @@
 import {
   "moonbitstack/moonfly/aero",
-  "moonbitstack/moonmcl/contract",
-  "moonbitstack/moonmcl/linear",
+  "moonbitstack/moonmcl/spec",
+  "moonbitstack/moonvec",
 }
 
 import {
-  "moonbitstack/moonfly/mixer",
-  "moonbitstack/moonfly/vehicle",
   "moonbitstack/moonfly/guidance",
+  "moonbitstack/moonfly/mixer",
+  "moonbitstack/moonfly/nav",
+  "moonbitstack/moonfly/vehicle",
+  "moonbitstack/moonmath/lie",
+  "moonbitstack/moonrand/xoshiro",
 } for "test"

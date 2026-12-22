@@ -3,10 +3,19 @@ package "moonbitstack/moonfly/aero"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitstack/moonrand/contract",
+  "moonbitstack/moonvec",
+  "moonbitstack/moonvec/interp",
 }
 
 // Values
+pub fn gravity_wgs84(Double, Double) -> Double
+
+pub fn gust_1cos(Double, length_m? : Double, peak_m_s? : Double) -> Double
+
 pub fn isa(Double) -> IsaState
+
+pub fn wind_shear(Double, ref_alt_m? : Double, ref_speed_m_s? : Double, dir_rad? : Double, exponent? : Double) -> (Double, Double, Double)
 
 // Errors
 
@@ -19,7 +28,38 @@ pub(all) struct AeroPolar {
   k_induced : Double
 }
 pub fn AeroPolar::forces(Self, Double, Double, Double, Double) -> (Double, Double)
+pub fn AeroPolar::forces_viterna(Self, Double, Double, Double, Double, alpha_stall? : Double, cd_max? : Double) -> (Double, Double)
 pub fn AeroPolar::new(cl0? : Double, cl_alpha? : Double, cd0? : Double, k_induced? : Double) -> Self
+
+pub struct AeroTable {
+  grid : @interp.RegularGrid
+}
+pub fn AeroTable::eval(Self, Double, Double, Double) -> Double
+pub fn AeroTable::new(Array[Double], Array[Double], Array[Double], Array[Double]) -> Self raise @moonvec.Refused
+
+pub struct DrydenFilter {
+  scale_len_m : Double
+  sigma_m_s : Double
+  mut ug : Double
+  mut vg : Double
+  mut wg : Double
+}
+pub fn DrydenFilter::new(scale_len_m? : Double, sigma_m_s? : Double) -> Self
+pub fn DrydenFilter::step(Self, Double, Double, &@contract.Rng) -> (Double, Double, Double)
+
+#derive(Eq, @debug.Debug)
+pub(all) struct HydroModel {
+  water_rho_kg_m3 : Double
+  displaced_vol_m3 : Double
+  gravity : Double
+  bg_z_m : Double
+  added_mass : Array[Double]
+  lin_damp : Array[Double]
+  quad_damp : Array[Double]
+}
+pub fn HydroModel::damping_wrench(Self, ArrayView[Double]) -> Array[Double]
+pub fn HydroModel::new(water_rho_kg_m3? : Double, displaced_vol_m3? : Double, gravity? : Double, bg_z_m? : Double, added_mass? : Array[Double], lin_damp? : Array[Double], quad_damp? : Array[Double]) -> Self
+pub fn HydroModel::restoring_wrench(Self, Double, Double, Double) -> (Double, Double, Double)
 
 #derive(Eq, @debug.Debug)
 pub(all) struct IsaState {

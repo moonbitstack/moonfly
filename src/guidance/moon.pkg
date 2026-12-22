@@ -1,5 +1,6 @@
 import {
+  "moonbitlang/core/debug",
   "moonbitlang/core/math",
-  "moonbitstack/moonmcl/contract",
-  "moonbitstack/moonmcl/linear",
+  "moonbitstack/moonmath/lie",
+  "moonbitstack/moonmcl/spec",
 }

@@ -198,27 +198,27 @@ rudder=0.18 throttle=0.5</div></div>
         <div class="codeblock__bar"><span>MoonBit</span><b>guide_4.mbt</b></div>
 <pre data-lang="mbt"><code><span class="tok-k">test</span> <span class="tok-s">"guide quad and rocket"</span> {
   <span class="tok-k">let</span> quad = @vehicle.Quadrotor6DoF::new()
-  <span class="tok-k">let mut</span> s = @linear.Vec::of([
+  <span class="tok-k">let mut</span> s = @spec.vof([
     <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">1.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>,
     <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>,
   ])
-  <span class="tok-k">let</span> u = @linear.Vec::of([@moonfly.hover_thrust(<span class="tok-n">1.5</span>) * <span class="tok-n">1.2</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>])
+  <span class="tok-k">let</span> u = @spec.vof([@moonfly.hover_thrust(<span class="tok-n">1.5</span>) * <span class="tok-n">1.2</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>])
   <span class="tok-k">for</span> _i = <span class="tok-n">0</span>; _i &lt; <span class="tok-n">200</span>; _i = _i + <span class="tok-n">1</span> {
     s = quad.step(s, u, <span class="tok-n">0.01</span>)
   }
-  println(<span class="tok-s">"z="</span> + s.get(<span class="tok-n">2</span>).to_string())
-  println(<span class="tok-s">"vz="</span> + s.get(<span class="tok-n">5</span>).to_string())
+  println(<span class="tok-s">"z="</span> + @spec.vget(s, <span class="tok-n">2</span>).to_string())
+  println(<span class="tok-s">"vz="</span> + @spec.vget(s, <span class="tok-n">5</span>).to_string())
 
   <span class="tok-k">let</span> rocket = @vehicle.Rocket6DoF::new()
   <span class="tok-k">let</span> plant = rocket.dynamics()
-  <span class="tok-k">let mut</span> rs = @linear.Vec::of([<span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">15.0</span>])
-  <span class="tok-k">let</span> ru = @linear.Vec::of([<span class="tok-n">400.0</span>])
+  <span class="tok-k">let mut</span> rs = @spec.vof([<span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">15.0</span>])
+  <span class="tok-k">let</span> ru = @spec.vof([<span class="tok-n">400.0</span>])
   <span class="tok-k">for</span> _i = <span class="tok-n">0</span>; _i &lt; <span class="tok-n">50</span>; _i = _i + <span class="tok-n">1</span> {
     rs = @moonfly.step_model(plant, rs, ru, <span class="tok-n">0.02</span>)
   }
-  println(<span class="tok-s">"alt="</span> + rs.get(<span class="tok-n">0</span>).to_string())
-  println(<span class="tok-s">"vz="</span> + rs.get(<span class="tok-n">1</span>).to_string())
-  println(<span class="tok-s">"mass="</span> + rs.get(<span class="tok-n">2</span>).to_string())
+  println(<span class="tok-s">"alt="</span> + @spec.vget(rs, <span class="tok-n">0</span>).to_string())
+  println(<span class="tok-s">"vz="</span> + @spec.vget(rs, <span class="tok-n">1</span>).to_string())
+  println(<span class="tok-s">"mass="</span> + @spec.vget(rs, <span class="tok-n">2</span>).to_string())
 }</code></pre>
         <div class="code-out"><span class="lbl">stdout</span><div>z=3.92266000000001
 vz=3.92266000000001
@@ -233,7 +233,7 @@ mass=14.81459705218585</div></div>
     <section class="guide-sec" id="guidance">
       <p class="eyebrow"><span data-zh="05 — 控制律">05 &nbsp;— Control laws</span></p>
       <h2>Guidance laws</h2>
-      <p data-zh="三个控制律各管一段：四元数 PD 控制器实现 <code>@contract.Controller</code> 并输出限幅力矩；TECS 把总能量误差分给油门与俯仰；L1 把偏航角变成侧向加速度。">Three laws, one each: a quaternion PD controller implements <code>@contract.Controller</code> and returns clamped torques; TECS splits energy error between throttle and pitch; L1 turns track angle into lateral acceleration.</p>
+      <p data-zh="三个控制律各管一段：四元数 PD 控制器实现 <code>@spec.Controller</code> 并输出限幅力矩；TECS 把总能量误差分给油门与俯仰；L1 把偏航角变成侧向加速度。">Three laws, one each: a quaternion PD controller implements <code>@spec.Controller</code> and returns clamped torques; TECS splits energy error between throttle and pitch; L1 turns track angle into lateral acceleration.</p>
       <div class="codeblock">
         <div class="codeblock__bar"><span>MoonBit</span><b>guide_5.mbt</b></div>
 <pre data-lang="mbt"><code><span class="tok-k">test</span> <span class="tok-s">"guide guidance"</span> {
@@ -243,13 +243,13 @@ mass=14.81459705218585</div></div>
   <span class="tok-k">let</span> l1 = @guidance.L1LateralGuidance::new()
   println(<span class="tok-s">"alat="</span> + l1.lateral_accel(<span class="tok-n">20.0</span>, <span class="tok-n">0.2</span>).to_string())
   <span class="tok-k">let</span> ctrl = @guidance.QuatAttitudeController::new(kp=<span class="tok-n">100.0</span>, kd=<span class="tok-n">0.0</span>, max_torque=<span class="tok-n">1.5</span>)
-  <span class="tok-k">let</span> tau = @contract.Controller::update(
+  <span class="tok-k">let</span> tau = @spec.Controller::update(
     ctrl,
-    @linear.Vec::of([<span class="tok-n">1.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>]),
-    @linear.Vec::of([<span class="tok-n">0.9800665778412416</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.19866933079506122</span>, <span class="tok-n">0.0</span>]),
+    @spec.vof([<span class="tok-n">1.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>]),
+    @spec.vof([<span class="tok-n">0.9800665778412416</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.19866933079506122</span>, <span class="tok-n">0.0</span>]),
     <span class="tok-n">0.01</span>,
   )
-  println(<span class="tok-s">"ty="</span> + tau.get(<span class="tok-n">1</span>).to_string())
+  println(<span class="tok-s">"ty="</span> + @spec.vget(tau, <span class="tok-n">1</span>).to_string())
 }</code></pre>
         <div class="code-out"><span class="lbl">stdout</span><div>throttle=1 pitch=0.45
 alat=1.9617730948274863
@@ -270,27 +270,27 @@ ty=1.5</div></div>
   <span class="tok-k">let</span> model = quad.dynamics()
   <span class="tok-k">let</span> ctrl = @guidance.QuatAttitudeController::new()
   <span class="tok-k">let</span> mixer = @mixer.QuadXMixer::new()
-  <span class="tok-k">let mut</span> state = @linear.Vec::of([
+  <span class="tok-k">let mut</span> state = @spec.vof([
     <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">1.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>,
     <span class="tok-n">0.0</span>, <span class="tok-n">0.0</span>,
   ])
-  <span class="tok-k">let</span> target = @linear.Vec::of([
+  <span class="tok-k">let</span> target = @spec.vof([
     <span class="tok-n">0.9961946980917455</span>, <span class="tok-n">0.0</span>, <span class="tok-n">0.08715574274765817</span>, <span class="tok-n">0.0</span>,
   ])
   <span class="tok-k">for</span> _i = <span class="tok-n">0</span>; _i &lt; <span class="tok-n">120</span>; _i = _i + <span class="tok-n">1</span> {
-    <span class="tok-k">let</span> att = @linear.Vec::of([
-      state.get(<span class="tok-n">6</span>), state.get(<span class="tok-n">7</span>), state.get(<span class="tok-n">8</span>), state.get(<span class="tok-n">9</span>), state.get(<span class="tok-n">10</span>),
-      state.get(<span class="tok-n">11</span>), state.get(<span class="tok-n">12</span>),
+    <span class="tok-k">let</span> att = @spec.vof([
+      @spec.vget(state, <span class="tok-n">6</span>), @spec.vget(state, <span class="tok-n">7</span>), @spec.vget(state, <span class="tok-n">8</span>), @spec.vget(state, <span class="tok-n">9</span>), @spec.vget(state, <span class="tok-n">10</span>),
+      @spec.vget(state, <span class="tok-n">11</span>), @spec.vget(state, <span class="tok-n">12</span>),
     ])
     <span class="tok-k">let</span> torque = @moonfly.update_controller(ctrl, att, target, <span class="tok-n">0.01</span>)
     <span class="tok-k">let</span> u = mixer.mix(
-      @moonfly.hover_thrust(<span class="tok-n">1.5</span>), torque.get(<span class="tok-n">0</span>), torque.get(<span class="tok-n">1</span>), torque.get(<span class="tok-n">2</span>),
+      @moonfly.hover_thrust(<span class="tok-n">1.5</span>), @spec.vget(torque, <span class="tok-n">0</span>), @spec.vget(torque, <span class="tok-n">1</span>), @spec.vget(torque, <span class="tok-n">2</span>),
     )
     <span class="tok-k">let</span> (thrust, tx, ty, tz) = mixer.forward_wrench(u)
-    state = @moonfly.step_model(model, state, @linear.Vec::of([thrust, tx, ty, tz]), <span class="tok-n">0.01</span>)
+    state = @moonfly.step_model(model, state, @spec.vof([thrust, tx, ty, tz]), <span class="tok-n">0.01</span>)
   }
-  println(<span class="tok-s">"z="</span> + state.get(<span class="tok-n">2</span>).to_string())
-  println(<span class="tok-s">"qy="</span> + state.get(<span class="tok-n">8</span>).to_string())
+  println(<span class="tok-s">"z="</span> + @spec.vget(state, <span class="tok-n">2</span>).to_string())
+  println(<span class="tok-s">"qy="</span> + @spec.vget(state, <span class="tok-n">8</span>).to_string())
 }</code></pre>
         <div class="code-out"><span class="lbl">stdout</span><div>z=-0.02600956852420417
 qy=0.07579981232457896</div></div>

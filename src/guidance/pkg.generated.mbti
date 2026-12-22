@@ -3,11 +3,12 @@ package "moonbitstack/moonfly/guidance"
 
 import {
   "moonbitlang/core/debug",
-  "moonbitstack/moonmcl/contract",
-  "moonbitstack/moonmcl/linear",
+  "moonbitstack/moonmcl/spec",
+  "moonbitstack/moonvec",
 }
 
 // Values
+pub fn wind_corrected_heading((Double, Double), (Double, Double), (Double, Double), Double) -> Double
 
 // Errors
 
@@ -21,13 +22,53 @@ pub fn L1LateralGuidance::lateral_accel(Self, Double, Double) -> Double
 pub fn L1LateralGuidance::new(l1_period? : Double, l1_damping? : Double) -> Self
 
 #derive(Eq, @debug.Debug)
+pub(all) enum MissionPhase {
+  Preflight
+  Takeoff
+  Waypoint
+  Loiter
+  Rtl
+  Land
+  Complete
+}
+
+pub struct MissionRunner {
+  home : (Double, Double, Double)
+  takeoff_alt_m : Double
+  waypoints : Array[Waypoint]
+  mut phase : MissionPhase
+  mut wp_idx : Int32
+  fence_radius_m : Double
+}
+pub fn MissionRunner::arm_and_launch(Self) -> Unit
+pub fn MissionRunner::new(Array[Waypoint], home? : (Double, Double, Double), takeoff_alt_m? : Double, fence_radius_m? : Double) -> Self
+pub fn MissionRunner::update(Self, (Double, Double, Double)) -> (MissionPhase, (Double, Double, Double))
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ProportionalNav {
+  nav_gain : Double
+  max_accel : Double
+}
+pub fn ProportionalNav::accel(Self, (Double, Double, Double), (Double, Double, Double), target_accel? : (Double, Double, Double)) -> (Double, Double, Double)
+pub fn ProportionalNav::new(nav_gain? : Double, max_accel? : Double) -> Self
+
+#derive(Eq, @debug.Debug)
 pub(all) struct QuatAttitudeController {
   kp : Double
   kd : Double
   max_torque : Double
 }
 pub fn QuatAttitudeController::new(kp? : Double, kd? : Double, max_torque? : Double) -> Self
-pub impl @contract.Controller for QuatAttitudeController
+pub impl @spec.Controller for QuatAttitudeController
+
+#derive(Eq, @debug.Debug)
+pub(all) struct So3AttitudeController {
+  kr : Double
+  kw : Double
+  max_torque : Double
+}
+pub fn So3AttitudeController::new(kr? : Double, kw? : Double, max_torque? : Double) -> Self
+pub impl @spec.Controller for So3AttitudeController
 
 #derive(Eq, @debug.Debug)
 pub(all) struct TecsController {
@@ -38,6 +79,15 @@ pub(all) struct TecsController {
 }
 pub fn TecsController::compute(Self, Double, Double, Double, Double, Double) -> (Double, Double)
 pub fn TecsController::new(kp_e? : Double, kp_b? : Double, min_throttle? : Double, max_throttle? : Double) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Waypoint {
+  x_m : Double
+  y_m : Double
+  z_m : Double
+  accept_radius_m : Double
+}
+pub fn Waypoint::new(Double, Double, Double, accept_radius_m? : Double) -> Self
 
 // Type aliases
 

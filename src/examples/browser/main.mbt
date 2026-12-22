@@ -96,7 +96,7 @@ pub fn mix_json(
 pub fn hover_trace_json(dt : Double, steps : Int32) -> String {
   let quad = @vehicle.Quadrotor6DoF::new()
   let hover = @moonfly.hover_thrust(1.5)
-  let mut s = @linear.Vec::of([
+  let mut s = @spec.vof([
     0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
   ])
   let mut zs = ""
@@ -105,17 +105,17 @@ pub fn hover_trace_json(dt : Double, steps : Int32) -> String {
   let mut thrusts = ""
   let mut i = 0
   while i <= steps {
-    let qw = s.get(6)
-    let qx = s.get(7)
+    let qw = @spec.vget(s, 6)
+    let qx = @spec.vget(s, 7)
     let roll = 2.0 * @math.atan2(qx.abs(), qw.abs()) * 180.0 / 3.141592653589793
     let signed_roll = if qx < 0.0 { -roll } else { roll }
-    zs = zs + (if i == 0 { "" } else { "," }) + num(s.get(2))
-    vzs = vzs + (if i == 0 { "" } else { "," }) + num(s.get(5))
+    zs = zs + (if i == 0 { "" } else { "," }) + num(@spec.vget(s, 2))
+    vzs = vzs + (if i == 0 { "" } else { "," }) + num(@spec.vget(s, 5))
     rolls = rolls + (if i == 0 { "" } else { "," }) + num(signed_roll)
     thrusts = thrusts + (if i == 0 { "" } else { "," }) + num(hover * 1.2)
     if i < steps {
       let tx = if i < 15 { 0.04 } else { 0.0 }
-      let u = @linear.Vec::of([hover * 1.2, tx, 0.0, 0.0])
+      let u = @spec.vof([hover * 1.2, tx, 0.0, 0.0])
       s = quad.step(s, u, dt)
     }
     i = i + 1
@@ -150,8 +150,8 @@ pub fn rocket_trace_json(
   let rocket = @vehicle.Rocket6DoF::new()
   let plant = rocket.dynamics()
   let thrust = 400.0
-  let u = @linear.Vec::of([thrust])
-  let mut s = @linear.Vec::of([0.0, 0.0, 15.0])
+  let u = @spec.vof([thrust])
+  let mut s = @spec.vof([0.0, 0.0, 15.0])
   let mut alts = ""
   let mut vzs = ""
   let mut masses = ""
@@ -159,11 +159,11 @@ pub fn rocket_trace_json(
   let total = burn_steps + coast_steps
   let mut i = 0
   while i <= total {
-    let has_prop = s.get(2) > 10.0
+    let has_prop = @spec.vget(s, 2) > 10.0
     let live = if i < burn_steps && has_prop { thrust } else { 0.0 }
-    alts = alts + (if i == 0 { "" } else { "," }) + num(s.get(0))
-    vzs = vzs + (if i == 0 { "" } else { "," }) + num(s.get(1))
-    masses = masses + (if i == 0 { "" } else { "," }) + num(s.get(2))
+    alts = alts + (if i == 0 { "" } else { "," }) + num(@spec.vget(s, 0))
+    vzs = vzs + (if i == 0 { "" } else { "," }) + num(@spec.vget(s, 1))
+    masses = masses + (if i == 0 { "" } else { "," }) + num(@spec.vget(s, 2))
     thrusts = thrusts + (if i == 0 { "" } else { "," }) + num(live)
     if i < total {
       s = plant.step(s, u, dt)
@@ -236,14 +236,14 @@ pub fn attitude_json(
   max_torque : Double,
 ) -> String {
   let ctrl = @guidance.QuatAttitudeController::new(kp~, kd~, max_torque~)
-  let state = @linear.Vec::of([qw, qx, qy, qz, wx, wy, wz])
-  let target = @linear.Vec::of([rw, rx, ry, rz])
+  let state = @spec.vof([qw, qx, qy, qz, wx, wy, wz])
+  let target = @spec.vof([rw, rx, ry, rz])
   let tau = @moonfly.update_controller(ctrl, state, target, 0.01)
   "{\"tx\":" +
-  num(tau.get(0)) +
+  num(@spec.vget(tau, 0)) +
   ",\"ty\":" +
-  num(tau.get(1)) +
+  num(@spec.vget(tau, 1)) +
   ",\"tz\":" +
-  num(tau.get(2)) +
+  num(@spec.vget(tau, 2)) +
   "}"
 }

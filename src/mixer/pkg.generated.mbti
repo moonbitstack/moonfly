@@ -10,6 +10,26 @@ import {
 // Errors
 
 // Types and methods
+pub struct ControlAllocator {
+  matrix : EffectivenessMatrix
+  weights : Array[Double]
+  reg : Double
+  healthy : Array[Bool]
+}
+pub fn ControlAllocator::allocate(Self, ArrayView[Double]) -> Array[Double]
+pub fn ControlAllocator::new(EffectivenessMatrix, weights? : Array[Double], reg? : Double) -> Self
+pub fn ControlAllocator::set_healthy(Self, Int32, Bool) -> Unit
+
+pub struct EffectivenessMatrix {
+  n_actuators : Int32
+  b : Array[Array[Double]]
+  u_min : Array[Double]
+  u_max : Array[Double]
+}
+pub fn EffectivenessMatrix::hexacopter(arm_m? : Double, max_motor_n? : Double, yaw_coeff? : Double) -> Self
+pub fn EffectivenessMatrix::new(Array[Array[Double]], Array[Double], Array[Double]) -> Self
+pub fn EffectivenessMatrix::wrench(Self, ArrayView[Double]) -> Array[Double]
+
 #derive(Eq, @debug.Debug)
 pub(all) struct FixedWingMixer {
   max_deflection_rad : Double

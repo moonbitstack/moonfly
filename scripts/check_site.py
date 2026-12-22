@@ -36,6 +36,7 @@ PKGS = [
     ("moonfly", "src"),
     ("moonfly/aero", "src/aero"),
     ("moonfly/mixer", "src/mixer"),
+    ("moonfly/nav", "src/nav"),
     ("moonfly/vehicle", "src/vehicle"),
     ("moonfly/guidance", "src/guidance"),
     ("moonfly/laws", "src/laws"),

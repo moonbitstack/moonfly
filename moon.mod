@@ -1,6 +1,6 @@
 name = "moonbitstack/moonfly"
 
-version = "0.1.4"
+version = "0.2.0"
 
 readme = "README.md"
 
@@ -8,12 +8,35 @@ repository = "https://github.com/moonbitstack/moonfly"
 
 license = "Apache-2.0"
 
-description = "MoonBit moonfly library."
+keywords = [
+  "flight-dynamics",
+  "aerospace",
+  "quadrotor",
+  "fixed-wing",
+  "vtol",
+  "rocket",
+  "auv",
+  "marine",
+  "isa-atmosphere",
+  "dryden-turbulence",
+  "control-allocation",
+  "strapdown-ins",
+  "es-ekf",
+  "so3-control",
+  "tecs",
+  "l1-guidance",
+  "proportional-navigation",
+  "sil-simulation",
+]
+
+description = "Flight and marine 6-DoF dynamics, 1976 ISA atmosphere, wind turbulence, control allocation, strapdown INS ES-EKF, and geometric guidance over moonmcl."
 
 source = "src"
 
 import {
-  "moonbitstack/moonmcl@0.1.8",
-  "moonbitstack/moonmath@0.4.2",
-  "moonbitstack/moonvec@0.2.4",
+  "moonbitstack/moonmcl@0.2.0",
+  "moonbitstack/moonmath@0.4.3",
+  "moonbitstack/moonvec@0.2.5",
+  "moonbitstack/moonopt@0.2.2",
+  "moonbitstack/moonrand@0.2.3",
 }

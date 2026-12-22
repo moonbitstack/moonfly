@@ -1,3 +1,7 @@
 import {
+  "moonbitlang/core/debug",
   "moonbitlang/core/math",
+  "moonbitstack/moonrand/contract" @rand_contract,
+  "moonbitstack/moonvec",
+  "moonbitstack/moonvec/interp",
 }

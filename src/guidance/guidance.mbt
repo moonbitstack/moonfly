@@ -1,3 +1,9 @@
+// Copyright 2026 Leo Cheng
+// SPDX-License-Identifier: Apache-2.0
+
+// TECS longitudinal energy controller, L1 lateral guidance, and 3D True /
+// Augmented Proportional Navigation (`ProportionalNav`).
+
 ///|
 fn clamp(v : Double, lo : Double, hi : Double) -> Double {
   if v < lo {
@@ -10,69 +16,8 @@ fn clamp(v : Double, lo : Double, hi : Double) -> Double {
 }
 
 ///|
-/// Quaternion PD attitude controller with a per-axis torque limit.
-#derive(Eq, Debug)
-pub(all) struct QuatAttitudeController {
-  kp : Double
-  kd : Double
-  max_torque : Double
-}
-
-///|
-/// Build an attitude controller. Defaults are proportional gain 6.0, derivative
-/// gain 1.8 and a 2.0 N m torque limit per axis.
-pub fn QuatAttitudeController::new(
-  kp~ : Double = 6.0,
-  kd~ : Double = 1.8,
-  max_torque~ : Double = 2.0,
-) -> QuatAttitudeController {
-  { kp, kd, max_torque, }
-}
-
-///|
-/// Implements `@contract.Controller`: state is
-/// `[qw, qx, qy, qz, wx, wy, wz]`, target is `[qw_ref, qx_ref, qy_ref, qz_ref]`,
-/// and the returned vector is the clamped body torque `[tx, ty, tz]`.
-pub impl @contract.Controller for QuatAttitudeController with fn update(
-  self,
-  state,
-  target,
-  _dt,
-) {
-  let qw = state.get(0)
-  let qx = state.get(1)
-  let qy = state.get(2)
-  let qz = state.get(3)
-  let wx = state.get(4)
-  let wy = state.get(5)
-  let wz = state.get(6)
-
-  let rw = target.get(0)
-  let rx = target.get(1)
-  let ry = target.get(2)
-  let rz = target.get(3)
-
-  // q_err = q^* * q_ref (vector part gives body-frame attitude error)
-  let ew = qw * rw + qx * rx + qy * ry + qz * rz
-  let sign = if ew < 0.0 { -1.0 } else { 1.0 }
-  let ex = sign * (qw * rx - qx * rw - qy * rz + qz * ry)
-  let ey = sign * (qw * ry + qx * rz - qy * rw - qz * rx)
-  let ez = sign * (qw * rz - qx * ry + qy * rx - qz * rw)
-
-  let tx = clamp(self.kp * ex - self.kd * wx, -self.max_torque, self.max_torque)
-  let ty = clamp(self.kp * ey - self.kd * wy, -self.max_torque, self.max_torque)
-  let tz = clamp(self.kp * ez - self.kd * wz, -self.max_torque, self.max_torque)
-  @linear.Vec::of([tx, ty, tz])
-}
-
-///|
-pub impl @contract.Controller for QuatAttitudeController with fn reset(_self) {
-  ()
-}
-
-///|
 /// Total Energy Control System gains and throttle bounds.
-#derive(Eq, Debug)
+#derive(Eq, @debug.Debug)
 pub(all) struct TecsController {
   kp_e : Double
   kp_b : Double
@@ -93,9 +38,7 @@ pub fn TecsController::new(
 }
 
 ///|
-/// Total Energy Control System: returns `(throttle, pitch_cmd_rad)`. Specific
-/// energy error drives throttle, the imbalance between potential and kinetic
-/// energy drives pitch, and pitch is clamped to +/-0.45 rad.
+/// Total Energy Control System: returns `(throttle, pitch_cmd_rad)`.
 pub fn TecsController::compute(
   self : TecsController,
   alt : Double,
@@ -119,7 +62,7 @@ pub fn TecsController::compute(
 
 ///|
 /// L1 lateral guidance parameters: path period and damping ratio.
-#derive(Eq, Debug)
+#derive(Eq, @debug.Debug)
 pub(all) struct L1LateralGuidance {
   l1_period : Double
   l1_damping : Double
@@ -136,23 +79,75 @@ pub fn L1LateralGuidance::new(
 }
 
 ///|
-/// Lateral acceleration command for ground speed `ground_speed` and the angle
+/// Lateral acceleration command for ground speed `ground_speed` and angle
 /// `eta_rad` between the velocity vector and the L1 reference point.
 pub fn L1LateralGuidance::lateral_accel(
   self : L1LateralGuidance,
   ground_speed : Double,
   eta_rad : Double,
 ) -> Double {
-  let omega = 6.283185307179586 / self.l1_period
   let l1_dist = 1.0 /
     3.141592653589793 *
     self.l1_damping *
     self.l1_period *
     ground_speed
-  let _ = omega
   if l1_dist <= 1.0e-6 {
     0.0
   } else {
     2.0 * ground_speed * ground_speed * @math.sin(eta_rad) / l1_dist
   }
+}
+
+///|
+/// 3D True & Augmented Proportional Navigation (`PN`/`APN`) interceptor guidance.
+#derive(Eq, @debug.Debug)
+pub(all) struct ProportionalNav {
+  nav_gain : Double
+  max_accel : Double
+}
+
+///|
+/// Builds a `ProportionalNav` guidance law with navigation constant `N` (default 4.0).
+pub fn ProportionalNav::new(
+  nav_gain~ : Double = 4.0,
+  max_accel~ : Double = 150.0,
+) -> ProportionalNav {
+  { nav_gain, max_accel, }
+}
+
+///|
+/// Computes 3D commanded acceleration `(ax, ay, az)` using line-of-sight angular
+/// rate `omega = (r x v_rel) / |r|^2` and optional target acceleration feed-forward.
+pub fn ProportionalNav::accel(
+  self : ProportionalNav,
+  r_rel : (Double, Double, Double),
+  v_rel : (Double, Double, Double),
+  target_accel~ : (Double, Double, Double) = (0.0, 0.0, 0.0),
+) -> (Double, Double, Double) {
+  let r2 = r_rel.0 * r_rel.0 + r_rel.1 * r_rel.1 + r_rel.2 * r_rel.2
+  if r2 < 1.0e-9 {
+    return (0.0, 0.0, 0.0)
+  }
+  let r_norm = r2.sqrt()
+  let vc = -(r_rel.0 * v_rel.0 + r_rel.1 * v_rel.1 + r_rel.2 * v_rel.2) / r_norm
+  let ox = (r_rel.1 * v_rel.2 - r_rel.2 * v_rel.1) / r2
+  let oy = (r_rel.2 * v_rel.0 - r_rel.0 * v_rel.2) / r2
+  let oz = (r_rel.0 * v_rel.1 - r_rel.1 * v_rel.0) / r2
+  let urx = r_rel.0 / r_norm
+  let ury = r_rel.1 / r_norm
+  let urz = r_rel.2 / r_norm
+  let mut ax = self.nav_gain * vc * (oy * urz - oz * ury) +
+    0.5 * self.nav_gain * target_accel.0
+  let mut ay = self.nav_gain * vc * (oz * urx - ox * urz) +
+    0.5 * self.nav_gain * target_accel.1
+  let mut az = self.nav_gain * vc * (ox * ury - oy * urx) +
+    0.5 * self.nav_gain * target_accel.2
+  let mag = (ax * ax + ay * ay + az * az).sqrt()
+  if mag > self.max_accel {
+    let s = self.max_accel / mag
+    ax = ax * s
+    ay = ay * s
+    az = az * s
+  }
+  (ax, ay, az)
 }

@@ -31,14 +31,15 @@ The same code answers in the browser: the [Flight lab](https://moonbitstack.gith
 
 | Package | Role | Defaults worth knowing |
 |:--|:--|:--|
-| **`moonfly`** | Root facade: `isa`, `hover_thrust`, `step_model`, `update_controller` | gravity 9.80665 m/s² |
-| **`aero`** | ISA atmosphere 0–20 km, lift/drag polar, rotor model | `rho` 1.225 kg/m³ · `cl0` 0.2 · `cl_alpha` 5.5 |
-| **`mixer`** | `QuadXMixer` with saturation clamps, `FixedWingMixer` | arm 0.25 m · 32 N · yaw 0.05 |
-| **`vehicle`** | `Quadrotor6DoF` (13 states, RK4) and `Rocket6DoF` | 1.5 kg · Isp 220 s · dry 10 kg + prop 5 kg |
-| **`guidance`** | `QuatAttitudeController`, `TecsController`, `L1LateralGuidance` | kp 6.0 · kd 1.8 · 2.0 N·m limit · L1 period 18 s |
+| **`moonfly`** | Root facade: `isa`, `hover_thrust`, `step_model`, `update_controller`, `run_sil` | gravity 9.80665 m/s² |
+| **`aero`** | 7-layer 1976 ISA (0–86 km), WGS-84 gravity, Viterna polar, `AeroTable`, Dryden wind, Fossen hydro | `rho` 1.225 kg/m³ · `cl0` 0.2 · `cl_alpha` 5.5 |
+| **`mixer`** | `QuadXMixer`, `FixedWingMixer`, `EffectivenessMatrix`, QP `ControlAllocator` | arm 0.25 m · 32 N · roll/pitch priority |
+| **`nav`** | Strapdown attitude step and 15-state manifold `InsEkf` (`@spec.Estimator`) | `SO(3)` exponential updates |
+| **`vehicle`** | `Quadrotor6DoF`, multi-stage `Rocket6DoF`, `FixedWing6DoF`, `Vtol6DoF`, `Flapping6DoF`, `Marine6DoF` | all implement `@spec.Model` |
+| **`guidance`** | `QuatAttitudeController`, Lee `So3AttitudeController`, `TecsController`, `L1LateralGuidance`, 3D `ProportionalNav`, `MissionRunner` | kp 6.0 · kd 1.8 · L1 period 18 s |
 | **`laws`** | Five proved invariants over lapse, clamping, allocation and energy | `moon prove src/laws` |
 
-Every vehicle hands back a `@contract.Model` through `dynamics()`; every controller implements `@contract.Controller`. The modules build and pass on **wasm, wasm-gc, js and native**.
+Every vehicle implements `@spec.Model`; every attitude controller implements `@spec.Controller`; `InsEkf` implements `@spec.Estimator`. The modules build and pass on **wasm, wasm-gc, js and native**.
 
 ## Quick start
 
@@ -84,15 +85,15 @@ Step a quadrotor for two seconds at 1.2× hover thrust:
 ```mbt
 test "two seconds of hover" {
   let quad = @vehicle.Quadrotor6DoF::new()
-  let mut state = @linear.Vec::of([
+  let mut state = @spec.vof([
     0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
   ])
-  let control = @linear.Vec::of([@moonfly.hover_thrust(1.5) * 1.2, 0.0, 0.0, 0.0])
+  let control = @spec.vof([@moonfly.hover_thrust(1.5) * 1.2, 0.0, 0.0, 0.0])
   for _i = 0; _i < 200; _i = _i + 1 {
     state = quad.step(state, control, 0.01)
   }
-  assert_true(state.get(2) > 3.92 && state.get(2) < 3.93)
-  assert_true(state.get(5) > 3.92 && state.get(5) < 3.93)
+  assert_true(@spec.vget(state, 2) > 3.92 && @spec.vget(state, 2) < 3.93)
+  assert_true(@spec.vget(state, 5) > 3.92 && @spec.vget(state, 5) < 3.93)
 }
 ```
 

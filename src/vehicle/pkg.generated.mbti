@@ -3,8 +3,9 @@ package "moonbitstack/moonfly/vehicle"
 
 import {
   "moonbitlang/core/debug",
-  "moonbitstack/moonmcl/contract",
-  "moonbitstack/moonmcl/linear",
+  "moonbitstack/moonfly/aero",
+  "moonbitstack/moonmcl/spec",
+  "moonbitstack/moonvec",
 }
 
 // Values
@@ -12,6 +13,40 @@ import {
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct FixedWing6DoF {
+  mass_kg : Double
+  wing_area_m2 : Double
+  gravity : Double
+  max_thrust_n : Double
+  polar : @aero.AeroPolar
+}
+pub fn FixedWing6DoF::dynamics(Self) -> @spec.Dynamics
+pub fn FixedWing6DoF::new(mass_kg? : Double, wing_area_m2? : Double, gravity? : Double, max_thrust_n? : Double, polar? : @aero.AeroPolar) -> Self
+pub impl @spec.Model for FixedWing6DoF
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Flapping6DoF {
+  mass_kg : Double
+  freq_hz : Double
+  lift_amp_n : Double
+  thrust_amp_n : Double
+  gravity : Double
+}
+pub fn Flapping6DoF::new(mass_kg? : Double, freq_hz? : Double, lift_amp_n? : Double, thrust_amp_n? : Double, gravity? : Double) -> Self
+pub impl @spec.Model for Flapping6DoF
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Marine6DoF {
+  mass_kg : Double
+  ixx : Double
+  iyy : Double
+  izz : Double
+  hydro : @aero.HydroModel
+}
+pub fn Marine6DoF::new(mass_kg? : Double, ixx? : Double, iyy? : Double, izz? : Double, hydro? : @aero.HydroModel) -> Self
+pub impl @spec.Model for Marine6DoF
+
 #derive(Eq, @debug.Debug)
 pub(all) struct Quadrotor6DoF {
   mass_kg : Double
@@ -21,9 +56,10 @@ pub(all) struct Quadrotor6DoF {
   izz : Double
   drag_lin : Double
 }
-pub fn Quadrotor6DoF::dynamics(Self) -> @contract.Dynamics
+pub fn Quadrotor6DoF::dynamics(Self) -> @spec.Dynamics
 pub fn Quadrotor6DoF::new(mass_kg? : Double, gravity? : Double, ixx? : Double, iyy? : Double, izz? : Double, drag_lin? : Double) -> Self
-pub fn Quadrotor6DoF::step(Self, @linear.Vec, @linear.Vec, Double) -> @linear.Vec
+pub fn Quadrotor6DoF::step(Self, @moonvec.NDArray, @moonvec.NDArray, Double) -> @moonvec.NDArray
+pub impl @spec.Model for Quadrotor6DoF
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Rocket6DoF {
@@ -33,9 +69,24 @@ pub(all) struct Rocket6DoF {
   cd : Double
   area_m2 : Double
   gravity : Double
+  stage1_drop_kg : Double
 }
-pub fn Rocket6DoF::dynamics(Self) -> @contract.Dynamics
-pub fn Rocket6DoF::new(dry_mass_kg? : Double, prop_mass_kg? : Double, isp_s? : Double, cd? : Double, area_m2? : Double, gravity? : Double) -> Self
+pub fn Rocket6DoF::dynamics(Self) -> @spec.Dynamics
+pub fn Rocket6DoF::new(dry_mass_kg? : Double, prop_mass_kg? : Double, isp_s? : Double, cd? : Double, area_m2? : Double, gravity? : Double, stage1_drop_kg? : Double) -> Self
+pub fn Rocket6DoF::separate_stage(Self, @moonvec.NDArray) -> @moonvec.NDArray
+pub fn Rocket6DoF::tsiolkovsky_dv(Self) -> Double
+pub impl @spec.Model for Rocket6DoF
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Vtol6DoF {
+  wing : FixedWing6DoF
+  max_hover_n : Double
+  v_hover : Double
+  v_cruise : Double
+}
+pub fn Vtol6DoF::blend(Self, Double) -> Double
+pub fn Vtol6DoF::new(wing? : FixedWing6DoF, max_hover_n? : Double, v_hover? : Double, v_cruise? : Double) -> Self
+pub impl @spec.Model for Vtol6DoF
 
 // Type aliases
 

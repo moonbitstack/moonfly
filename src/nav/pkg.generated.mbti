@@ -1,0 +1,33 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonfly/nav"
+
+import {
+  "moonbitstack/moonmath/lie",
+  "moonbitstack/moonmcl/spec",
+  "moonbitstack/moonvec",
+}
+
+// Values
+pub fn strapdown_attitude_step(@lie.So3, (Double, Double, Double), Double) -> @lie.So3
+
+// Errors
+
+// Types and methods
+pub struct InsEkf {
+  mut pos : (Double, Double, Double)
+  mut vel : (Double, Double, Double)
+  mut rot : @lie.So3
+  mut bg : (Double, Double, Double)
+  mut ba : (Double, Double, Double)
+  mut cov : @moonvec.NDArray
+  gravity : Double
+  q_proc : Double
+  r_pos : Double
+}
+pub fn InsEkf::attitude(Self) -> @lie.So3
+pub fn InsEkf::new(gravity? : Double, q_proc? : Double, r_pos? : Double) -> Self
+pub impl @spec.Estimator for InsEkf
+
+// Type aliases
+
+// Traits
