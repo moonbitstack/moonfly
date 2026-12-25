@@ -147,6 +147,41 @@ pub fn MissionRunner::update(
 }
 
 ///|
+/// Plan obstacle-free 3D flight waypoints from `start` to `goal` through a
+/// `moonpath/octree.OctreeNav` safe flight corridor.
+pub fn plan_corridor_waypoints(
+  nav : @octree.OctreeNav,
+  start : (Double, Double, Double),
+  goal : (Double, Double, Double),
+  accept_radius_m~ : Double = 5.0,
+) -> Array[Waypoint]? {
+  let s = @moonmath.Vec3::new(
+    Float::from_double(start.0),
+    Float::from_double(start.1),
+    Float::from_double(start.2),
+  )
+  let g = @moonmath.Vec3::new(
+    Float::from_double(goal.0),
+    Float::from_double(goal.1),
+    Float::from_double(goal.2),
+  )
+  match nav.find_corridor(s, g) {
+    None => None
+    Some(corridor) => {
+      let out : Array[Waypoint] = []
+      for b in corridor.boxes() {
+        let cx = 0.5 * (b.min.x.to_double() + b.max.x.to_double())
+        let cy = 0.5 * (b.min.y.to_double() + b.max.y.to_double())
+        let cz = 0.5 * (b.min.z.to_double() + b.max.z.to_double())
+        out.push(Waypoint::new(cx, cy, cz, accept_radius_m~))
+      }
+      out.push(Waypoint::new(goal.0, goal.1, goal.2, accept_radius_m~))
+      Some(out)
+    }
+  }
+}
+
+///|
 fn MissionRunner::target_pos(self : MissionRunner) -> (Double, Double, Double) {
   match self.phase {
     Waypoint =>

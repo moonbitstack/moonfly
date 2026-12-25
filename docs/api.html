@@ -139,6 +139,7 @@
 <a class="toc-sub" href="#vehicle-m-Vtol6DoF-blend">Vtol6DoF.blend</a>
 <a class="toc-sub" href="#vehicle-m-Vtol6DoF-new">Vtol6DoF.new</a>
 <a class="toc-pkg" href="#pkg-guidance">moonfly/guidance</a>
+<a href="#guidance-v-plan_corridor_waypoints">plan_corridor_waypoints</a>
 <a href="#guidance-v-wind_corrected_heading">wind_corrected_heading</a>
 <a href="#guidance-t-L1LateralGuidance">L1LateralGuidance</a>
 <a class="toc-sub" href="#guidance-m-L1LateralGuidance-lateral_accel">L1LateralGuidance.lateral_accel</a>
@@ -415,6 +416,7 @@
 <h2>moonfly/guidance</h2>
 <p class="api-intro">Quaternion and SO(3) attitude controllers, TECS, L1, 3D proportional navigation and mission runner.</p>
 <div class="api-group-title">Values</div>
+<div class="api-item" id="guidance-v-plan_corridor_waypoints"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">plan_corridor_waypoints</span>(@octree.OctreeNav, (Double, Double, Double), (Double, Double, Double), accept_radius_m? : Double) <span class="kw">-&gt;</span> Array[Waypoint]?</div><p class="api-desc">Plan obstacle-free 3D flight waypoints from <code>start</code> to <code>goal</code> through a <code>moonpath/octree.OctreeNav</code> safe flight corridor.</p><a class="api-back" href="#main">&uarr; top</a></div>
 <div class="api-item" id="guidance-v-wind_corrected_heading"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">wind_corrected_heading</span>((Double, Double), (Double, Double), (Double, Double), Double) <span class="kw">-&gt;</span> Double</div><p class="api-desc">Computes wind-corrected ground-track heading angle targeting <code>dst</code> from <code>pos</code> under ambient wind <code>(wind_x, wind_y)</code> at airspeed <code>airspeed</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
 <div class="api-group-title">Types</div>
 <div class="api-item" id="guidance-t-L1LateralGuidance"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">L1LateralGuidance</span></div>

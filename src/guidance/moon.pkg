@@ -1,6 +1,8 @@
 import {
   "moonbitlang/core/debug",
   "moonbitlang/core/math",
+  "moonbitstack/moonmath",
   "moonbitstack/moonmath/lie",
   "moonbitstack/moonmcl/spec",
+  "moonbitstack/moonpath/octree",
 }

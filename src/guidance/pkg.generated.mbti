@@ -1,13 +1,16 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonfly/guidance"
 
 import {
   "moonbitlang/core/debug",
   "moonbitstack/moonmcl/spec",
+  "moonbitstack/moonpath/octree",
   "moonbitstack/moonvec",
 }
 
 // Values
+pub fn plan_corridor_waypoints(@octree.OctreeNav, (Double, Double, Double), (Double, Double, Double), accept_radius_m? : Double) -> Array[Waypoint]?
+
 pub fn wind_corrected_heading((Double, Double), (Double, Double), (Double, Double), Double) -> Double
 
 // Errors

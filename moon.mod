@@ -1,6 +1,6 @@
 name = "moonbitstack/moonfly"
 
-version = "0.2.0"
+version = "0.2.1"
 
 readme = "README.md"
 
@@ -34,9 +34,10 @@ description = "Flight and marine 6-DoF dynamics, 1976 ISA atmosphere, wind turbu
 source = "src"
 
 import {
-  "moonbitstack/moonmcl@0.2.0",
-  "moonbitstack/moonmath@0.4.3",
-  "moonbitstack/moonvec@0.2.5",
-  "moonbitstack/moonopt@0.2.2",
-  "moonbitstack/moonrand@0.2.3",
+  "moonbitstack/moonmcl@0.2.1",
+  "moonbitstack/moonmath@0.5.0",
+  "moonbitstack/moonvec@0.2.6",
+  "moonbitstack/moonopt@0.2.3",
+  "moonbitstack/moonrand@0.3.1",
+  "moonbitstack/moonpath@0.1.5",
 }
