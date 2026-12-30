@@ -6,6 +6,7 @@ import {
 }
 
 // Values
+pub fn tilt_decompose(Double, Double, min_tilt_rad? : Double, max_tilt_rad? : Double) -> (Double, Double)
 
 // Errors
 
@@ -15,9 +16,13 @@ pub struct ControlAllocator {
   weights : Array[Double]
   reg : Double
   healthy : Array[Bool]
+  du_max : Double
+  last_u : Array[Double]
 }
 pub fn ControlAllocator::allocate(Self, ArrayView[Double]) -> Array[Double]
-pub fn ControlAllocator::new(EffectivenessMatrix, weights? : Array[Double], reg? : Double) -> Self
+pub fn ControlAllocator::allocate_sequential(Self, ArrayView[Double]) -> Array[Double]
+pub fn ControlAllocator::new(EffectivenessMatrix, weights? : Array[Double], reg? : Double, du_max? : Double) -> Self
+pub fn ControlAllocator::reset_prev(Self, ArrayView[Double]) -> Unit
 pub fn ControlAllocator::set_healthy(Self, Int32, Bool) -> Unit
 
 pub struct EffectivenessMatrix {

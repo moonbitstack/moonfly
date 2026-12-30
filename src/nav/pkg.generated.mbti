@@ -2,17 +2,48 @@
 package "moonbitstack/moonfly/nav"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitstack/moonmath/lie",
   "moonbitstack/moonmcl/spec",
   "moonbitstack/moonvec",
 }
 
 // Values
+pub fn chi2_gate_pass(@moonvec.NDArray, @moonvec.NDArray, Double) -> (Bool, Double)
+
 pub fn strapdown_attitude_step(@lie.So3, (Double, Double, Double), Double) -> @lie.So3
+
+pub fn strapdown_dual_step(@lie.So3, (Double, Double, Double), (Double, Double, Double), (Double, Double, Double), (Double, Double, Double)) -> (@lie.So3, (Double, Double, Double))
 
 // Errors
 
 // Types and methods
+pub struct AirspeedMeasurement {
+  airspeed_m_s : Double
+  wind_world : (Double, Double, Double)
+  variance : Double
+  chi2_limit : Double
+}
+pub fn AirspeedMeasurement::new(Double, wind_world? : (Double, Double, Double), variance? : Double, chi2_limit? : Double) -> Self
+pub impl NavMeasurement for AirspeedMeasurement
+
+pub struct BaroMeasurement {
+  alt_m : Double
+  variance : Double
+  chi2_limit : Double
+}
+pub fn BaroMeasurement::new(Double, variance? : Double, chi2_limit? : Double) -> Self
+pub impl NavMeasurement for BaroMeasurement
+
+pub struct GnssMeasurement {
+  pos : (Double, Double, Double)
+  lever_arm_b : (Double, Double, Double)
+  variance : Double
+  chi2_limit : Double
+}
+pub fn GnssMeasurement::new((Double, Double, Double), lever_arm_b? : (Double, Double, Double), variance? : Double, chi2_limit? : Double) -> Self
+pub impl NavMeasurement for GnssMeasurement
+
 pub struct InsEkf {
   mut pos : (Double, Double, Double)
   mut vel : (Double, Double, Double)
@@ -23,11 +54,59 @@ pub struct InsEkf {
   gravity : Double
   q_proc : Double
   r_pos : Double
+  faults : SensorFaultFlags
+  history : Array[InsSnapshot]
+  max_history : Int32
 }
 pub fn InsEkf::attitude(Self) -> @lie.So3
-pub fn InsEkf::new(gravity? : Double, q_proc? : Double, r_pos? : Double) -> Self
+pub fn InsEkf::fault_flags(Self) -> SensorFaultFlags
+pub fn InsEkf::fuse(Self, &NavMeasurement) -> Bool raise @spec.Refused
+pub fn InsEkf::history_len(Self) -> Int32
+pub fn InsEkf::new(gravity? : Double, q_proc? : Double, r_pos? : Double, max_history? : Int32) -> Self
 pub impl @spec.Estimator for InsEkf
+
+pub struct InsSnapshot {
+  pos : (Double, Double, Double)
+  vel : (Double, Double, Double)
+  rot : @lie.So3
+}
+
+pub struct MagMeasurement {
+  meas_body : (Double, Double, Double)
+  ref_world : (Double, Double, Double)
+  variance : Double
+  chi2_limit : Double
+}
+pub fn MagMeasurement::new((Double, Double, Double), (Double, Double, Double), variance? : Double, chi2_limit? : Double) -> Self
+pub impl NavMeasurement for MagMeasurement
+
+pub struct OpticalFlowMeasurement {
+  vx_m_s : Double
+  vy_m_s : Double
+  hag_m : Double
+  variance : Double
+  chi2_limit : Double
+}
+pub fn OpticalFlowMeasurement::new(Double, Double, Double, variance? : Double, chi2_limit? : Double) -> Self
+pub impl NavMeasurement for OpticalFlowMeasurement
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SensorFaultFlags {
+  mut gnss_rejected : Bool
+  mut baro_rejected : Bool
+  mut mag_rejected : Bool
+  mut airspeed_rejected : Bool
+  mut flow_rejected : Bool
+  mut custom_rejected : Bool
+  mut reject_count : Int32
+}
+pub fn SensorFaultFlags::clean() -> Self
 
 // Type aliases
 
 // Traits
+pub(open) trait NavMeasurement {
+  fn channel_name(Self) -> String
+  fn innovation_and_jacobian(Self, InsEkf) -> (@moonvec.NDArray, @moonvec.NDArray, @moonvec.NDArray)
+  fn gate_threshold(Self) -> Double
+}

@@ -39,8 +39,142 @@ pub fn Waypoint::new(
 }
 
 ///|
+/// Polygon geofence (inclusion or exclusion zone) in local ENU XY coordinates.
+#derive(Eq, @debug.Debug)
+pub(all) struct GeoFence {
+  vertices : Array[(Double, Double)]
+  is_inclusion : Bool
+}
+
+///|
+/// Constructs a `GeoFence` polygon.
+pub fn GeoFence::new(
+  vertices : Array[(Double, Double)],
+  is_inclusion~ : Bool = true,
+) -> GeoFence {
+  { vertices, is_inclusion, }
+}
+
+///|
+/// Ray-casting point-in-polygon check returning `true` if `(x, y)` lies inside.
+pub fn GeoFence::point_inside(self : GeoFence, x : Double, y : Double) -> Bool {
+  let n = self.vertices.length()
+  if n < 3 {
+    return false
+  }
+  let mut inside = false
+  let mut j = n - 1
+  for i in 0..<n {
+    let (xi, yi) = self.vertices[i]
+    let (xj, yj) = self.vertices[j]
+    let crosses = (yi > y) != (yj > y) &&
+      x < (xj - xi) * (y - yi) / (yj - yi + 1.0e-15) + xi
+    if crosses {
+      inside = !inside
+    }
+    j = i
+  }
+  inside
+}
+
+///|
+/// Returns `true` if `(x, y)` violates this geofence (outside an inclusion
+/// zone or inside an exclusion keep-out zone).
+pub fn GeoFence::is_violated(self : GeoFence, x : Double, y : Double) -> Bool {
+  let inside = self.point_inside(x, y)
+  if self.is_inclusion {
+    !inside
+  } else {
+    inside
+  }
+}
+
+///|
+/// Emergency rally point coordinate for geofence/failsafe diversion.
+#derive(Eq, @debug.Debug)
+pub(all) struct RallyPoint {
+  x_m : Double
+  y_m : Double
+  z_m : Double
+}
+
+///|
+/// Constructs a `RallyPoint`.
+pub fn RallyPoint::new(x_m : Double, y_m : Double, z_m : Double) -> RallyPoint {
+  { x_m, y_m, z_m, }
+}
+
+///|
+/// Computes the nearest rally point to `pos`, falling back to `home`.
+pub fn nearest_rally(
+  pos : (Double, Double, Double),
+  home : (Double, Double, Double),
+  rallies : Array[RallyPoint],
+) -> (Double, Double, Double) {
+  let mut best = home
+  let mut best_d2 = (pos.0 - home.0) * (pos.0 - home.0) +
+    (pos.1 - home.1) * (pos.1 - home.1)
+  for rp in rallies {
+    let d2 = (pos.0 - rp.x_m) * (pos.0 - rp.x_m) +
+      (pos.1 - rp.y_m) * (pos.1 - rp.y_m)
+    if d2 < best_d2 {
+      best_d2 = d2
+      best = (rp.x_m, rp.y_m, rp.z_m)
+    }
+  }
+  best
+}
+
+///|
+/// Computes true tangent wind-corrected circular loiter heading and centripetal
+/// lateral acceleration `(heading_rad, a_lat_m_s2)` around `center` at `radius_m`.
+pub fn loiter_guidance(
+  pos : (Double, Double),
+  center : (Double, Double),
+  radius_m : Double,
+  wind : (Double, Double),
+  airspeed_m_s : Double,
+  clockwise~ : Bool = true,
+) -> (Double, Double) {
+  let rx = pos.0 - center.0
+  let ry = pos.1 - center.1
+  let dist = (rx * rx + ry * ry).sqrt()
+  let dir = if clockwise { -1.0 } else { 1.0 }
+  let r_safe = if radius_m > 1.0 { radius_m } else { 1.0 }
+  // Radial angle from center to aircraft and unit tangent vector
+  let phi = @math.atan2(ry, rx)
+  let rad_err = dist - r_safe
+  let corr = @math.atan2(rad_err, r_safe)
+  let tang_angle = phi + dir * (1.5707963267948966 - clamp(corr, -1.0, 1.0))
+  let target_pt = (
+    pos.0 + r_safe * @math.cos(tang_angle),
+    pos.1 + r_safe * @math.sin(tang_angle),
+  )
+  let heading = wind_corrected_heading(pos, target_pt, wind, airspeed_m_s)
+  let a_lat = dir * airspeed_m_s * airspeed_m_s / r_safe
+  (heading, a_lat)
+}
+
+///|
+/// Exponential fixed-wing landing flare sink-rate command (negative = descending).
+pub fn flare_sink_rate(
+  agl_m : Double,
+  flare_alt_m~ : Double = 5.0,
+  approach_sink_m_s~ : Double = 2.0,
+  touchdown_sink_m_s~ : Double = 0.4,
+) -> Double {
+  if agl_m >= flare_alt_m || flare_alt_m <= 0.1 {
+    return -approach_sink_m_s
+  }
+  let h = if agl_m > 0.0 { agl_m } else { 0.0 }
+  let ratio = h / flare_alt_m
+  -(touchdown_sink_m_s +
+  (approach_sink_m_s - touchdown_sink_m_s) * ratio * ratio)
+}
+
+///|
 /// Stateful mission runner stepping through takeoff, waypoint list, loiter,
-/// return-to-launch, and landing.
+/// return-to-launch (with polygon `GeoFence` and `RallyPoint` diversion), and landing.
 pub struct MissionRunner {
   home : (Double, Double, Double)
   takeoff_alt_m : Double
@@ -48,6 +182,9 @@ pub struct MissionRunner {
   mut phase : MissionPhase
   mut wp_idx : Int32
   fence_radius_m : Double
+  fences : Array[GeoFence]
+  rallies : Array[RallyPoint]
+  loiter_radius_m : Double
 }
 
 ///|
@@ -57,6 +194,9 @@ pub fn MissionRunner::new(
   home~ : (Double, Double, Double) = (0.0, 0.0, 0.0),
   takeoff_alt_m~ : Double = 20.0,
   fence_radius_m~ : Double = 500.0,
+  fences~ : Array[GeoFence] = [],
+  rallies~ : Array[RallyPoint] = [],
+  loiter_radius_m~ : Double = 30.0,
 ) -> MissionRunner {
   {
     home,
@@ -65,6 +205,9 @@ pub fn MissionRunner::new(
     phase: Preflight,
     wp_idx: 0,
     fence_radius_m,
+    fences,
+    rallies,
+    loiter_radius_m,
   }
 }
 
@@ -94,14 +237,24 @@ pub fn wind_corrected_heading(
 
 ///|
 /// Advances the mission state machine given current ENU position and returns
-/// the active `(phase, target_xyz)`.
+/// the active `(phase, target_xyz)`. Checks circular and polygon `GeoFence`
+/// boundaries and diverts to the nearest `RallyPoint` on violation.
 pub fn MissionRunner::update(
   self : MissionRunner,
   pos : (Double, Double, Double),
 ) -> (MissionPhase, (Double, Double, Double)) {
   let dx_h = pos.0 - self.home.0
   let dy_h = pos.1 - self.home.1
-  if (dx_h * dx_h + dy_h * dy_h).sqrt() > self.fence_radius_m &&
+  let mut fence_hit = (dx_h * dx_h + dy_h * dy_h).sqrt() > self.fence_radius_m
+  if !fence_hit {
+    for gf in self.fences {
+      if gf.is_violated(pos.0, pos.1) {
+        fence_hit = true
+        break
+      }
+    }
+  }
+  if fence_hit &&
     self.phase != Rtl &&
     self.phase != Land &&
     self.phase != Complete {
@@ -129,18 +282,30 @@ pub fn MissionRunner::update(
       }
       (self.phase, self.target_pos())
     }
-    Loiter => (Loiter, (self.home.0, self.home.1, self.takeoff_alt_m))
+    Loiter => {
+      // Return tangent lookahead point on the circular loiter orbit
+      let rx = pos.0 - self.home.0
+      let ry = pos.1 - self.home.1
+      let ang = @math.atan2(ry, rx) - 0.5
+      let tx = self.home.0 + self.loiter_radius_m * @math.cos(ang)
+      let ty = self.home.1 + self.loiter_radius_m * @math.sin(ang)
+      (Loiter, (tx, ty, self.takeoff_alt_m))
+    }
     Rtl => {
-      if (dx_h * dx_h + dy_h * dy_h).sqrt() <= 3.0 {
+      let dst = nearest_rally(pos, self.home, self.rallies)
+      let ddx = pos.0 - dst.0
+      let ddy = pos.1 - dst.1
+      if (ddx * ddx + ddy * ddy).sqrt() <= 3.0 {
         self.phase = Land
       }
-      (self.phase, (self.home.0, self.home.1, self.takeoff_alt_m))
+      (self.phase, (dst.0, dst.1, self.takeoff_alt_m))
     }
     Land => {
-      if pos.2 <= self.home.2 + 0.3 {
+      let dst = nearest_rally(pos, self.home, self.rallies)
+      if pos.2 <= dst.2 + 0.3 {
         self.phase = Complete
       }
-      (self.phase, self.home)
+      (self.phase, dst)
     }
     Complete => (Complete, self.home)
   }

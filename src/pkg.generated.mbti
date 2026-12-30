@@ -2,7 +2,15 @@
 package "moonbitstack/moonfly"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitstack/moonfly/aero",
+  "moonbitstack/moonfly/frame",
+  "moonbitstack/moonfly/guidance",
+  "moonbitstack/moonfly/mavlink",
+  "moonbitstack/moonfly/mixer",
+  "moonbitstack/moonfly/nav",
+  "moonbitstack/moonfly/vehicle",
+  "moonbitstack/moonknob",
   "moonbitstack/moonmcl/spec",
   "moonbitstack/moonvec",
 }
@@ -19,9 +27,163 @@ pub fn step_model(&@spec.Model, @moonvec.NDArray, @moonvec.NDArray, Double) -> @
 pub fn update_controller(&@spec.Controller, @moonvec.NDArray, @moonvec.NDArray, Double) -> @moonvec.NDArray
 
 // Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror ParamError {
+  Refused(why~ : String, loc~ : String)
+}
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct AllocatorConfig {
+  reg : Double
+  du_max : Double
+}
+pub fn AllocatorConfig::resolve(config? : Self, reg? : Double, du_max? : Double, wins? : @moonknob.Wins) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct EkfConfig {
+  q_proc : Double
+  r_pos : Double
+  chi2_gate : Double
+}
+pub fn EkfConfig::resolve(config? : Self, q_proc? : Double, r_pos? : Double, chi2_gate? : Double, wins? : @moonknob.Wins) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FlightConfig {
+  gravity : Double
+  dt_s : Double
+  max_torque_nm : Double
+}
+pub fn FlightConfig::resolve(config? : Self, gravity? : Double, dt_s? : Double, max_torque_nm? : Double, wins? : @moonknob.Wins) -> Self
+
+pub struct FlightLoop {
+  attitude : &@spec.Controller
+  allocator : @mixer.ControlAllocator
+  mass_kg : Double
+  gravity : Double
+}
+pub fn FlightLoop::new(&@spec.Controller, @mixer.ControlAllocator, mass_kg? : Double, gravity? : Double) -> Self
+pub fn FlightLoop::step(Self, @moonvec.NDArray, @moonvec.NDArray, Double, Double, sequential? : Bool) -> Array[Double]
+
+pub struct FlightParams {
+  defs : Map[String, ParamDef]
+  values : Map[String, ParamValue]
+  mut armed : Bool
+}
+#alias("_[_]")
+pub fn FlightParams::at(Self, String) -> ParamValue
+pub fn FlightParams::default_flight() -> Self
+pub fn FlightParams::get(Self, String) -> ParamValue?
+#callsite(autofill(loc))
+pub fn FlightParams::load_json_string(Self, String, loc~ : SourceLoc) -> Unit raise ParamError
+pub fn FlightParams::new() -> Self
+#callsite(autofill(loc))
+pub fn FlightParams::register(Self, ParamDef, loc~ : SourceLoc) -> Unit raise ParamError
+#callsite(autofill(loc))
+pub fn FlightParams::set(Self, String, ParamValue, loc~ : SourceLoc) -> Unit raise ParamError
+pub fn FlightParams::set_armed(Self, Bool) -> Unit
+pub fn FlightParams::to_json_string(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct IndiConfig {
+  kp : Double
+  kd : Double
+  cutoff_hz : Double
+}
+pub fn IndiConfig::resolve(config? : Self, kp? : Double, kd? : Double, cutoff_hz? : Double, wins? : @moonknob.Wins) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct L1Config {
+  period_s : Double
+  damping : Double
+}
+pub fn L1Config::resolve(config? : Self, period_s? : Double, damping? : Double, wins? : @moonknob.Wins) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ParamDef {
+  name : String
+  unit : String
+  min_val : Double
+  max_val : Double
+  default_val : ParamValue
+  reboot_required : Bool
+}
+pub fn ParamDef::new(String, unit? : String, min_val? : Double, max_val? : Double, default_val? : ParamValue, reboot_required? : Bool) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ParamValue {
+  IntVal(Int32)
+  RealVal(Double)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TecsConfig {
+  kp_e : Double
+  kp_b : Double
+}
+pub fn TecsConfig::resolve(config? : Self, kp_e? : Double, kp_b? : Double, wins? : @moonknob.Wins) -> Self
 
 // Type aliases
+pub using @aero {type AeroPolar}
+
+pub using @aero {type AeroTable}
+
+pub using @mixer {type ControlAllocator}
+
+pub using @guidance {type DubinsAirplane}
+
+pub using @frame {type Ecef}
+
+pub using @frame {type Eci}
+
+pub using @mixer {type EffectivenessMatrix}
+
+pub using @frame {type Enu}
+
+pub using @vehicle {type FixedWing6DoF}
+
+pub using @frame {type Geodetic}
+
+pub using @aero {type HydroModel}
+
+pub using @frame {type IgrfModel}
+
+pub using @guidance {type IndiAttitudeController}
+
+pub using @nav {type InsEkf}
+
+pub using @aero {type IsaState}
+
+pub using @vehicle {type Marine6DoF}
+
+pub using @mavlink {type MavDecoder}
+
+pub using @mavlink {type MavFrame}
+
+pub using @mavlink {type MavPeerState}
+
+pub using @guidance {type MissionRunner}
+
+pub using @vehicle {type Multirotor6DoF}
+
+pub using @frame {type Ned}
+
+pub using @vehicle {type Quadrotor6DoF}
+
+pub using @vehicle {type Rocket6DoF}
+
+pub using @nav {type SensorFaultFlags}
+
+pub using @frame {type Sgp4Propagator}
+
+pub using @guidance {type So3AttitudeController}
+
+pub using @frame {type Tle}
+
+pub using @vehicle {type Vtol6DoF}
+
+pub using @mavlink {trait MavSigner}
+
+pub using @nav {trait NavMeasurement}
 
 // Traits

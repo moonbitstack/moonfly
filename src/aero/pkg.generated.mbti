@@ -46,6 +46,7 @@ pub struct DrydenFilter {
 }
 pub fn DrydenFilter::new(scale_len_m? : Double, sigma_m_s? : Double) -> Self
 pub fn DrydenFilter::step(Self, Double, Double, &@contract.Rng) -> (Double, Double, Double)
+pub fn DrydenFilter::step_rates(Self, Double, Double, Double, &@contract.Rng) -> ((Double, Double, Double), (Double, Double, Double))
 
 #derive(Eq, @debug.Debug)
 pub(all) struct HydroModel {
@@ -57,6 +58,8 @@ pub(all) struct HydroModel {
   lin_damp : Array[Double]
   quad_damp : Array[Double]
 }
+pub fn HydroModel::added_mass_coriolis(Self, ArrayView[Double]) -> Array[Array[Double]]
+pub fn HydroModel::coriolis_wrench(Self, ArrayView[Double]) -> Array[Double]
 pub fn HydroModel::damping_wrench(Self, ArrayView[Double]) -> Array[Double]
 pub fn HydroModel::new(water_rho_kg_m3? : Double, displaced_vol_m3? : Double, gravity? : Double, bg_z_m? : Double, added_mass? : Array[Double], lin_damp? : Array[Double], quad_damp? : Array[Double]) -> Self
 pub fn HydroModel::restoring_wrench(Self, Double, Double, Double) -> (Double, Double, Double)
@@ -76,6 +79,27 @@ pub(all) struct RotorModel {
 }
 pub fn RotorModel::new(k_thrust? : Double, k_torque? : Double) -> Self
 pub fn RotorModel::thrust_torque(Self, Double, Double) -> (Double, Double)
+
+#derive(Eq, @debug.Debug)
+pub(all) enum TurbulenceLevel {
+  Light
+  Moderate
+  Severe
+}
+
+pub struct VonKarmanFilter {
+  scale_len_m : Double
+  sigma_m_s : Double
+  mut u1 : Double
+  mut u2 : Double
+  mut v1 : Double
+  mut v2 : Double
+  mut w1 : Double
+  mut w2 : Double
+}
+pub fn VonKarmanFilter::new(alt_m? : Double, level? : TurbulenceLevel) -> Self
+pub fn VonKarmanFilter::step(Self, Double, Double, &@contract.Rng) -> (Double, Double, Double)
+pub fn VonKarmanFilter::step_rates(Self, Double, Double, Double, &@contract.Rng) -> ((Double, Double, Double), (Double, Double, Double))
 
 // Type aliases
 

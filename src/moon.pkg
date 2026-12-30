@@ -1,14 +1,20 @@
 import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
   "moonbitstack/moonfly/aero",
+  "moonbitstack/moonfly/frame",
+  "moonbitstack/moonfly/guidance",
+  "moonbitstack/moonfly/mavlink",
+  "moonbitstack/moonfly/mixer",
+  "moonbitstack/moonfly/nav",
+  "moonbitstack/moonfly/vehicle",
+  "moonbitstack/moonjson",
+  "moonbitstack/moonknob",
   "moonbitstack/moonmcl/spec",
   "moonbitstack/moonvec",
 }
 
 import {
-  "moonbitstack/moonfly/guidance",
-  "moonbitstack/moonfly/mixer",
-  "moonbitstack/moonfly/nav",
-  "moonbitstack/moonfly/vehicle",
   "moonbitstack/moonmath/lie",
   "moonbitstack/moonrand/xoshiro",
 } for "test"

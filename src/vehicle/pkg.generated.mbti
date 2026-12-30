@@ -17,12 +17,32 @@ import {
 pub(all) struct FixedWing6DoF {
   mass_kg : Double
   wing_area_m2 : Double
+  span_m : Double
+  chord_m : Double
   gravity : Double
   max_thrust_n : Double
+  ixx : Double
+  iyy : Double
+  izz : Double
   polar : @aero.AeroPolar
+  cy_beta : Double
+  cl_beta : Double
+  cl_p : Double
+  cl_da : Double
+  cm0 : Double
+  cm_alpha : Double
+  cm_q : Double
+  cm_de : Double
+  cn_beta : Double
+  cn_r : Double
+  cn_dr : Double
 }
+pub fn FixedWing6DoF::deriv_6dof(Self, @moonvec.NDArray, @moonvec.NDArray) -> @moonvec.NDArray
 pub fn FixedWing6DoF::dynamics(Self) -> @spec.Dynamics
-pub fn FixedWing6DoF::new(mass_kg? : Double, wing_area_m2? : Double, gravity? : Double, max_thrust_n? : Double, polar? : @aero.AeroPolar) -> Self
+pub fn FixedWing6DoF::dynamics_6dof(Self) -> @spec.Dynamics
+pub fn FixedWing6DoF::new(mass_kg? : Double, wing_area_m2? : Double, span_m? : Double, chord_m? : Double, gravity? : Double, max_thrust_n? : Double, ixx? : Double, iyy? : Double, izz? : Double, polar? : @aero.AeroPolar) -> Self
+pub fn FixedWing6DoF::solve_trim(Self, Double, alt_m? : Double) -> TrimSolution
+pub fn FixedWing6DoF::step_6dof(Self, @moonvec.NDArray, @moonvec.NDArray, Double) -> @moonvec.NDArray
 pub impl @spec.Model for FixedWing6DoF
 
 #derive(Eq, @debug.Debug)
@@ -32,8 +52,10 @@ pub(all) struct Flapping6DoF {
   lift_amp_n : Double
   thrust_amp_n : Double
   gravity : Double
+  pitch_inertia : Double
+  pitch_couple_nm : Double
 }
-pub fn Flapping6DoF::new(mass_kg? : Double, freq_hz? : Double, lift_amp_n? : Double, thrust_amp_n? : Double, gravity? : Double) -> Self
+pub fn Flapping6DoF::new(mass_kg? : Double, freq_hz? : Double, lift_amp_n? : Double, thrust_amp_n? : Double, gravity? : Double, pitch_inertia? : Double, pitch_couple_nm? : Double) -> Self
 pub impl @spec.Model for Flapping6DoF
 
 #derive(Eq, @debug.Debug)
@@ -43,9 +65,31 @@ pub(all) struct Marine6DoF {
   iyy : Double
   izz : Double
   hydro : @aero.HydroModel
+  current_world : (Double, Double, Double)
 }
-pub fn Marine6DoF::new(mass_kg? : Double, ixx? : Double, iyy? : Double, izz? : Double, hydro? : @aero.HydroModel) -> Self
+pub fn Marine6DoF::new(mass_kg? : Double, ixx? : Double, iyy? : Double, izz? : Double, hydro? : @aero.HydroModel, current_world? : (Double, Double, Double)) -> Self
+pub fn Marine6DoF::step_quat(Self, @moonvec.NDArray, @moonvec.NDArray, Double) -> @moonvec.NDArray
 pub impl @spec.Model for Marine6DoF
+
+pub struct Multirotor6DoF {
+  mass_kg : Double
+  gravity : Double
+  ixx : Double
+  iyy : Double
+  izz : Double
+  drag_lin : Double
+  rotor_pos_x : Array[Double]
+  rotor_pos_y : Array[Double]
+  rotor_spin : Array[Double]
+  k_thrust : Double
+  k_torque : Double
+  j_rotor : Double
+  motor_tau_s : Double
+}
+pub fn Multirotor6DoF::new(n_rotors? : Int32, arm_m? : Double, mass_kg? : Double, gravity? : Double, ixx? : Double, iyy? : Double, izz? : Double, drag_lin? : Double, k_thrust? : Double, k_torque? : Double, j_rotor? : Double, motor_tau_s? : Double) -> Self
+pub fn Multirotor6DoF::rotor_count(Self) -> Int32
+pub fn Multirotor6DoF::step(Self, @moonvec.NDArray, @moonvec.NDArray, Double) -> @moonvec.NDArray
+pub impl @spec.Model for Multirotor6DoF
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Quadrotor6DoF {
@@ -70,12 +114,36 @@ pub(all) struct Rocket6DoF {
   area_m2 : Double
   gravity : Double
   stage1_drop_kg : Double
+  ixx_dry : Double
+  iyy_dry : Double
+  izz_dry : Double
+  ixx_wet : Double
+  iyy_wet : Double
+  izz_wet : Double
+  cg_dry_m : Double
+  cg_wet_m : Double
+  cp_m : Double
+  nozzle_arm_m : Double
+  earth_omega_rad_s : Double
+  cn_alpha : Double
 }
+pub fn Rocket6DoF::cg_at(Self, Double) -> Double
 pub fn Rocket6DoF::dynamics(Self) -> @spec.Dynamics
-pub fn Rocket6DoF::new(dry_mass_kg? : Double, prop_mass_kg? : Double, isp_s? : Double, cd? : Double, area_m2? : Double, gravity? : Double, stage1_drop_kg? : Double) -> Self
+pub fn Rocket6DoF::inertia_at(Self, Double) -> (Double, Double, Double)
+pub fn Rocket6DoF::new(dry_mass_kg? : Double, prop_mass_kg? : Double, isp_s? : Double, cd? : Double, area_m2? : Double, gravity? : Double, stage1_drop_kg? : Double, ixx_dry? : Double, iyy_dry? : Double, izz_dry? : Double, ixx_wet? : Double, iyy_wet? : Double, izz_wet? : Double, cg_dry_m? : Double, cg_wet_m? : Double, cp_m? : Double, nozzle_arm_m? : Double, earth_omega_rad_s? : Double, cn_alpha? : Double) -> Self
 pub fn Rocket6DoF::separate_stage(Self, @moonvec.NDArray) -> @moonvec.NDArray
+pub fn Rocket6DoF::static_margin_m(Self, Double) -> Double
+pub fn Rocket6DoF::step_6dof(Self, @moonvec.NDArray, @moonvec.NDArray, Double, wind? : (Double, Double, Double), lat_rad? : Double) -> @moonvec.NDArray
 pub fn Rocket6DoF::tsiolkovsky_dv(Self) -> Double
 pub impl @spec.Model for Rocket6DoF
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TrimSolution {
+  alpha_rad : Double
+  throttle : Double
+  elevator_rad : Double
+  residual : Double
+}
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Vtol6DoF {
@@ -83,9 +151,12 @@ pub(all) struct Vtol6DoF {
   max_hover_n : Double
   v_hover : Double
   v_cruise : Double
+  tilt_tau_s : Double
+  cm_transition : Double
 }
 pub fn Vtol6DoF::blend(Self, Double) -> Double
-pub fn Vtol6DoF::new(wing? : FixedWing6DoF, max_hover_n? : Double, v_hover? : Double, v_cruise? : Double) -> Self
+pub fn Vtol6DoF::new(wing? : FixedWing6DoF, max_hover_n? : Double, v_hover? : Double, v_cruise? : Double, tilt_tau_s? : Double, cm_transition? : Double) -> Self
+pub fn Vtol6DoF::step_6dof(Self, @moonvec.NDArray, @moonvec.NDArray, Double) -> @moonvec.NDArray
 pub impl @spec.Model for Vtol6DoF
 
 // Type aliases

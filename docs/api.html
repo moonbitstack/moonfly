@@ -74,6 +74,65 @@
 <a href="#moonfly-v-run_sil">run_sil</a>
 <a href="#moonfly-v-step_model">step_model</a>
 <a href="#moonfly-v-update_controller">update_controller</a>
+<a href="#moonfly-t-AllocatorConfig">AllocatorConfig</a>
+<a class="toc-sub" href="#moonfly-m-AllocatorConfig-resolve">AllocatorConfig.resolve</a>
+<a href="#moonfly-t-EkfConfig">EkfConfig</a>
+<a class="toc-sub" href="#moonfly-m-EkfConfig-resolve">EkfConfig.resolve</a>
+<a href="#moonfly-t-FlightConfig">FlightConfig</a>
+<a class="toc-sub" href="#moonfly-m-FlightConfig-resolve">FlightConfig.resolve</a>
+<a href="#moonfly-t-FlightLoop">FlightLoop</a>
+<a class="toc-sub" href="#moonfly-m-FlightLoop-new">FlightLoop.new</a>
+<a class="toc-sub" href="#moonfly-m-FlightLoop-step">FlightLoop.step</a>
+<a href="#moonfly-t-FlightParams">FlightParams</a>
+<a class="toc-sub" href="#moonfly-m-FlightParams-at">FlightParams.at</a>
+<a class="toc-sub" href="#moonfly-m-FlightParams-default_flight">FlightParams.default_flight</a>
+<a class="toc-sub" href="#moonfly-m-FlightParams-get">FlightParams.get</a>
+<a class="toc-sub" href="#moonfly-m-FlightParams-load_json_string">FlightParams.load_json_string</a>
+<a class="toc-sub" href="#moonfly-m-FlightParams-new">FlightParams.new</a>
+<a class="toc-sub" href="#moonfly-m-FlightParams-register">FlightParams.register</a>
+<a class="toc-sub" href="#moonfly-m-FlightParams-set">FlightParams.set</a>
+<a class="toc-sub" href="#moonfly-m-FlightParams-set_armed">FlightParams.set_armed</a>
+<a class="toc-sub" href="#moonfly-m-FlightParams-to_json_string">FlightParams.to_json_string</a>
+<a href="#moonfly-t-IndiConfig">IndiConfig</a>
+<a class="toc-sub" href="#moonfly-m-IndiConfig-resolve">IndiConfig.resolve</a>
+<a href="#moonfly-t-L1Config">L1Config</a>
+<a class="toc-sub" href="#moonfly-m-L1Config-resolve">L1Config.resolve</a>
+<a href="#moonfly-t-ParamDef">ParamDef</a>
+<a class="toc-sub" href="#moonfly-m-ParamDef-new">ParamDef.new</a>
+<a href="#moonfly-t-ParamValue">ParamValue</a>
+<a href="#moonfly-t-TecsConfig">TecsConfig</a>
+<a class="toc-sub" href="#moonfly-m-TecsConfig-resolve">TecsConfig.resolve</a>
+<a class="toc-pkg" href="#pkg-frame">moonfly/frame</a>
+<a href="#frame-v-ecef_to_eci">ecef_to_eci</a>
+<a href="#frame-v-ecef_to_geodetic">ecef_to_geodetic</a>
+<a href="#frame-v-ecef_to_ned">ecef_to_ned</a>
+<a href="#frame-v-eci_to_ecef">eci_to_ecef</a>
+<a href="#frame-v-egm_j2_j4_gravity">egm_j2_j4_gravity</a>
+<a href="#frame-v-enu_to_ned">enu_to_ned</a>
+<a href="#frame-v-geodetic_to_ecef">geodetic_to_ecef</a>
+<a href="#frame-v-geoid_undulation_m">geoid_undulation_m</a>
+<a href="#frame-v-gmst_rad">gmst_rad</a>
+<a href="#frame-v-lambert_solve">lambert_solve</a>
+<a href="#frame-v-look_angles">look_angles</a>
+<a href="#frame-v-ned_to_ecef">ned_to_ecef</a>
+<a href="#frame-v-ned_to_enu">ned_to_enu</a>
+<a href="#frame-t-Ecef">Ecef</a>
+<a href="#frame-t-Eci">Eci</a>
+<a href="#frame-t-Enu">Enu</a>
+<a href="#frame-t-Geodetic">Geodetic</a>
+<a class="toc-sub" href="#frame-m-Geodetic-new">Geodetic.new</a>
+<a href="#frame-t-IgrfModel">IgrfModel</a>
+<a class="toc-sub" href="#frame-m-IgrfModel-field">IgrfModel.field</a>
+<a class="toc-sub" href="#frame-m-IgrfModel-new">IgrfModel.new</a>
+<a href="#frame-t-KeplerElements">KeplerElements</a>
+<a class="toc-sub" href="#frame-m-KeplerElements-to_state">KeplerElements.to_state</a>
+<a href="#frame-t-MagField">MagField</a>
+<a href="#frame-t-Ned">Ned</a>
+<a href="#frame-t-Sgp4Propagator">Sgp4Propagator</a>
+<a class="toc-sub" href="#frame-m-Sgp4Propagator-new">Sgp4Propagator.new</a>
+<a class="toc-sub" href="#frame-m-Sgp4Propagator-propagate">Sgp4Propagator.propagate</a>
+<a href="#frame-t-Tle">Tle</a>
+<a class="toc-sub" href="#frame-m-Tle-parse">Tle.parse</a>
 <a class="toc-pkg" href="#pkg-aero">moonfly/aero</a>
 <a href="#aero-v-gravity_wgs84">gravity_wgs84</a>
 <a href="#aero-v-gust_1cos">gust_1cos</a>
@@ -89,7 +148,10 @@
 <a href="#aero-t-DrydenFilter">DrydenFilter</a>
 <a class="toc-sub" href="#aero-m-DrydenFilter-new">DrydenFilter.new</a>
 <a class="toc-sub" href="#aero-m-DrydenFilter-step">DrydenFilter.step</a>
+<a class="toc-sub" href="#aero-m-DrydenFilter-step_rates">DrydenFilter.step_rates</a>
 <a href="#aero-t-HydroModel">HydroModel</a>
+<a class="toc-sub" href="#aero-m-HydroModel-added_mass_coriolis">HydroModel.added_mass_coriolis</a>
+<a class="toc-sub" href="#aero-m-HydroModel-coriolis_wrench">HydroModel.coriolis_wrench</a>
 <a class="toc-sub" href="#aero-m-HydroModel-damping_wrench">HydroModel.damping_wrench</a>
 <a class="toc-sub" href="#aero-m-HydroModel-new">HydroModel.new</a>
 <a class="toc-sub" href="#aero-m-HydroModel-restoring_wrench">HydroModel.restoring_wrench</a>
@@ -97,10 +159,18 @@
 <a href="#aero-t-RotorModel">RotorModel</a>
 <a class="toc-sub" href="#aero-m-RotorModel-new">RotorModel.new</a>
 <a class="toc-sub" href="#aero-m-RotorModel-thrust_torque">RotorModel.thrust_torque</a>
+<a href="#aero-t-TurbulenceLevel">TurbulenceLevel</a>
+<a href="#aero-t-VonKarmanFilter">VonKarmanFilter</a>
+<a class="toc-sub" href="#aero-m-VonKarmanFilter-new">VonKarmanFilter.new</a>
+<a class="toc-sub" href="#aero-m-VonKarmanFilter-step">VonKarmanFilter.step</a>
+<a class="toc-sub" href="#aero-m-VonKarmanFilter-step_rates">VonKarmanFilter.step_rates</a>
 <a class="toc-pkg" href="#pkg-mixer">moonfly/mixer</a>
+<a href="#mixer-v-tilt_decompose">tilt_decompose</a>
 <a href="#mixer-t-ControlAllocator">ControlAllocator</a>
 <a class="toc-sub" href="#mixer-m-ControlAllocator-allocate">ControlAllocator.allocate</a>
+<a class="toc-sub" href="#mixer-m-ControlAllocator-allocate_sequential">ControlAllocator.allocate_sequential</a>
 <a class="toc-sub" href="#mixer-m-ControlAllocator-new">ControlAllocator.new</a>
+<a class="toc-sub" href="#mixer-m-ControlAllocator-reset_prev">ControlAllocator.reset_prev</a>
 <a class="toc-sub" href="#mixer-m-ControlAllocator-set_healthy">ControlAllocator.set_healthy</a>
 <a href="#mixer-t-EffectivenessMatrix">EffectivenessMatrix</a>
 <a class="toc-sub" href="#mixer-m-EffectivenessMatrix-hexacopter">EffectivenessMatrix.hexacopter</a>
@@ -114,33 +184,86 @@
 <a class="toc-sub" href="#mixer-m-QuadXMixer-mix">QuadXMixer.mix</a>
 <a class="toc-sub" href="#mixer-m-QuadXMixer-new">QuadXMixer.new</a>
 <a class="toc-pkg" href="#pkg-nav">moonfly/nav</a>
+<a href="#nav-v-chi2_gate_pass">chi2_gate_pass</a>
 <a href="#nav-v-strapdown_attitude_step">strapdown_attitude_step</a>
+<a href="#nav-v-strapdown_dual_step">strapdown_dual_step</a>
+<a href="#nav-t-AirspeedMeasurement">AirspeedMeasurement</a>
+<a class="toc-sub" href="#nav-m-AirspeedMeasurement-new">AirspeedMeasurement.new</a>
+<a href="#nav-t-BaroMeasurement">BaroMeasurement</a>
+<a class="toc-sub" href="#nav-m-BaroMeasurement-new">BaroMeasurement.new</a>
+<a href="#nav-t-GnssMeasurement">GnssMeasurement</a>
+<a class="toc-sub" href="#nav-m-GnssMeasurement-new">GnssMeasurement.new</a>
 <a href="#nav-t-InsEkf">InsEkf</a>
 <a class="toc-sub" href="#nav-m-InsEkf-attitude">InsEkf.attitude</a>
+<a class="toc-sub" href="#nav-m-InsEkf-fault_flags">InsEkf.fault_flags</a>
+<a class="toc-sub" href="#nav-m-InsEkf-fuse">InsEkf.fuse</a>
+<a class="toc-sub" href="#nav-m-InsEkf-history_len">InsEkf.history_len</a>
 <a class="toc-sub" href="#nav-m-InsEkf-new">InsEkf.new</a>
+<a href="#nav-t-InsSnapshot">InsSnapshot</a>
+<a href="#nav-t-MagMeasurement">MagMeasurement</a>
+<a class="toc-sub" href="#nav-m-MagMeasurement-new">MagMeasurement.new</a>
+<a href="#nav-t-OpticalFlowMeasurement">OpticalFlowMeasurement</a>
+<a class="toc-sub" href="#nav-m-OpticalFlowMeasurement-new">OpticalFlowMeasurement.new</a>
+<a href="#nav-t-SensorFaultFlags">SensorFaultFlags</a>
+<a class="toc-sub" href="#nav-m-SensorFaultFlags-clean">SensorFaultFlags.clean</a>
 <a class="toc-pkg" href="#pkg-vehicle">moonfly/vehicle</a>
 <a href="#vehicle-t-FixedWing6DoF">FixedWing6DoF</a>
+<a class="toc-sub" href="#vehicle-m-FixedWing6DoF-deriv_6dof">FixedWing6DoF.deriv_6dof</a>
 <a class="toc-sub" href="#vehicle-m-FixedWing6DoF-dynamics">FixedWing6DoF.dynamics</a>
+<a class="toc-sub" href="#vehicle-m-FixedWing6DoF-dynamics_6dof">FixedWing6DoF.dynamics_6dof</a>
 <a class="toc-sub" href="#vehicle-m-FixedWing6DoF-new">FixedWing6DoF.new</a>
+<a class="toc-sub" href="#vehicle-m-FixedWing6DoF-solve_trim">FixedWing6DoF.solve_trim</a>
+<a class="toc-sub" href="#vehicle-m-FixedWing6DoF-step_6dof">FixedWing6DoF.step_6dof</a>
 <a href="#vehicle-t-Flapping6DoF">Flapping6DoF</a>
 <a class="toc-sub" href="#vehicle-m-Flapping6DoF-new">Flapping6DoF.new</a>
 <a href="#vehicle-t-Marine6DoF">Marine6DoF</a>
 <a class="toc-sub" href="#vehicle-m-Marine6DoF-new">Marine6DoF.new</a>
+<a class="toc-sub" href="#vehicle-m-Marine6DoF-step_quat">Marine6DoF.step_quat</a>
+<a href="#vehicle-t-Multirotor6DoF">Multirotor6DoF</a>
+<a class="toc-sub" href="#vehicle-m-Multirotor6DoF-new">Multirotor6DoF.new</a>
+<a class="toc-sub" href="#vehicle-m-Multirotor6DoF-rotor_count">Multirotor6DoF.rotor_count</a>
+<a class="toc-sub" href="#vehicle-m-Multirotor6DoF-step">Multirotor6DoF.step</a>
 <a href="#vehicle-t-Quadrotor6DoF">Quadrotor6DoF</a>
 <a class="toc-sub" href="#vehicle-m-Quadrotor6DoF-dynamics">Quadrotor6DoF.dynamics</a>
 <a class="toc-sub" href="#vehicle-m-Quadrotor6DoF-new">Quadrotor6DoF.new</a>
 <a class="toc-sub" href="#vehicle-m-Quadrotor6DoF-step">Quadrotor6DoF.step</a>
 <a href="#vehicle-t-Rocket6DoF">Rocket6DoF</a>
+<a class="toc-sub" href="#vehicle-m-Rocket6DoF-cg_at">Rocket6DoF.cg_at</a>
 <a class="toc-sub" href="#vehicle-m-Rocket6DoF-dynamics">Rocket6DoF.dynamics</a>
+<a class="toc-sub" href="#vehicle-m-Rocket6DoF-inertia_at">Rocket6DoF.inertia_at</a>
 <a class="toc-sub" href="#vehicle-m-Rocket6DoF-new">Rocket6DoF.new</a>
 <a class="toc-sub" href="#vehicle-m-Rocket6DoF-separate_stage">Rocket6DoF.separate_stage</a>
+<a class="toc-sub" href="#vehicle-m-Rocket6DoF-static_margin_m">Rocket6DoF.static_margin_m</a>
+<a class="toc-sub" href="#vehicle-m-Rocket6DoF-step_6dof">Rocket6DoF.step_6dof</a>
 <a class="toc-sub" href="#vehicle-m-Rocket6DoF-tsiolkovsky_dv">Rocket6DoF.tsiolkovsky_dv</a>
+<a href="#vehicle-t-TrimSolution">TrimSolution</a>
 <a href="#vehicle-t-Vtol6DoF">Vtol6DoF</a>
 <a class="toc-sub" href="#vehicle-m-Vtol6DoF-blend">Vtol6DoF.blend</a>
 <a class="toc-sub" href="#vehicle-m-Vtol6DoF-new">Vtol6DoF.new</a>
+<a class="toc-sub" href="#vehicle-m-Vtol6DoF-step_6dof">Vtol6DoF.step_6dof</a>
 <a class="toc-pkg" href="#pkg-guidance">moonfly/guidance</a>
+<a href="#guidance-v-flare_sink_rate">flare_sink_rate</a>
+<a href="#guidance-v-loiter_guidance">loiter_guidance</a>
+<a href="#guidance-v-nearest_rally">nearest_rally</a>
 <a href="#guidance-v-plan_corridor_waypoints">plan_corridor_waypoints</a>
 <a href="#guidance-v-wind_corrected_heading">wind_corrected_heading</a>
+<a href="#guidance-t-Butter2">Butter2</a>
+<a class="toc-sub" href="#guidance-m-Butter2-new">Butter2.new</a>
+<a class="toc-sub" href="#guidance-m-Butter2-reset">Butter2.reset</a>
+<a class="toc-sub" href="#guidance-m-Butter2-step">Butter2.step</a>
+<a href="#guidance-t-Clothoid3D">Clothoid3D</a>
+<a class="toc-sub" href="#guidance-m-Clothoid3D-generate">Clothoid3D.generate</a>
+<a href="#guidance-t-DubinsAirplane">DubinsAirplane</a>
+<a class="toc-sub" href="#guidance-m-DubinsAirplane-plan">DubinsAirplane.plan</a>
+<a href="#guidance-t-DubinsRegime">DubinsRegime</a>
+<a href="#guidance-t-GeoFence">GeoFence</a>
+<a class="toc-sub" href="#guidance-m-GeoFence-is_violated">GeoFence.is_violated</a>
+<a class="toc-sub" href="#guidance-m-GeoFence-new">GeoFence.new</a>
+<a class="toc-sub" href="#guidance-m-GeoFence-point_inside">GeoFence.point_inside</a>
+<a href="#guidance-t-IndiAccelController">IndiAccelController</a>
+<a class="toc-sub" href="#guidance-m-IndiAccelController-new">IndiAccelController.new</a>
+<a href="#guidance-t-IndiAttitudeController">IndiAttitudeController</a>
+<a class="toc-sub" href="#guidance-m-IndiAttitudeController-new">IndiAttitudeController.new</a>
 <a href="#guidance-t-L1LateralGuidance">L1LateralGuidance</a>
 <a class="toc-sub" href="#guidance-m-L1LateralGuidance-lateral_accel">L1LateralGuidance.lateral_accel</a>
 <a class="toc-sub" href="#guidance-m-L1LateralGuidance-new">L1LateralGuidance.new</a>
@@ -149,11 +272,15 @@
 <a class="toc-sub" href="#guidance-m-MissionRunner-arm_and_launch">MissionRunner.arm_and_launch</a>
 <a class="toc-sub" href="#guidance-m-MissionRunner-new">MissionRunner.new</a>
 <a class="toc-sub" href="#guidance-m-MissionRunner-update">MissionRunner.update</a>
+<a href="#guidance-t-Pose3D">Pose3D</a>
+<a class="toc-sub" href="#guidance-m-Pose3D-new">Pose3D.new</a>
 <a href="#guidance-t-ProportionalNav">ProportionalNav</a>
 <a class="toc-sub" href="#guidance-m-ProportionalNav-accel">ProportionalNav.accel</a>
 <a class="toc-sub" href="#guidance-m-ProportionalNav-new">ProportionalNav.new</a>
 <a href="#guidance-t-QuatAttitudeController">QuatAttitudeController</a>
 <a class="toc-sub" href="#guidance-m-QuatAttitudeController-new">QuatAttitudeController.new</a>
+<a href="#guidance-t-RallyPoint">RallyPoint</a>
+<a class="toc-sub" href="#guidance-m-RallyPoint-new">RallyPoint.new</a>
 <a href="#guidance-t-So3AttitudeController">So3AttitudeController</a>
 <a class="toc-sub" href="#guidance-m-So3AttitudeController-new">So3AttitudeController.new</a>
 <a href="#guidance-t-TecsController">TecsController</a>
@@ -161,27 +288,287 @@
 <a class="toc-sub" href="#guidance-m-TecsController-new">TecsController.new</a>
 <a href="#guidance-t-Waypoint">Waypoint</a>
 <a class="toc-sub" href="#guidance-m-Waypoint-new">Waypoint.new</a>
+<a class="toc-pkg" href="#pkg-mavlink">moonfly/mavlink</a>
+<a href="#mavlink-v-common_crc_extra">common_crc_extra</a>
+<a href="#mavlink-v-crc16_mcrf4xx">crc16_mcrf4xx</a>
+<a href="#mavlink-v-mav_iflag_signed">mav_iflag_signed</a>
+<a href="#mavlink-v-mav_step">mav_step</a>
+<a href="#mavlink-v-mav_stx_v1">mav_stx_v1</a>
+<a href="#mavlink-v-mav_stx_v2">mav_stx_v2</a>
+<a href="#mavlink-v-msg_command_ack">msg_command_ack</a>
+<a href="#mavlink-v-msg_command_long">msg_command_long</a>
+<a href="#mavlink-v-msg_heartbeat">msg_heartbeat</a>
+<a href="#mavlink-v-msg_mission_ack">msg_mission_ack</a>
+<a href="#mavlink-v-msg_mission_count">msg_mission_count</a>
+<a href="#mavlink-v-msg_mission_item_int">msg_mission_item_int</a>
+<a href="#mavlink-v-msg_mission_request_int">msg_mission_request_int</a>
+<a href="#mavlink-v-msg_param_set">msg_param_set</a>
+<a href="#mavlink-v-msg_param_value">msg_param_value</a>
+<a href="#mavlink-v-pad_payload_zeros">pad_payload_zeros</a>
+<a href="#mavlink-v-trim_trailing_zeros">trim_trailing_zeros</a>
+<a href="#mavlink-t-MavDecoder">MavDecoder</a>
+<a class="toc-sub" href="#mavlink-m-MavDecoder-new">MavDecoder.new</a>
+<a class="toc-sub" href="#mavlink-m-MavDecoder-push">MavDecoder.push</a>
+<a href="#mavlink-t-MavEvent">MavEvent</a>
+<a href="#mavlink-t-MavFrame">MavFrame</a>
+<a class="toc-sub" href="#mavlink-m-MavFrame-decode">MavFrame.decode</a>
+<a class="toc-sub" href="#mavlink-m-MavFrame-encode">MavFrame.encode</a>
+<a href="#mavlink-t-MavPeerState">MavPeerState</a>
+<a class="toc-sub" href="#mavlink-m-MavPeerState-new">MavPeerState.new</a>
+<a href="#mavlink-t-MissionItem">MissionItem</a>
 <a class="toc-pkg" href="#pkg-laws">moonfly/laws</a>
-<a href="#laws-v-law_glide_energy_nonneg">law_glide_energy_nonneg</a>
-<a href="#laws-v-law_isa_lapse_monotone">law_isa_lapse_monotone</a>
-<a href="#laws-v-law_mixer_thrust_sum">law_mixer_thrust_sum</a>
-<a href="#laws-v-law_quat_sign_canonical">law_quat_sign_canonical</a>
-<a href="#laws-v-law_throttle_clamped">law_throttle_clamped</a>
+<a href="#laws-v-law_canonical_quat_w">law_canonical_quat_w</a>
+<a href="#laws-v-law_chi2_gate_monotone">law_chi2_gate_monotone</a>
+<a href="#laws-v-law_clamp_bounds">law_clamp_bounds</a>
+<a href="#laws-v-law_clamp_idempotent">law_clamp_idempotent</a>
+<a href="#laws-v-law_desat_upper_shift">law_desat_upper_shift</a>
+<a href="#laws-v-law_desat_yaw_bounded">law_desat_yaw_bounded</a>
+<a href="#laws-v-law_isa_layer_continuity">law_isa_layer_continuity</a>
+<a href="#laws-v-law_isa_tropo_temp_bounds">law_isa_tropo_temp_bounds</a>
+<a href="#laws-v-law_mav_pad_roundtrip">law_mav_pad_roundtrip</a>
+<a href="#laws-v-law_mav_trim_length">law_mav_trim_length</a>
+<a href="#laws-v-law_shortest_hemisphere_dot">law_shortest_hemisphere_dot</a>
+<a href="#laws-v-law_slew_box_within_limits">law_slew_box_within_limits</a>
   </aside>
   <div class="api-content">
 <section class="api-pkg" id="pkg-moonfly">
 <h2>moonfly</h2>
-<p class="api-intro">Root facade: ISA, hover thrust, contract stepping and deterministic SIL runner.</p>
+<p class="api-intro">Root facade: ISA, hover thrust, contract stepping, FlightParams, FlightLoop, and deterministic SIL runner.</p>
 <div class="api-group-title">Values</div>
 <div class="api-item" id="moonfly-v-hover_thrust"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">hover_thrust</span>(Double, gravity? : Double) <span class="kw">-&gt;</span> Double</div><p class="api-desc">Collective thrust in newtons needed to hover a <code>mass_kg</code> vehicle at <code>gravity</code> (default 9.80665 m/s^2).</p><a class="api-back" href="#main">&uarr; top</a></div>
 <div class="api-item" id="moonfly-v-isa"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">isa</span>(Double) <span class="kw">-&gt;</span> @aero.IsaState</div><p class="api-desc">Atmosphere state at <code>alt_m</code> metres from the 7-layer 1976 ISA model.</p><a class="api-back" href="#main">&uarr; top</a></div>
 <div class="api-item" id="moonfly-v-run_sil"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">run_sil</span>(&amp;@spec.Model, @moonvec.NDArray, (@moonvec.NDArray, Int32) <span class="kw">-&gt;</span> @moonvec.NDArray, Double, Int32) <span class="kw">-&gt;</span> @moonvec.NDArray</div><p class="api-desc">Deterministic Software-in-the-Loop (SIL) closed-loop runner stepping any <code>@spec.Model</code> for <code>steps</code> fixed-timestep ticks with a pure control closure.</p><a class="api-back" href="#main">&uarr; top</a></div>
 <div class="api-item" id="moonfly-v-step_model"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">step_model</span>(&amp;@spec.Model, @moonvec.NDArray, @moonvec.NDArray, Double) <span class="kw">-&gt;</span> @moonvec.NDArray</div><p class="api-desc">Advance any <code>@spec.Model</code> by one step with the given state, control and time step.</p><a class="api-back" href="#main">&uarr; top</a></div>
 <div class="api-item" id="moonfly-v-update_controller"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">update_controller</span>(&amp;@spec.Controller, @moonvec.NDArray, @moonvec.NDArray, Double) <span class="kw">-&gt;</span> @moonvec.NDArray</div><p class="api-desc">Ask any <code>@spec.Controller</code> for a command from the current state, target and time step.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-group-title">Types</div>
+<div class="api-item" id="moonfly-t-AllocatorConfig"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">AllocatorConfig</span></div>
+<p class="api-desc">Three-layer <code>@moonknob</code>-resolved control allocator configuration.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">du_max : Double</div>
+<div class="api-sig api-sig--member">reg : Double</div>
+</div>
+<div class="api-item" id="moonfly-m-AllocatorConfig-resolve"><div class="api-sig"><span class="kw">pub fn</span> AllocatorConfig::<span class="fn">resolve</span>(config? : Self, reg? : Double, du_max? : Double, wins? : @moonknob.Wins) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Resolves <code>AllocatorConfig</code> using <code>Preset &lt; Config &lt; Flat</code> precedence.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="moonfly-t-EkfConfig"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">EkfConfig</span></div>
+<p class="api-desc">Three-layer <code>@moonknob</code>-resolved ES-EKF configuration.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">chi2_gate : Double</div>
+<div class="api-sig api-sig--member">q_proc : Double</div>
+<div class="api-sig api-sig--member">r_pos : Double</div>
+</div>
+<div class="api-item" id="moonfly-m-EkfConfig-resolve"><div class="api-sig"><span class="kw">pub fn</span> EkfConfig::<span class="fn">resolve</span>(config? : Self, q_proc? : Double, r_pos? : Double, chi2_gate? : Double, wins? : @moonknob.Wins) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Resolves <code>EkfConfig</code> using <code>Preset &lt; Config &lt; Flat</code> precedence.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="moonfly-t-FlightConfig"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">FlightConfig</span></div>
+<p class="api-desc">Three-layer <code>@moonknob</code>-resolved top-level flight configuration.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">dt_s : Double</div>
+<div class="api-sig api-sig--member">gravity : Double</div>
+<div class="api-sig api-sig--member">max_torque_nm : Double</div>
+</div>
+<div class="api-item" id="moonfly-m-FlightConfig-resolve"><div class="api-sig"><span class="kw">pub fn</span> FlightConfig::<span class="fn">resolve</span>(config? : Self, gravity? : Double, dt_s? : Double, max_torque_nm? : Double, wins? : @moonknob.Wins) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Resolves <code>FlightConfig</code> using <code>Preset &lt; Config &lt; Flat</code> precedence.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="moonfly-t-FlightLoop"><div class="api-sig"><span class="kw">pub struct</span> <span class="fn">FlightLoop</span></div>
+<p class="api-desc">Ready-to-fly cascaded outer-position / inner-attitude / control-allocation loop.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">allocator : @mixer.ControlAllocator</div>
+<div class="api-sig api-sig--member">attitude : &amp;@spec.Controller</div>
+<div class="api-sig api-sig--member">gravity : Double</div>
+<div class="api-sig api-sig--member">mass_kg : Double</div>
+</div>
+<div class="api-item" id="moonfly-m-FlightLoop-new"><div class="api-sig"><span class="kw">pub fn</span> FlightLoop::<span class="fn">new</span>(&amp;@spec.Controller, @mixer.ControlAllocator, mass_kg? : Double, gravity? : Double) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Assembles a cascaded <code>FlightLoop</code> from any <code>@spec.Controller</code> and <code>ControlAllocator</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="moonfly-m-FlightLoop-step"><div class="api-sig"><span class="kw">pub fn</span> FlightLoop::<span class="fn">step</span>(Self, @moonvec.NDArray, @moonvec.NDArray, Double, Double, sequential? : Bool) <span class="kw">-&gt;</span> Array[Double]</div><p class="api-desc">Executes one cascaded control tick returning actuator outputs. <code>att_state</code>: <code>[qw, qx, qy, qz, wx, wy, wz]</code>, <code>att_target</code>: <code>[qw_ref, qx_ref, qy_ref, qz_ref]</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="moonfly-t-FlightParams"><div class="api-sig"><span class="kw">pub struct</span> <span class="fn">FlightParams</span></div>
+<p class="api-desc">Strongly-typed flight parameter registry enforcing physical bounds and in-flight <code>reboot_required</code> modification locks.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">defs : Map[String, ParamDef]</div>
+<div class="api-sig api-sig--member">mut armed : Bool</div>
+<div class="api-sig api-sig--member">values : Map[String, ParamValue]</div>
+</div>
+<div class="api-item" id="moonfly-m-FlightParams-at"><div class="api-sig"><span class="kw">pub fn</span> FlightParams::<span class="fn">at</span>(Self, String) <span class="kw">-&gt;</span> ParamValue</div><p class="api-desc">Indexer returning the parameter value for <code>name</code> (or <code>RealVal(0.0)</code> if missing).</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="moonfly-m-FlightParams-default_flight"><div class="api-sig"><span class="kw">pub fn</span> FlightParams::<span class="fn">default_flight</span>() <span class="kw">-&gt;</span> Self</div><p class="api-desc">Pre-populates standard multirotor, TECS, L1, INDI, and EKF parameters.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="moonfly-m-FlightParams-get"><div class="api-sig"><span class="kw">pub fn</span> FlightParams::<span class="fn">get</span>(Self, String) <span class="kw">-&gt;</span> ParamValue?</div><p class="api-desc">Looks up a parameter value by name.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="moonfly-m-FlightParams-load_json_string"><div class="api-sig"><span class="kw">pub fn</span> FlightParams::<span class="fn">load_json_string</span>(Self, String, loc~ : SourceLoc) <span class="kw">-&gt;</span> Unit raise ParamError</div><p class="api-desc">Restores parameter values from a JSON object string enforcing bounds &amp; locks.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="moonfly-m-FlightParams-new"><div class="api-sig"><span class="kw">pub fn</span> FlightParams::<span class="fn">new</span>() <span class="kw">-&gt;</span> Self</div><p class="api-desc">Constructs an empty <code>FlightParams</code> registry.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="moonfly-m-FlightParams-register"><div class="api-sig"><span class="kw">pub fn</span> FlightParams::<span class="fn">register</span>(Self, ParamDef, loc~ : SourceLoc) <span class="kw">-&gt;</span> Unit raise ParamError</div><p class="api-desc">Registers a new parameter definition (name length must be 1..16 bytes for MAVLink <code>param_id</code> compatibility).</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="moonfly-m-FlightParams-set"><div class="api-sig"><span class="kw">pub fn</span> FlightParams::<span class="fn">set</span>(Self, String, ParamValue, loc~ : SourceLoc) <span class="kw">-&gt;</span> Unit raise ParamError</div><p class="api-desc">Sets a parameter value enforcing bounds and armed reboot-required lock.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="moonfly-m-FlightParams-set_armed"><div class="api-sig"><span class="kw">pub fn</span> FlightParams::<span class="fn">set_armed</span>(Self, Bool) <span class="kw">-&gt;</span> Unit</div><p class="api-desc">Sets whether the vehicle is armed (blocking writes to <code>reboot_required</code> entries).</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="moonfly-m-FlightParams-to_json_string"><div class="api-sig"><span class="kw">pub fn</span> FlightParams::<span class="fn">to_json_string</span>(Self) <span class="kw">-&gt;</span> String</div><p class="api-desc">Exports all current parameters as a sorted JSON string via <code>@moonjson</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="moonfly-t-IndiConfig"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">IndiConfig</span></div>
+<p class="api-desc">Three-layer <code>@moonknob</code>-resolved INDI controller configuration.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">cutoff_hz : Double</div>
+<div class="api-sig api-sig--member">kd : Double</div>
+<div class="api-sig api-sig--member">kp : Double</div>
+</div>
+<div class="api-item" id="moonfly-m-IndiConfig-resolve"><div class="api-sig"><span class="kw">pub fn</span> IndiConfig::<span class="fn">resolve</span>(config? : Self, kp? : Double, kd? : Double, cutoff_hz? : Double, wins? : @moonknob.Wins) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Resolves <code>IndiConfig</code> using <code>Preset &lt; Config &lt; Flat</code> precedence.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="moonfly-t-L1Config"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">L1Config</span></div>
+<p class="api-desc">Three-layer <code>@moonknob</code>-resolved L1 lateral guidance configuration.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">damping : Double</div>
+<div class="api-sig api-sig--member">period_s : Double</div>
+</div>
+<div class="api-item" id="moonfly-m-L1Config-resolve"><div class="api-sig"><span class="kw">pub fn</span> L1Config::<span class="fn">resolve</span>(config? : Self, period_s? : Double, damping? : Double, wins? : @moonknob.Wins) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Resolves <code>L1Config</code> using <code>Preset &lt; Config &lt; Flat</code> precedence.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="moonfly-t-ParamDef"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">ParamDef</span></div>
+<p class="api-desc">Parameter metadata mirroring MAVLink 16-byte <code>param_id</code> constraints.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">default_val : ParamValue</div>
+<div class="api-sig api-sig--member">max_val : Double</div>
+<div class="api-sig api-sig--member">min_val : Double</div>
+<div class="api-sig api-sig--member">name : String</div>
+<div class="api-sig api-sig--member">reboot_required : Bool</div>
+<div class="api-sig api-sig--member">unit : String</div>
+</div>
+<div class="api-item" id="moonfly-m-ParamDef-new"><div class="api-sig"><span class="kw">pub fn</span> ParamDef::<span class="fn">new</span>(String, unit? : String, min_val? : Double, max_val? : Double, default_val? : ParamValue, reboot_required? : Bool) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Builds a <code>ParamDef</code> descriptor.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="moonfly-t-ParamValue"><div class="api-sig"><span class="kw">pub(all) enum</span> <span class="fn">ParamValue</span></div>
+<p class="api-desc">Scalar value stored inside <code>FlightParams</code>.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">IntVal(Int32)</div>
+<div class="api-sig api-sig--member">RealVal(Double)</div>
+</div>
+</div>
+<div class="api-item" id="moonfly-t-TecsConfig"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">TecsConfig</span></div>
+<p class="api-desc">Three-layer <code>@moonknob</code>-resolved TECS configuration.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">kp_b : Double</div>
+<div class="api-sig api-sig--member">kp_e : Double</div>
+</div>
+<div class="api-item" id="moonfly-m-TecsConfig-resolve"><div class="api-sig"><span class="kw">pub fn</span> TecsConfig::<span class="fn">resolve</span>(config? : Self, kp_e? : Double, kp_b? : Double, wins? : @moonknob.Wins) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Resolves <code>TecsConfig</code> using <code>Preset &lt; Config &lt; Flat</code> precedence.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+</section>
+<section class="api-pkg" id="pkg-frame">
+<h2>moonfly/frame</h2>
+<p class="api-intro">WGS-84/ECEF/NED/ENU/ECI transforms, EGM J2-J4 gravity, NORAD TLE/SGP4 propagator, Lambert solver, and IGRF geomagnetic field.</p>
+<div class="api-group-title">Values</div>
+<div class="api-item" id="frame-v-ecef_to_eci"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">ecef_to_eci</span>(Ecef, Double) <span class="kw">-&gt;</span> Eci</div><p class="api-desc">Rotates an <code>Ecef</code> position into <code>Eci</code> using Greenwich sidereal angle <code>theta_gmst</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="frame-v-ecef_to_geodetic"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">ecef_to_geodetic</span>(Ecef) <span class="kw">-&gt;</span> Geodetic</div><p class="api-desc">Converts <code>Ecef</code> coordinates to WGS-84 <code>Geodetic</code> using Bowring&#x27;s method followed by two exact Newton refinements, accurate to <code>&lt; 1e-10 m</code> globally including both poles and orbital altitudes.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="frame-v-ecef_to_ned"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">ecef_to_ned</span>(Ecef, Geodetic) <span class="kw">-&gt;</span> Ned</div><p class="api-desc">Projects an <code>Ecef</code> point into the local <code>Ned</code> frame anchored at <code>origin</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="frame-v-eci_to_ecef"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">eci_to_ecef</span>(Eci, Double) <span class="kw">-&gt;</span> Ecef</div><p class="api-desc">Rotates an <code>Eci</code> position into <code>Ecef</code> using Greenwich sidereal angle <code>theta_gmst</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="frame-v-egm_j2_j4_gravity"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">egm_j2_j4_gravity</span>(Ecef) <span class="kw">-&gt;</span> (Double, Double, Double)</div><p class="api-desc">Computes the <code>J2-J4</code> zonal gravitational acceleration vector <code>(gx, gy, gz)</code> in m/s^2 in <code>Ecef</code> coordinates (without centrifugal term).</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="frame-v-enu_to_ned"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">enu_to_ned</span>(Enu) <span class="kw">-&gt;</span> Ned</div><p class="api-desc">Converts <code>Enu</code> to <code>Ned</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="frame-v-geodetic_to_ecef"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">geodetic_to_ecef</span>(Geodetic) <span class="kw">-&gt;</span> Ecef</div><p class="api-desc">Converts WGS-84 <code>Geodetic</code> coordinates to <code>Ecef</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="frame-v-geoid_undulation_m"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">geoid_undulation_m</span>(Double, Double) <span class="kw">-&gt;</span> Double</div><p class="api-desc">Low-degree EGM-style geoid undulation <code>N</code> in metres (<code>H_orth = h_ellip - N</code>).</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="frame-v-gmst_rad"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">gmst_rad</span>(Double) <span class="kw">-&gt;</span> Double</div><p class="api-desc">Greenwich Mean Sidereal Time (GMST) in radians for a Julian date <code>jd_ut1</code> (IAU 1982 expression).</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="frame-v-lambert_solve"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">lambert_solve</span>((Double, Double, Double), (Double, Double, Double), Double) <span class="kw">-&gt;</span> ((Double, Double, Double), (Double, Double, Double))?</div><p class="api-desc">Universal-variable prograde Lambert two-impulse transfer solver returning <code>(v1_km_s, v2_km_s)</code> for positions <code>r1</code>, <code>r2</code> (km) and transfer time <code>tof_s</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="frame-v-look_angles"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">look_angles</span>(Ecef, Geodetic) <span class="kw">-&gt;</span> (Double, Double, Double)</div><p class="api-desc">Computes ground-station look angles <code>(azimuth_rad, elevation_rad, range_km)</code> to a satellite at <code>sat_ecef</code> from observer <code>obs</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="frame-v-ned_to_ecef"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">ned_to_ecef</span>(Ned, Geodetic) <span class="kw">-&gt;</span> Ecef</div><p class="api-desc">Converts a local <code>Ned</code> offset anchored at <code>origin</code> back to <code>Ecef</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="frame-v-ned_to_enu"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">ned_to_enu</span>(Ned) <span class="kw">-&gt;</span> Enu</div><p class="api-desc">Converts <code>Ned</code> to <code>Enu</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-group-title">Types</div>
+<div class="api-item" id="frame-t-Ecef"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">Ecef</span></div>
+<p class="api-desc">Earth-Centered Earth-Fixed Cartesian coordinates in metres.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">x_m : Double</div>
+<div class="api-sig api-sig--member">y_m : Double</div>
+<div class="api-sig api-sig--member">z_m : Double</div>
+</div>
+</div>
+<div class="api-item" id="frame-t-Eci"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">Eci</span></div>
+<p class="api-desc">Earth-Centered Inertial (J2000/TEME) Cartesian coordinates in metres.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">x_m : Double</div>
+<div class="api-sig api-sig--member">y_m : Double</div>
+<div class="api-sig api-sig--member">z_m : Double</div>
+</div>
+</div>
+<div class="api-item" id="frame-t-Enu"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">Enu</span></div>
+<p class="api-desc">Local East-North-Up tangent-plane coordinates in metres.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">e_m : Double</div>
+<div class="api-sig api-sig--member">n_m : Double</div>
+<div class="api-sig api-sig--member">u_m : Double</div>
+</div>
+</div>
+<div class="api-item" id="frame-t-Geodetic"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">Geodetic</span></div>
+<p class="api-desc">Geodetic coordinates on the WGS-84 reference ellipsoid.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">alt_m : Double</div>
+<div class="api-sig api-sig--member">lat_rad : Double</div>
+<div class="api-sig api-sig--member">lon_rad : Double</div>
+</div>
+<div class="api-item" id="frame-m-Geodetic-new"><div class="api-sig"><span class="kw">pub fn</span> Geodetic::<span class="fn">new</span>(Double, Double, Double) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Constructs a <code>Geodetic</code> position from radians and ellipsoidal altitude.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="frame-t-IgrfModel"><div class="api-sig"><span class="kw">pub struct</span> <span class="fn">IgrfModel</span></div>
+<p class="api-desc">Spherical-harmonic geomagnetic reference model anchored at <code>epoch_year</code>.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">epoch_year : Double</div>
+<div class="api-sig api-sig--member">g : Array[Array[Double]]</div>
+<div class="api-sig api-sig--member">h : Array[Array[Double]]</div>
+<div class="api-sig api-sig--member">max_deg : Int32</div>
+<div class="api-sig api-sig--member">sv_g : Array[Array[Double]]</div>
+<div class="api-sig api-sig--member">sv_h : Array[Array[Double]]</div>
+</div>
+<div class="api-item" id="frame-m-IgrfModel-field"><div class="api-sig"><span class="kw">pub fn</span> IgrfModel::<span class="fn">field</span>(Self, Geodetic, Double) <span class="kw">-&gt;</span> MagField</div><p class="api-desc">Evaluates the geomagnetic field at WGS-84 <code>pos</code> and decimal <code>year</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="frame-m-IgrfModel-new"><div class="api-sig"><span class="kw">pub fn</span> IgrfModel::<span class="fn">new</span>() <span class="kw">-&gt;</span> Self</div><p class="api-desc">Builds the default IGRF-14 (2025.0 epoch) degree-4 main-field and secular variation model suitable for global heading &amp; ES-EKF magnetic referencing.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="frame-t-KeplerElements"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">KeplerElements</span></div>
+<p class="api-desc">Classical Keplerian orbital elements (km, radians).</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">a_km : Double</div>
+<div class="api-sig api-sig--member">argp_rad : Double</div>
+<div class="api-sig api-sig--member">ecc : Double</div>
+<div class="api-sig api-sig--member">incl_rad : Double</div>
+<div class="api-sig api-sig--member">nu_rad : Double</div>
+<div class="api-sig api-sig--member">raan_rad : Double</div>
+</div>
+<div class="api-item" id="frame-m-KeplerElements-to_state"><div class="api-sig"><span class="kw">pub fn</span> KeplerElements::<span class="fn">to_state</span>(Self) <span class="kw">-&gt;</span> ((Double, Double, Double), (Double, Double, Double))</div><p class="api-desc">Converts classical Keplerian elements to ECI <code>(pos_km, vel_km_s)</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="frame-t-MagField"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">MagField</span></div>
+<p class="api-desc">Geomagnetic field vector and angles in local <code>NED</code> frame (nanotesla, radians).</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">bd_nt : Double</div>
+<div class="api-sig api-sig--member">be_nt : Double</div>
+<div class="api-sig api-sig--member">bn_nt : Double</div>
+<div class="api-sig api-sig--member">decl_rad : Double</div>
+<div class="api-sig api-sig--member">horiz_nt : Double</div>
+<div class="api-sig api-sig--member">incl_rad : Double</div>
+<div class="api-sig api-sig--member">total_nt : Double</div>
+</div>
+</div>
+<div class="api-item" id="frame-t-Ned"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">Ned</span></div>
+<p class="api-desc">Local North-East-Down tangent-plane coordinates in metres.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">d_m : Double</div>
+<div class="api-sig api-sig--member">e_m : Double</div>
+<div class="api-sig api-sig--member">n_m : Double</div>
+</div>
+</div>
+<div class="api-item" id="frame-t-Sgp4Propagator"><div class="api-sig"><span class="kw">pub struct</span> <span class="fn">Sgp4Propagator</span></div>
+<p class="api-desc">Near-Earth SGP4 secular + J2 short-period propagator initialized from a <code>Tle</code>.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">a0_km : Double</div>
+<div class="api-sig api-sig--member">argp_dot : Double</div>
+<div class="api-sig api-sig--member">m_dot : Double</div>
+<div class="api-sig api-sig--member">n0_rad_min : Double</div>
+<div class="api-sig api-sig--member">raan_dot : Double</div>
+<div class="api-sig api-sig--member">tle : Tle</div>
+</div>
+<div class="api-item" id="frame-m-Sgp4Propagator-new"><div class="api-sig"><span class="kw">pub fn</span> Sgp4Propagator::<span class="fn">new</span>(Tle) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Builds an <code>Sgp4Propagator</code> for the given <code>Tle</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="frame-m-Sgp4Propagator-propagate"><div class="api-sig"><span class="kw">pub fn</span> Sgp4Propagator::<span class="fn">propagate</span>(Self, Double) <span class="kw">-&gt;</span> ((Double, Double, Double), (Double, Double, Double))</div><p class="api-desc">Propagates the satellite <code>tsince_min</code> minutes from epoch returning TEME/ECI <code>(pos_km, vel_km_s)</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="frame-t-Tle"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">Tle</span></div>
+<p class="api-desc">Parsed NORAD Two-Line Element set (angles in radians, mean motion in rad/min).</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">argp_rad : Double</div>
+<div class="api-sig api-sig--member">bstar : Double</div>
+<div class="api-sig api-sig--member">ecc : Double</div>
+<div class="api-sig api-sig--member">epoch_day : Double</div>
+<div class="api-sig api-sig--member">epoch_year : Int32</div>
+<div class="api-sig api-sig--member">incl_rad : Double</div>
+<div class="api-sig api-sig--member">mean_anom_rad : Double</div>
+<div class="api-sig api-sig--member">mean_motion_rad_min : Double</div>
+<div class="api-sig api-sig--member">norad_id : Int32</div>
+<div class="api-sig api-sig--member">raan_rad : Double</div>
+</div>
+<div class="api-item" id="frame-m-Tle-parse"><div class="api-sig"><span class="kw">pub fn</span> Tle::<span class="fn">parse</span>(String, String) <span class="kw">-&gt;</span> Self?</div><p class="api-desc">Parses a standard NORAD two-line element set verifying line numbers and modulo-10 checksums.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
 </section>
 <section class="api-pkg" id="pkg-aero">
 <h2>moonfly/aero</h2>
-<p class="api-intro">7-layer 1976 ISA atmosphere, WGS-84 gravity, Viterna polar, AeroTable, wind turbulence and Fossen hydrodynamics.</p>
+<p class="api-intro">7-layer 1976 ISA atmosphere, WGS-84 gravity, Viterna polar, AeroTable, Dryden/von Karman wind turbulence, and Fossen hydrodynamics.</p>
 <div class="api-group-title">Values</div>
 <div class="api-item" id="aero-v-gravity_wgs84"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">gravity_wgs84</span>(Double, Double) <span class="kw">-&gt;</span> Double</div><p class="api-desc">WGS-84 latitude- and altitude-dependent gravitational acceleration in m/s^2.</p><a class="api-back" href="#main">&uarr; top</a></div>
 <div class="api-item" id="aero-v-gust_1cos"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">gust_1cos</span>(Double, length_m? : Double, peak_m_s? : Double) <span class="kw">-&gt;</span> Double</div><p class="api-desc">Standard MIL-F-8785C 1-cosine discrete gust profile returning gust velocity at distance <code>dist_m</code> over gust gradient length <code>length_m</code> and peak <code>peak_m_s</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
@@ -219,6 +606,7 @@
 </div>
 <div class="api-item" id="aero-m-DrydenFilter-new"><div class="api-sig"><span class="kw">pub fn</span> DrydenFilter::<span class="fn">new</span>(scale_len_m? : Double, sigma_m_s? : Double) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Constructs a zero-initialized <code>DrydenFilter</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
 <div class="api-item" id="aero-m-DrydenFilter-step"><div class="api-sig"><span class="kw">pub fn</span> DrydenFilter::<span class="fn">step</span>(Self, Double, Double, &amp;@contract.Rng) <span class="kw">-&gt;</span> (Double, Double, Double)</div><p class="api-desc">Advances the Dryden turbulence state by <code>dt</code> seconds at airspeed <code>airspeed_m_s</code> using the injected RNG and returns <code>(ug, vg, wg)</code> in m/s.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="aero-m-DrydenFilter-step_rates"><div class="api-sig"><span class="kw">pub fn</span> DrydenFilter::<span class="fn">step_rates</span>(Self, Double, Double, Double, &amp;@contract.Rng) <span class="kw">-&gt;</span> ((Double, Double, Double), (Double, Double, Double))</div><p class="api-desc">Computes spatial angular-velocity gust gradients <code>(p_g, q_g, r_g)</code> in rad/s induced across wingspan <code>span_m</code> from the current Dryden linear turbulence state and airspeed <code>airspeed_m_s</code> (MIL-HDBK-1797 convention).</p><a class="api-back" href="#main">&uarr; top</a></div>
 </div>
 <div class="api-item" id="aero-t-HydroModel"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">HydroModel</span></div>
 <p class="api-desc">Hydrodynamic coefficients for a 6-DoF marine craft (Fossen convention).</p>
@@ -231,6 +619,8 @@
 <div class="api-sig api-sig--member">quad_damp : Array[Double]</div>
 <div class="api-sig api-sig--member">water_rho_kg_m3 : Double</div>
 </div>
+<div class="api-item" id="aero-m-HydroModel-added_mass_coriolis"><div class="api-sig"><span class="kw">pub fn</span> HydroModel::<span class="fn">added_mass_coriolis</span>(Self, ArrayView[Double]) <span class="kw">-&gt;</span> Array[Array[Double]]</div><p class="api-desc">Returns the Fossen <code>6 x 6</code> skew-symmetric added-mass Coriolis/centripetal matrix <code>C_A(nu)</code> for body velocity <code>nu = [u, v, w, p, q, r]</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="aero-m-HydroModel-coriolis_wrench"><div class="api-sig"><span class="kw">pub fn</span> HydroModel::<span class="fn">coriolis_wrench</span>(Self, ArrayView[Double]) <span class="kw">-&gt;</span> Array[Double]</div><p class="api-desc">Computes the opposing Fossen added-mass Coriolis wrench <code>-C_A(nu) * nu</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
 <div class="api-item" id="aero-m-HydroModel-damping_wrench"><div class="api-sig"><span class="kw">pub fn</span> HydroModel::<span class="fn">damping_wrench</span>(Self, ArrayView[Double]) <span class="kw">-&gt;</span> Array[Double]</div><p class="api-desc">Computes Fossen 6-DoF diagonal hydrodynamic damping wrench opposing body velocity <code>[u, v, w, p, q, r]</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
 <div class="api-item" id="aero-m-HydroModel-new"><div class="api-sig"><span class="kw">pub fn</span> HydroModel::<span class="fn">new</span>(water_rho_kg_m3? : Double, displaced_vol_m3? : Double, gravity? : Double, bg_z_m? : Double, added_mass? : Array[Double], lin_damp? : Array[Double], quad_damp? : Array[Double]) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Constructs a neutrally buoyant AUV <code>HydroModel</code> with sensible diagonal added mass and damping coefficients.</p><a class="api-back" href="#main">&uarr; top</a></div>
 <div class="api-item" id="aero-m-HydroModel-restoring_wrench"><div class="api-sig"><span class="kw">pub fn</span> HydroModel::<span class="fn">restoring_wrench</span>(Self, Double, Double, Double) <span class="kw">-&gt;</span> (Double, Double, Double)</div><p class="api-desc">Computes hydrostatic net buoyancy force and metacentric restoring roll/pitch torques <code>(fz_buoy_n, tau_roll_nm, tau_pitch_nm)</code> for vehicle mass <code>mass_kg</code>, roll angle <code>phi_rad</code>, and pitch angle <code>theta_rad</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
@@ -253,21 +643,51 @@
 <div class="api-item" id="aero-m-RotorModel-new"><div class="api-sig"><span class="kw">pub fn</span> RotorModel::<span class="fn">new</span>(k_thrust? : Double, k_torque? : Double) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Build a rotor model. Defaults are a small multirotor motor: thrust coefficient 1.2e-5 and torque coefficient 2.0e-7.</p><a class="api-back" href="#main">&uarr; top</a></div>
 <div class="api-item" id="aero-m-RotorModel-thrust_torque"><div class="api-sig"><span class="kw">pub fn</span> RotorModel::<span class="fn">thrust_torque</span>(Self, Double, Double) <span class="kw">-&gt;</span> (Double, Double)</div><p class="api-desc">Thrust in newtons and aerodynamic torque in newton-metres at angular speed <code>omega_rad_s</code> and air density <code>rho</code>, scaled by the density ratio to sea level.</p><a class="api-back" href="#main">&uarr; top</a></div>
 </div>
+<div class="api-item" id="aero-t-TurbulenceLevel"><div class="api-sig"><span class="kw">pub(all) enum</span> <span class="fn">TurbulenceLevel</span></div>
+<p class="api-desc">MIL-HDBK-1797 turbulence intensity level.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">Light</div>
+<div class="api-sig api-sig--member">Moderate</div>
+<div class="api-sig api-sig--member">Severe</div>
+</div>
+</div>
+<div class="api-item" id="aero-t-VonKarmanFilter"><div class="api-sig"><span class="kw">pub struct</span> <span class="fn">VonKarmanFilter</span></div>
+<p class="api-desc">Rational approximation of the MIL-HDBK-1797 von Karman continuous 3-axis turbulence shaping filter (<code>-5/3</code> PSD roll-off). Parameterized by altitude and turbulence level with second-order longitudinal/lateral/vertical states.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">mut u1 : Double</div>
+<div class="api-sig api-sig--member">mut u2 : Double</div>
+<div class="api-sig api-sig--member">mut v1 : Double</div>
+<div class="api-sig api-sig--member">mut v2 : Double</div>
+<div class="api-sig api-sig--member">mut w1 : Double</div>
+<div class="api-sig api-sig--member">mut w2 : Double</div>
+<div class="api-sig api-sig--member">scale_len_m : Double</div>
+<div class="api-sig api-sig--member">sigma_m_s : Double</div>
+</div>
+<div class="api-item" id="aero-m-VonKarmanFilter-new"><div class="api-sig"><span class="kw">pub fn</span> VonKarmanFilter::<span class="fn">new</span>(alt_m? : Double, level? : TurbulenceLevel) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Builds a <code>VonKarmanFilter</code> at altitude <code>alt_m</code> and <code>level</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="aero-m-VonKarmanFilter-step"><div class="api-sig"><span class="kw">pub fn</span> VonKarmanFilter::<span class="fn">step</span>(Self, Double, Double, &amp;@contract.Rng) <span class="kw">-&gt;</span> (Double, Double, Double)</div><p class="api-desc">Advances the von Karman filter by <code>dt</code> seconds at airspeed <code>airspeed_m_s</code> using the injected RNG and returns <code>(ug, vg, wg)</code> in m/s.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="aero-m-VonKarmanFilter-step_rates"><div class="api-sig"><span class="kw">pub fn</span> VonKarmanFilter::<span class="fn">step_rates</span>(Self, Double, Double, Double, &amp;@contract.Rng) <span class="kw">-&gt;</span> ((Double, Double, Double), (Double, Double, Double))</div><p class="api-desc">Advances the von Karman filter and returns both linear gusts <code>(ug, vg, wg)</code> and spatial angular velocity gradients <code>(p_g, q_g, r_g)</code> over <code>span_m</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
 </section>
 <section class="api-pkg" id="pkg-mixer">
 <h2>moonfly/mixer</h2>
-<p class="api-intro">Quad-X, fixed-wing and QP-based priority control allocation with motor-failure masking.</p>
+<p class="api-intro">Quad-X, fixed-wing, sequential desaturation, tiltrotor decomposition, and QP-based priority control allocation with motor-failure masking.</p>
+<div class="api-group-title">Values</div>
+<div class="api-item" id="mixer-v-tilt_decompose"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">tilt_decompose</span>(Double, Double, min_tilt_rad? : Double, max_tilt_rad? : Double) <span class="kw">-&gt;</span> (Double, Double)</div><p class="api-desc">Decomposes a desired 2D tiltrotor force <code>(fx_n, fz_n)</code> into <code>(thrust_n, tilt_rad)</code> with tilt clamped to <code>[min_tilt_rad, max_tilt_rad]</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
 <div class="api-group-title">Types</div>
 <div class="api-item" id="mixer-t-ControlAllocator"><div class="api-sig"><span class="kw">pub struct</span> <span class="fn">ControlAllocator</span></div>
-<p class="api-desc">Priority-weighted constrained control allocator supporting live single- or multi-motor failure masks via <code>@moonopt/qp.solve_qp_prox</code>. Default weights prioritize roll/pitch stabilization above thrust and yaw.</p>
+<p class="api-desc">Priority-weighted constrained control allocator supporting live single- or multi-motor failure masks, slew-rate limits (<code>du_max</code>), and a fast-path PX4-style sequential desaturation mixer (<code>allocate_sequential</code>). Default weights prioritize roll/pitch stabilization above thrust and yaw.</p>
 <div class="api-members">
+<div class="api-sig api-sig--member">du_max : Double</div>
 <div class="api-sig api-sig--member">healthy : Array[Bool]</div>
+<div class="api-sig api-sig--member">last_u : Array[Double]</div>
 <div class="api-sig api-sig--member">matrix : EffectivenessMatrix</div>
 <div class="api-sig api-sig--member">reg : Double</div>
 <div class="api-sig api-sig--member">weights : Array[Double]</div>
 </div>
-<div class="api-item" id="mixer-m-ControlAllocator-allocate"><div class="api-sig"><span class="kw">pub fn</span> ControlAllocator::<span class="fn">allocate</span>(Self, ArrayView[Double]) <span class="kw">-&gt;</span> Array[Double]</div><p class="api-desc">Solves <code>min_u sum_k w_k (B_k u - v_k)^2 + reg ||u||^2</code> subject to actuator bounds (with failed actuators forced to <code>0.0</code>) via <code>@moonopt/qp.solve_qp_prox</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
-<div class="api-item" id="mixer-m-ControlAllocator-new"><div class="api-sig"><span class="kw">pub fn</span> ControlAllocator::<span class="fn">new</span>(EffectivenessMatrix, weights? : Array[Double], reg? : Double) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Creates a <code>ControlAllocator</code> with all actuators healthy.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="mixer-m-ControlAllocator-allocate"><div class="api-sig"><span class="kw">pub fn</span> ControlAllocator::<span class="fn">allocate</span>(Self, ArrayView[Double]) <span class="kw">-&gt;</span> Array[Double]</div><p class="api-desc">Solves <code>min_u sum_k w_k (B_k u - v_k)^2 + reg ||u||^2</code> subject to actuator bounds (with failed actuators forced to <code>0.0</code> and optional <code>du_max</code> slew rate clamping) via <code>@moonopt/qp.solve_qp_prox</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="mixer-m-ControlAllocator-allocate_sequential"><div class="api-sig"><span class="kw">pub fn</span> ControlAllocator::<span class="fn">allocate_sequential</span>(Self, ArrayView[Double]) <span class="kw">-&gt;</span> Array[Double]</div><p class="api-desc">Fast-path zero-iteration PX4-style sequential desaturation allocator. Strictly prioritizes roll/pitch authority over collective thrust and yaw, preserving actuator bounds <code>[u_min, u_max]</code> and optional slew-rate <code>du_max</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="mixer-m-ControlAllocator-new"><div class="api-sig"><span class="kw">pub fn</span> ControlAllocator::<span class="fn">new</span>(EffectivenessMatrix, weights? : Array[Double], reg? : Double, du_max? : Double) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Creates a <code>ControlAllocator</code> with all actuators healthy. <code>du_max &lt;= 0.0</code> disables per-tick slew-rate clamping.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="mixer-m-ControlAllocator-reset_prev"><div class="api-sig"><span class="kw">pub fn</span> ControlAllocator::<span class="fn">reset_prev</span>(Self, ArrayView[Double]) <span class="kw">-&gt;</span> Unit</div><p class="api-desc">Resets the stored previous actuator output used by slew-rate limiting.</p><a class="api-back" href="#main">&uarr; top</a></div>
 <div class="api-item" id="mixer-m-ControlAllocator-set_healthy"><div class="api-sig"><span class="kw">pub fn</span> ControlAllocator::<span class="fn">set_healthy</span>(Self, Int32, Bool) <span class="kw">-&gt;</span> Unit</div><p class="api-desc">Marks actuator <code>idx</code> healthy (<code>true</code>) or failed/locked-off (<code>false</code>).</p><a class="api-back" href="#main">&uarr; top</a></div>
 </div>
 <div class="api-item" id="mixer-t-EffectivenessMatrix"><div class="api-sig"><span class="kw">pub struct</span> <span class="fn">EffectivenessMatrix</span></div>
@@ -304,14 +724,51 @@
 </section>
 <section class="api-pkg" id="pkg-nav">
 <h2>moonfly/nav</h2>
-<p class="api-intro">Strapdown attitude step and 15-state manifold error-state Kalman filter.</p>
+<p class="api-intro">Dual-sample Bortz coning/sculling strapdown INS, 15-state manifold ES-EKF with Joseph update, open NavMeasurement, and chi-squared gating.</p>
 <div class="api-group-title">Values</div>
-<div class="api-item" id="nav-v-strapdown_attitude_step"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">strapdown_attitude_step</span>(@lie.So3, (Double, Double, Double), Double) <span class="kw">-&gt;</span> @lie.So3</div><p class="api-desc">Quaternion integration step using <code>@lie.So3::exp</code> preserving exact unit norm.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="nav-v-chi2_gate_pass"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">chi2_gate_pass</span>(@moonvec.NDArray, @moonvec.NDArray, Double) <span class="kw">-&gt;</span> (Bool, Double)</div><p class="api-desc">Mahalanobis chi-squared innovation gate returning <code>true</code> when measurement residual <code>innov</code> with innovation covariance <code>s</code> is statistically consistent.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="nav-v-strapdown_attitude_step"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">strapdown_attitude_step</span>(@lie.So3, (Double, Double, Double), Double) <span class="kw">-&gt;</span> @lie.So3</div><p class="api-desc">Single-sample quaternion integration step using <code>@lie.So3::exp</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="nav-v-strapdown_dual_step"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">strapdown_dual_step</span>(@lie.So3, (Double, Double, Double), (Double, Double, Double), (Double, Double, Double), (Double, Double, Double)) <span class="kw">-&gt;</span> (@lie.So3, (Double, Double, Double))</div><p class="api-desc">Dual-sample Bortz coning &amp; sculling compensated strapdown step over two consecutive IMU angle/velocity increments <code>(dtheta1, dtheta2)</code> and <code>(dv1, dv2)</code>. Returns <code>(coning_corrected_rotation, sculling_corrected_dv_body)</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
 <div class="api-group-title">Types</div>
+<div class="api-item" id="nav-t-AirspeedMeasurement"><div class="api-sig"><span class="kw">pub struct</span> <span class="fn">AirspeedMeasurement</span></div>
+<p class="api-desc">Pitot true airspeed scalar measurement assuming ambient wind <code>wind_world</code>.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">airspeed_m_s : Double</div>
+<div class="api-sig api-sig--member">chi2_limit : Double</div>
+<div class="api-sig api-sig--member">variance : Double</div>
+<div class="api-sig api-sig--member">wind_world : (Double, Double, Double)</div>
+</div>
+<div class="api-impl"><div class="api-impl-sig"><span class="kw">pub impl</span> NavMeasurement for AirspeedMeasurement</div></div>
+<div class="api-item" id="nav-m-AirspeedMeasurement-new"><div class="api-sig"><span class="kw">pub fn</span> AirspeedMeasurement::<span class="fn">new</span>(Double, wind_world? : (Double, Double, Double), variance? : Double, chi2_limit? : Double) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Constructs an <code>AirspeedMeasurement</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="nav-t-BaroMeasurement"><div class="api-sig"><span class="kw">pub struct</span> <span class="fn">BaroMeasurement</span></div>
+<p class="api-desc">Barometric altitude measurement (<code>z</code> coordinate in local ENU frame).</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">alt_m : Double</div>
+<div class="api-sig api-sig--member">chi2_limit : Double</div>
+<div class="api-sig api-sig--member">variance : Double</div>
+</div>
+<div class="api-impl"><div class="api-impl-sig"><span class="kw">pub impl</span> NavMeasurement for BaroMeasurement</div></div>
+<div class="api-item" id="nav-m-BaroMeasurement-new"><div class="api-sig"><span class="kw">pub fn</span> BaroMeasurement::<span class="fn">new</span>(Double, variance? : Double, chi2_limit? : Double) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Constructs a <code>BaroMeasurement</code> with default 1-DoF chi-squared gate <code>10.83</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="nav-t-GnssMeasurement"><div class="api-sig"><span class="kw">pub struct</span> <span class="fn">GnssMeasurement</span></div>
+<p class="api-desc">GNSS 3D position (+ optional lever-arm offset) measurement in local frame.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">chi2_limit : Double</div>
+<div class="api-sig api-sig--member">lever_arm_b : (Double, Double, Double)</div>
+<div class="api-sig api-sig--member">pos : (Double, Double, Double)</div>
+<div class="api-sig api-sig--member">variance : Double</div>
+</div>
+<div class="api-impl"><div class="api-impl-sig"><span class="kw">pub impl</span> NavMeasurement for GnssMeasurement</div></div>
+<div class="api-item" id="nav-m-GnssMeasurement-new"><div class="api-sig"><span class="kw">pub fn</span> GnssMeasurement::<span class="fn">new</span>((Double, Double, Double), lever_arm_b? : (Double, Double, Double), variance? : Double, chi2_limit? : Double) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Constructs a <code>GnssMeasurement</code> with default 99.9% 3-DoF chi-squared gate <code>16.27</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
 <div class="api-item" id="nav-t-InsEkf"><div class="api-sig"><span class="kw">pub struct</span> <span class="fn">InsEkf</span></div>
 <p class="api-desc">15-state manifold Error-State Extended Kalman Filter for INS navigation. Nominal state vector (length 16): <code>[px, py, pz, vx, vy, vz, qw, qx, qy, qz, bgx, bgy, bgz, bax, bay, baz]</code>. Error state covariance is <code>15 x 15</code> (position, velocity, <code>so(3)</code> attitude error, gyro bias, accel bias).</p>
 <div class="api-members">
+<div class="api-sig api-sig--member">faults : SensorFaultFlags</div>
 <div class="api-sig api-sig--member">gravity : Double</div>
+<div class="api-sig api-sig--member">history : Array[InsSnapshot]</div>
+<div class="api-sig api-sig--member">max_history : Int32</div>
 <div class="api-sig api-sig--member">mut ba : (Double, Double, Double)</div>
 <div class="api-sig api-sig--member">mut bg : (Double, Double, Double)</div>
 <div class="api-sig api-sig--member">mut cov : @moonvec.NDArray</div>
@@ -323,49 +780,142 @@
 </div>
 <div class="api-impl"><div class="api-impl-sig"><span class="kw">pub impl</span> @spec.Estimator for InsEkf</div><p class="api-desc">Returns the <code>15 x 15</code> error-state covariance matrix.</p></div>
 <div class="api-item" id="nav-m-InsEkf-attitude"><div class="api-sig"><span class="kw">pub fn</span> InsEkf::<span class="fn">attitude</span>(Self) <span class="kw">-&gt;</span> @lie.So3</div><p class="api-desc">Current nominal attitude as a normalized <code>@lie.So3</code> element.</p><a class="api-back" href="#main">&uarr; top</a></div>
-<div class="api-item" id="nav-m-InsEkf-new"><div class="api-sig"><span class="kw">pub fn</span> InsEkf::<span class="fn">new</span>(gravity? : Double, q_proc? : Double, r_pos? : Double) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Creates an <code>InsEkf</code> initialized at the origin with identity attitude.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="nav-m-InsEkf-fault_flags"><div class="api-sig"><span class="kw">pub fn</span> InsEkf::<span class="fn">fault_flags</span>(Self) <span class="kw">-&gt;</span> SensorFaultFlags</div><p class="api-desc">Current sensor fault flags populated by <code>InsEkf::fuse</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="nav-m-InsEkf-fuse"><div class="api-sig"><span class="kw">pub fn</span> InsEkf::<span class="fn">fuse</span>(Self, &amp;NavMeasurement) <span class="kw">-&gt;</span> Bool raise @spec.Refused</div><p class="api-desc">Fuses any open <code>&amp;NavMeasurement</code> with Mahalanobis chi-squared innovation gating and Joseph positive-definite covariance update. Returns <code>true</code> if accepted, <code>false</code> if rejected as an outlier/fault.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="nav-m-InsEkf-history_len"><div class="api-sig"><span class="kw">pub fn</span> InsEkf::<span class="fn">history_len</span>(Self) <span class="kw">-&gt;</span> Int32</div><p class="api-desc">Number of saved snapshots in the delayed-measurement ring buffer.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="nav-m-InsEkf-new"><div class="api-sig"><span class="kw">pub fn</span> InsEkf::<span class="fn">new</span>(gravity? : Double, q_proc? : Double, r_pos? : Double, max_history? : Int32) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Creates an <code>InsEkf</code> initialized at the origin with identity attitude.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="nav-t-InsSnapshot"><div class="api-sig"><span class="kw">pub struct</span> <span class="fn">InsSnapshot</span></div>
+<p class="api-desc">Snapshot stored in the <code>InsEkf</code> delayed-measurement ring buffer.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">pos : (Double, Double, Double)</div>
+<div class="api-sig api-sig--member">rot : @lie.So3</div>
+<div class="api-sig api-sig--member">vel : (Double, Double, Double)</div>
+</div>
+</div>
+<div class="api-item" id="nav-t-MagMeasurement"><div class="api-sig"><span class="kw">pub struct</span> <span class="fn">MagMeasurement</span></div>
+<p class="api-desc">3-axis magnetometer body-frame measurement referenced against world field <code>ref_world</code>.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">chi2_limit : Double</div>
+<div class="api-sig api-sig--member">meas_body : (Double, Double, Double)</div>
+<div class="api-sig api-sig--member">ref_world : (Double, Double, Double)</div>
+<div class="api-sig api-sig--member">variance : Double</div>
+</div>
+<div class="api-impl"><div class="api-impl-sig"><span class="kw">pub impl</span> NavMeasurement for MagMeasurement</div></div>
+<div class="api-item" id="nav-m-MagMeasurement-new"><div class="api-sig"><span class="kw">pub fn</span> MagMeasurement::<span class="fn">new</span>((Double, Double, Double), (Double, Double, Double), variance? : Double, chi2_limit? : Double) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Constructs a <code>MagMeasurement</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="nav-t-OpticalFlowMeasurement"><div class="api-sig"><span class="kw">pub struct</span> <span class="fn">OpticalFlowMeasurement</span></div>
+<p class="api-desc">Optical-flow / laser-rangefinder ground-velocity + height-above-ground measurement.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">chi2_limit : Double</div>
+<div class="api-sig api-sig--member">hag_m : Double</div>
+<div class="api-sig api-sig--member">variance : Double</div>
+<div class="api-sig api-sig--member">vx_m_s : Double</div>
+<div class="api-sig api-sig--member">vy_m_s : Double</div>
+</div>
+<div class="api-impl"><div class="api-impl-sig"><span class="kw">pub impl</span> NavMeasurement for OpticalFlowMeasurement</div></div>
+<div class="api-item" id="nav-m-OpticalFlowMeasurement-new"><div class="api-sig"><span class="kw">pub fn</span> OpticalFlowMeasurement::<span class="fn">new</span>(Double, Double, Double, variance? : Double, chi2_limit? : Double) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Constructs an <code>OpticalFlowMeasurement</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="nav-t-SensorFaultFlags"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">SensorFaultFlags</span></div>
+<p class="api-desc">Per-channel sensor fault status flags set by innovation gating.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">mut airspeed_rejected : Bool</div>
+<div class="api-sig api-sig--member">mut baro_rejected : Bool</div>
+<div class="api-sig api-sig--member">mut custom_rejected : Bool</div>
+<div class="api-sig api-sig--member">mut flow_rejected : Bool</div>
+<div class="api-sig api-sig--member">mut gnss_rejected : Bool</div>
+<div class="api-sig api-sig--member">mut mag_rejected : Bool</div>
+<div class="api-sig api-sig--member">mut reject_count : Int32</div>
+</div>
+<div class="api-item" id="nav-m-SensorFaultFlags-clean"><div class="api-sig"><span class="kw">pub fn</span> SensorFaultFlags::<span class="fn">clean</span>() <span class="kw">-&gt;</span> Self</div><p class="api-desc">Returns clean fault flags with zero rejections.</p><a class="api-back" href="#main">&uarr; top</a></div>
 </div>
 </section>
 <section class="api-pkg" id="pkg-vehicle">
 <h2>moonfly/vehicle</h2>
-<p class="api-intro">6-DoF quadrotor, multi-stage rocket, fixed-wing, VTOL, flapping and marine vehicle models.</p>
+<p class="api-intro">6-DoF quadrotor, N-rotor, fixed-wing with trim, tilt VTOL, flapping, multi-stage TVC rocket, and Fossen marine vehicle models.</p>
 <div class="api-group-title">Types</div>
 <div class="api-item" id="vehicle-t-FixedWing6DoF"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">FixedWing6DoF</span></div>
-<p class="api-desc">Longitudinal/lateral fixed-wing point-mass + attitude-rate parameters.</p>
+<p class="api-desc">6-DoF fixed-wing aircraft parameters with inertia tensor and stability / control derivatives (ENU world frame, FLU body frame).</p>
 <div class="api-members">
+<div class="api-sig api-sig--member">chord_m : Double</div>
+<div class="api-sig api-sig--member">cl_beta : Double</div>
+<div class="api-sig api-sig--member">cl_da : Double</div>
+<div class="api-sig api-sig--member">cl_p : Double</div>
+<div class="api-sig api-sig--member">cm0 : Double</div>
+<div class="api-sig api-sig--member">cm_alpha : Double</div>
+<div class="api-sig api-sig--member">cm_de : Double</div>
+<div class="api-sig api-sig--member">cm_q : Double</div>
+<div class="api-sig api-sig--member">cn_beta : Double</div>
+<div class="api-sig api-sig--member">cn_dr : Double</div>
+<div class="api-sig api-sig--member">cn_r : Double</div>
+<div class="api-sig api-sig--member">cy_beta : Double</div>
 <div class="api-sig api-sig--member">gravity : Double</div>
+<div class="api-sig api-sig--member">ixx : Double</div>
+<div class="api-sig api-sig--member">iyy : Double</div>
+<div class="api-sig api-sig--member">izz : Double</div>
 <div class="api-sig api-sig--member">mass_kg : Double</div>
 <div class="api-sig api-sig--member">max_thrust_n : Double</div>
 <div class="api-sig api-sig--member">polar : @aero.AeroPolar</div>
+<div class="api-sig api-sig--member">span_m : Double</div>
 <div class="api-sig api-sig--member">wing_area_m2 : Double</div>
 </div>
 <div class="api-impl"><div class="api-impl-sig"><span class="kw">pub impl</span> @spec.Model for FixedWing6DoF</div></div>
-<div class="api-item" id="vehicle-m-FixedWing6DoF-dynamics"><div class="api-sig"><span class="kw">pub fn</span> FixedWing6DoF::<span class="fn">dynamics</span>(Self) <span class="kw">-&gt;</span> @spec.Dynamics</div><p class="api-desc">Fixed-wing dynamics using Viterna post-stall aerodynamics. State: <code>[x_m, z_m, v_m_s, gamma_rad]</code>; control: <code>[throttle, alpha_rad]</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
-<div class="api-item" id="vehicle-m-FixedWing6DoF-new"><div class="api-sig"><span class="kw">pub fn</span> FixedWing6DoF::<span class="fn">new</span>(mass_kg? : Double, wing_area_m2? : Double, gravity? : Double, max_thrust_n? : Double, polar? : @aero.AeroPolar) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Builds a light fixed-wing aircraft model.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="vehicle-m-FixedWing6DoF-deriv_6dof"><div class="api-sig"><span class="kw">pub fn</span> FixedWing6DoF::<span class="fn">deriv_6dof</span>(Self, @moonvec.NDArray, @moonvec.NDArray) <span class="kw">-&gt;</span> @moonvec.NDArray</div><p class="api-desc">Computes the 13-element 6-DoF derivative for <code>state = [px, py, pz, vx, vy, vz, qw, qx, qy, qz, p, q, r]</code> and <code>control = [throttle, aileron_rad, elevator_rad, rudder_rad]</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="vehicle-m-FixedWing6DoF-dynamics"><div class="api-sig"><span class="kw">pub fn</span> FixedWing6DoF::<span class="fn">dynamics</span>(Self) <span class="kw">-&gt;</span> @spec.Dynamics</div><p class="api-desc">Fixed-wing longitudinal dynamics for legacy 4-state <code>[x_m, z_m, v_m_s, gamma_rad]</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="vehicle-m-FixedWing6DoF-dynamics_6dof"><div class="api-sig"><span class="kw">pub fn</span> FixedWing6DoF::<span class="fn">dynamics_6dof</span>(Self) <span class="kw">-&gt;</span> @spec.Dynamics</div><p class="api-desc">True 13-state quaternion 6-DoF dynamics.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="vehicle-m-FixedWing6DoF-new"><div class="api-sig"><span class="kw">pub fn</span> FixedWing6DoF::<span class="fn">new</span>(mass_kg? : Double, wing_area_m2? : Double, span_m? : Double, chord_m? : Double, gravity? : Double, max_thrust_n? : Double, ixx? : Double, iyy? : Double, izz? : Double, polar? : @aero.AeroPolar) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Builds a light 6-DoF fixed-wing aircraft model.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="vehicle-m-FixedWing6DoF-solve_trim"><div class="api-sig"><span class="kw">pub fn</span> FixedWing6DoF::<span class="fn">solve_trim</span>(Self, Double, alt_m? : Double) <span class="kw">-&gt;</span> TrimSolution</div><p class="api-desc">Solves straight-and-level trim <code>(alpha_rad, throttle, elevator_rad)</code> at airspeed <code>v_m_s</code> and altitude <code>alt_m</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="vehicle-m-FixedWing6DoF-step_6dof"><div class="api-sig"><span class="kw">pub fn</span> FixedWing6DoF::<span class="fn">step_6dof</span>(Self, @moonvec.NDArray, @moonvec.NDArray, Double) <span class="kw">-&gt;</span> @moonvec.NDArray</div><p class="api-desc">Advances the 13-state 6-DoF fixed-wing state by <code>dt</code> seconds with canonical quaternion re-normalization.</p><a class="api-back" href="#main">&uarr; top</a></div>
 </div>
 <div class="api-item" id="vehicle-t-Flapping6DoF"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">Flapping6DoF</span></div>
-<p class="api-desc">Quasi-steady flapping-wing micro air vehicle model generating periodic sinusoidal lift and net forward thrust over stroke frequency <code>freq_hz</code>.</p>
+<p class="api-desc">Quasi-steady flapping-wing micro air vehicle model with optional pitch coupling.</p>
 <div class="api-members">
 <div class="api-sig api-sig--member">freq_hz : Double</div>
 <div class="api-sig api-sig--member">gravity : Double</div>
 <div class="api-sig api-sig--member">lift_amp_n : Double</div>
 <div class="api-sig api-sig--member">mass_kg : Double</div>
+<div class="api-sig api-sig--member">pitch_couple_nm : Double</div>
+<div class="api-sig api-sig--member">pitch_inertia : Double</div>
 <div class="api-sig api-sig--member">thrust_amp_n : Double</div>
 </div>
-<div class="api-impl"><div class="api-impl-sig"><span class="kw">pub impl</span> @spec.Model for Flapping6DoF</div><p class="api-desc">Flapping-wing step. State: <code>[x, z, vx, vz, phase_rad]</code>; control: <code>[amp_scale]</code>.</p></div>
-<div class="api-item" id="vehicle-m-Flapping6DoF-new"><div class="api-sig"><span class="kw">pub fn</span> Flapping6DoF::<span class="fn">new</span>(mass_kg? : Double, freq_hz? : Double, lift_amp_n? : Double, thrust_amp_n? : Double, gravity? : Double) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Builds a <code>Flapping6DoF</code> micro air vehicle model.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-impl"><div class="api-impl-sig"><span class="kw">pub impl</span> @spec.Model for Flapping6DoF</div></div>
+<div class="api-item" id="vehicle-m-Flapping6DoF-new"><div class="api-sig"><span class="kw">pub fn</span> Flapping6DoF::<span class="fn">new</span>(mass_kg? : Double, freq_hz? : Double, lift_amp_n? : Double, thrust_amp_n? : Double, gravity? : Double, pitch_inertia? : Double, pitch_couple_nm? : Double) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Builds a <code>Flapping6DoF</code> micro air vehicle model.</p><a class="api-back" href="#main">&uarr; top</a></div>
 </div>
 <div class="api-item" id="vehicle-t-Marine6DoF"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">Marine6DoF</span></div>
 <p class="api-desc">Marine AUV/USV dynamics parameters.</p>
 <div class="api-members">
+<div class="api-sig api-sig--member">current_world : (Double, Double, Double)</div>
 <div class="api-sig api-sig--member">hydro : @aero.HydroModel</div>
 <div class="api-sig api-sig--member">ixx : Double</div>
 <div class="api-sig api-sig--member">iyy : Double</div>
 <div class="api-sig api-sig--member">izz : Double</div>
 <div class="api-sig api-sig--member">mass_kg : Double</div>
 </div>
-<div class="api-impl"><div class="api-impl-sig"><span class="kw">pub impl</span> @spec.Model for Marine6DoF</div><p class="api-desc">State: <code>[x, y, z, phi, theta, psi, u, v, w, p, q, r]</code> (12); control: <code>[fx, fy, fz, tx, ty, tz]</code> (6).</p></div>
-<div class="api-item" id="vehicle-m-Marine6DoF-new"><div class="api-sig"><span class="kw">pub fn</span> Marine6DoF::<span class="fn">new</span>(mass_kg? : Double, ixx? : Double, iyy? : Double, izz? : Double, hydro? : @aero.HydroModel) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Builds a neutrally buoyant <code>Marine6DoF</code> underwater vehicle.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-impl"><div class="api-impl-sig"><span class="kw">pub impl</span> @spec.Model for Marine6DoF</div><p class="api-desc">State: <code>[x, y, z, phi, theta, psi, u, v, w, p, q, r]</code> (12) or quaternion 13-state <code>[x, y, z, qw, qx, qy, qz, u, v, w, p, q, r]</code>; control: <code>[fx, fy, fz, tx, ty, tz]</code> (6).</p></div>
+<div class="api-item" id="vehicle-m-Marine6DoF-new"><div class="api-sig"><span class="kw">pub fn</span> Marine6DoF::<span class="fn">new</span>(mass_kg? : Double, ixx? : Double, iyy? : Double, izz? : Double, hydro? : @aero.HydroModel, current_world? : (Double, Double, Double)) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Builds a neutrally buoyant <code>Marine6DoF</code> underwater vehicle.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="vehicle-m-Marine6DoF-step_quat"><div class="api-sig"><span class="kw">pub fn</span> Marine6DoF::<span class="fn">step_quat</span>(Self, @moonvec.NDArray, @moonvec.NDArray, Double) <span class="kw">-&gt;</span> @moonvec.NDArray</div><p class="api-desc">Steps the 13-state quaternion <code>Marine6DoF</code> model: <code>[x, y, z, qw, qx, qy, qz, u, v, w, p, q, r]</code> with Fossen added-mass Coriolis and ocean current coupling.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="vehicle-t-Multirotor6DoF"><div class="api-sig"><span class="kw">pub struct</span> <span class="fn">Multirotor6DoF</span></div>
+<p class="api-desc">General N-rotor rigid-body vehicle with first-order motor lag and rotor gyroscopic precession torque. State length <code>13 + n_rotors</code>: <code>[px, py, pz, vx, vy, vz, qw, qx, qy, qz, wx, wy, wz, omega_0..omega_{n-1}]</code>. Control length <code>n_rotors</code>: commanded rotor speeds <code>rad/s</code>.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">drag_lin : Double</div>
+<div class="api-sig api-sig--member">gravity : Double</div>
+<div class="api-sig api-sig--member">ixx : Double</div>
+<div class="api-sig api-sig--member">iyy : Double</div>
+<div class="api-sig api-sig--member">izz : Double</div>
+<div class="api-sig api-sig--member">j_rotor : Double</div>
+<div class="api-sig api-sig--member">k_thrust : Double</div>
+<div class="api-sig api-sig--member">k_torque : Double</div>
+<div class="api-sig api-sig--member">mass_kg : Double</div>
+<div class="api-sig api-sig--member">motor_tau_s : Double</div>
+<div class="api-sig api-sig--member">rotor_pos_x : Array[Double]</div>
+<div class="api-sig api-sig--member">rotor_pos_y : Array[Double]</div>
+<div class="api-sig api-sig--member">rotor_spin : Array[Double]</div>
+</div>
+<div class="api-impl"><div class="api-impl-sig"><span class="kw">pub impl</span> @spec.Model for Multirotor6DoF</div></div>
+<div class="api-item" id="vehicle-m-Multirotor6DoF-new"><div class="api-sig"><span class="kw">pub fn</span> Multirotor6DoF::<span class="fn">new</span>(n_rotors? : Int32, arm_m? : Double, mass_kg? : Double, gravity? : Double, ixx? : Double, iyy? : Double, izz? : Double, drag_lin? : Double, k_thrust? : Double, k_torque? : Double, j_rotor? : Double, motor_tau_s? : Double) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Builds a symmetric <code>n_rotors</code> multirotor with arm radius <code>arm_m</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="vehicle-m-Multirotor6DoF-rotor_count"><div class="api-sig"><span class="kw">pub fn</span> Multirotor6DoF::<span class="fn">rotor_count</span>(Self) <span class="kw">-&gt;</span> Int32</div><p class="api-desc">Number of rotors in this multirotor configuration.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="vehicle-m-Multirotor6DoF-step"><div class="api-sig"><span class="kw">pub fn</span> Multirotor6DoF::<span class="fn">step</span>(Self, @moonvec.NDArray, @moonvec.NDArray, Double) <span class="kw">-&gt;</span> @moonvec.NDArray</div><p class="api-desc">Advances the <code>Multirotor6DoF</code> state by one RK4 step with canonical quaternion.</p><a class="api-back" href="#main">&uarr; top</a></div>
 </div>
 <div class="api-item" id="vehicle-t-Quadrotor6DoF"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">Quadrotor6DoF</span></div>
 <p class="api-desc">Rigid-body quadrotor parameters: mass, gravity, principal inertias and a linear drag coefficient.</p>
@@ -383,42 +933,160 @@
 <div class="api-item" id="vehicle-m-Quadrotor6DoF-step"><div class="api-sig"><span class="kw">pub fn</span> Quadrotor6DoF::<span class="fn">step</span>(Self, @moonvec.NDArray, @moonvec.NDArray, Double) <span class="kw">-&gt;</span> @moonvec.NDArray</div><p class="api-desc">Advances one RK4 step and re-normalizes the quaternion with canonical non-negative scalar part.</p><a class="api-back" href="#main">&uarr; top</a></div>
 </div>
 <div class="api-item" id="vehicle-t-Rocket6DoF"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">Rocket6DoF</span></div>
-<p class="api-desc">Vertical sounding-rocket parameters including optional upper-stage mass.</p>
+<p class="api-desc">Multi-stage variable-mass rocket parameters.</p>
 <div class="api-members">
 <div class="api-sig api-sig--member">area_m2 : Double</div>
 <div class="api-sig api-sig--member">cd : Double</div>
+<div class="api-sig api-sig--member">cg_dry_m : Double</div>
+<div class="api-sig api-sig--member">cg_wet_m : Double</div>
+<div class="api-sig api-sig--member">cn_alpha : Double</div>
+<div class="api-sig api-sig--member">cp_m : Double</div>
 <div class="api-sig api-sig--member">dry_mass_kg : Double</div>
+<div class="api-sig api-sig--member">earth_omega_rad_s : Double</div>
 <div class="api-sig api-sig--member">gravity : Double</div>
 <div class="api-sig api-sig--member">isp_s : Double</div>
+<div class="api-sig api-sig--member">ixx_dry : Double</div>
+<div class="api-sig api-sig--member">ixx_wet : Double</div>
+<div class="api-sig api-sig--member">iyy_dry : Double</div>
+<div class="api-sig api-sig--member">iyy_wet : Double</div>
+<div class="api-sig api-sig--member">izz_dry : Double</div>
+<div class="api-sig api-sig--member">izz_wet : Double</div>
+<div class="api-sig api-sig--member">nozzle_arm_m : Double</div>
 <div class="api-sig api-sig--member">prop_mass_kg : Double</div>
 <div class="api-sig api-sig--member">stage1_drop_kg : Double</div>
 </div>
 <div class="api-impl"><div class="api-impl-sig"><span class="kw">pub impl</span> @spec.Model for Rocket6DoF</div></div>
-<div class="api-item" id="vehicle-m-Rocket6DoF-dynamics"><div class="api-sig"><span class="kw">pub fn</span> Rocket6DoF::<span class="fn">dynamics</span>(Self) <span class="kw">-&gt;</span> @spec.Dynamics</div><p class="api-desc">Vertical sounding-rocket dynamics with 7-layer 1976 ISA drag and Tsiolkovsky propellant burn. State: <code>[alt_m, vel_z, mass_kg]</code>; control: <code>[thrust_n]</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
-<div class="api-item" id="vehicle-m-Rocket6DoF-new"><div class="api-sig"><span class="kw">pub fn</span> Rocket6DoF::<span class="fn">new</span>(dry_mass_kg? : Double, prop_mass_kg? : Double, isp_s? : Double, cd? : Double, area_m2? : Double, gravity? : Double, stage1_drop_kg? : Double) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Build a vertical rocket. Defaults are 10 kg dry, 5 kg propellant, 220 s specific impulse, drag coefficient 0.45, 0.02 m^2 reference area.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="vehicle-m-Rocket6DoF-cg_at"><div class="api-sig"><span class="kw">pub fn</span> Rocket6DoF::<span class="fn">cg_at</span>(Self, Double) <span class="kw">-&gt;</span> Double</div><p class="api-desc">Interpolated center of gravity position from aft nozzle plane in metres.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="vehicle-m-Rocket6DoF-dynamics"><div class="api-sig"><span class="kw">pub fn</span> Rocket6DoF::<span class="fn">dynamics</span>(Self) <span class="kw">-&gt;</span> @spec.Dynamics</div><p class="api-desc">Vertical sounding-rocket dynamics (legacy 3-state <code>[alt_m, vel_z, mass_kg]</code>).</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="vehicle-m-Rocket6DoF-inertia_at"><div class="api-sig"><span class="kw">pub fn</span> Rocket6DoF::<span class="fn">inertia_at</span>(Self, Double) <span class="kw">-&gt;</span> (Double, Double, Double)</div><p class="api-desc">Linearly interpolated inertia tensor diagonal <code>(ixx, iyy, izz)</code> for mass <code>mass_kg</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="vehicle-m-Rocket6DoF-new"><div class="api-sig"><span class="kw">pub fn</span> Rocket6DoF::<span class="fn">new</span>(dry_mass_kg? : Double, prop_mass_kg? : Double, isp_s? : Double, cd? : Double, area_m2? : Double, gravity? : Double, stage1_drop_kg? : Double, ixx_dry? : Double, iyy_dry? : Double, izz_dry? : Double, ixx_wet? : Double, iyy_wet? : Double, izz_wet? : Double, cg_dry_m? : Double, cg_wet_m? : Double, cp_m? : Double, nozzle_arm_m? : Double, earth_omega_rad_s? : Double, cn_alpha? : Double) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Build a rocket model. Defaults are 10 kg dry, 5 kg propellant, 220 s specific impulse, drag coefficient 0.45, 0.02 m^2 reference area.</p><a class="api-back" href="#main">&uarr; top</a></div>
 <div class="api-item" id="vehicle-m-Rocket6DoF-separate_stage"><div class="api-sig"><span class="kw">pub fn</span> Rocket6DoF::<span class="fn">separate_stage</span>(Self, @moonvec.NDArray) <span class="kw">-&gt;</span> @moonvec.NDArray</div><p class="api-desc">Separates spent booster dry mass once propellant reaches burnout threshold.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="vehicle-m-Rocket6DoF-static_margin_m"><div class="api-sig"><span class="kw">pub fn</span> Rocket6DoF::<span class="fn">static_margin_m</span>(Self, Double) <span class="kw">-&gt;</span> Double</div><p class="api-desc">Static stability margin <code>cg - cp</code> in metres (positive = statically stable).</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="vehicle-m-Rocket6DoF-step_6dof"><div class="api-sig"><span class="kw">pub fn</span> Rocket6DoF::<span class="fn">step_6dof</span>(Self, @moonvec.NDArray, @moonvec.NDArray, Double, wind? : (Double, Double, Double), lat_rad? : Double) <span class="kw">-&gt;</span> @moonvec.NDArray</div><p class="api-desc">True 14-state quaternion 6-DoF dynamics (ENU world frame, body +Z nose up). State: <code>[px, py, pz, vx, vy, vz, qw, qx, qy, qz, wx, wy, wz, mass_kg]</code>. Control: <code>[thrust_n, tvc_x_rad, tvc_y_rad]</code>. Optional wind <code>(wx_w, wy_w, wz_w)</code> and latitude <code>lat_rad</code> enable weathercock torque and Earth-rotation Coriolis acceleration.</p><a class="api-back" href="#main">&uarr; top</a></div>
 <div class="api-item" id="vehicle-m-Rocket6DoF-tsiolkovsky_dv"><div class="api-sig"><span class="kw">pub fn</span> Rocket6DoF::<span class="fn">tsiolkovsky_dv</span>(Self) <span class="kw">-&gt;</span> Double</div><p class="api-desc">Ideal Tsiolkovsky vacuum velocity increment <code>delta_v = isp * g0 * ln(m0 / mf)</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
 </div>
-<div class="api-item" id="vehicle-t-Vtol6DoF"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">Vtol6DoF</span></div>
-<p class="api-desc">Hybrid VTOL blending hover rotor thrust with forward wing lift across a continuous transition corridor <code>[v_hover, v_cruise]</code>.</p>
+<div class="api-item" id="vehicle-t-TrimSolution"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">TrimSolution</span></div>
+<p class="api-desc">Trim equilibrium solution for straight-and-level flight.</p>
 <div class="api-members">
+<div class="api-sig api-sig--member">alpha_rad : Double</div>
+<div class="api-sig api-sig--member">elevator_rad : Double</div>
+<div class="api-sig api-sig--member">residual : Double</div>
+<div class="api-sig api-sig--member">throttle : Double</div>
+</div>
+</div>
+<div class="api-item" id="vehicle-t-Vtol6DoF"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">Vtol6DoF</span></div>
+<p class="api-desc">Hybrid tilt/lift+cruise VTOL blending rotor thrust and wing lift across <code>[v_hover, v_cruise]</code> with first-order nacelle tilt servo dynamics.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">cm_transition : Double</div>
 <div class="api-sig api-sig--member">max_hover_n : Double</div>
+<div class="api-sig api-sig--member">tilt_tau_s : Double</div>
 <div class="api-sig api-sig--member">v_cruise : Double</div>
 <div class="api-sig api-sig--member">v_hover : Double</div>
 <div class="api-sig api-sig--member">wing : FixedWing6DoF</div>
 </div>
-<div class="api-impl"><div class="api-impl-sig"><span class="kw">pub impl</span> @spec.Model for Vtol6DoF</div><p class="api-desc">VTOL dynamics. State: <code>[x_m, z_m, vx, vz]</code>; control: <code>[hover_thr, fwd_thr, alpha_rad]</code>.</p></div>
-<div class="api-item" id="vehicle-m-Vtol6DoF-blend"><div class="api-sig"><span class="kw">pub fn</span> Vtol6DoF::<span class="fn">blend</span>(Self, Double) <span class="kw">-&gt;</span> Double</div><p class="api-desc">Smooth transition blend weight in <code>[0, 1]</code> (<code>0</code> = hover, <code>1</code> = wing-borne cruise).</p><a class="api-back" href="#main">&uarr; top</a></div>
-<div class="api-item" id="vehicle-m-Vtol6DoF-new"><div class="api-sig"><span class="kw">pub fn</span> Vtol6DoF::<span class="fn">new</span>(wing? : FixedWing6DoF, max_hover_n? : Double, v_hover? : Double, v_cruise? : Double) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Builds a <code>Vtol6DoF</code> with default transition corridor <code>8..18 m/s</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-impl"><div class="api-impl-sig"><span class="kw">pub impl</span> @spec.Model for Vtol6DoF</div></div>
+<div class="api-item" id="vehicle-m-Vtol6DoF-blend"><div class="api-sig"><span class="kw">pub fn</span> Vtol6DoF::<span class="fn">blend</span>(Self, Double) <span class="kw">-&gt;</span> Double</div><p class="api-desc">Smooth transition blend weight in <code>[0, 1]</code> (<code>0</code> = hover, <code>1</code> = cruise).</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="vehicle-m-Vtol6DoF-new"><div class="api-sig"><span class="kw">pub fn</span> Vtol6DoF::<span class="fn">new</span>(wing? : FixedWing6DoF, max_hover_n? : Double, v_hover? : Double, v_cruise? : Double, tilt_tau_s? : Double, cm_transition? : Double) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Builds a <code>Vtol6DoF</code> with default transition corridor <code>8..18 m/s</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="vehicle-m-Vtol6DoF-step_6dof"><div class="api-sig"><span class="kw">pub fn</span> Vtol6DoF::<span class="fn">step_6dof</span>(Self, @moonvec.NDArray, @moonvec.NDArray, Double) <span class="kw">-&gt;</span> @moonvec.NDArray</div><p class="api-desc">14-state 6-DoF VTOL step: state <code>[px,py,pz, vx,vy,vz, qw,qx,qy,qz, p,q,r, tilt_rad]</code>, control <code>[hover_thr, fwd_thr, tilt_cmd_rad, da, de, dr]</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
 </div>
 </section>
 <section class="api-pkg" id="pkg-guidance">
 <h2>moonfly/guidance</h2>
-<p class="api-intro">Quaternion and SO(3) attitude controllers, TECS, L1, 3D proportional navigation and mission runner.</p>
+<p class="api-intro">Quaternion, SO(3), and INDI attitude controllers, TECS, L1, 3D proportional navigation, DubinsAirplane, Clothoid3D, GeoFence, and mission runner.</p>
 <div class="api-group-title">Values</div>
+<div class="api-item" id="guidance-v-flare_sink_rate"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">flare_sink_rate</span>(Double, flare_alt_m? : Double, approach_sink_m_s? : Double, touchdown_sink_m_s? : Double) <span class="kw">-&gt;</span> Double</div><p class="api-desc">Exponential fixed-wing landing flare sink-rate command (negative = descending).</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="guidance-v-loiter_guidance"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">loiter_guidance</span>((Double, Double), (Double, Double), Double, (Double, Double), Double, clockwise? : Bool) <span class="kw">-&gt;</span> (Double, Double)</div><p class="api-desc">Computes true tangent wind-corrected circular loiter heading and centripetal lateral acceleration <code>(heading_rad, a_lat_m_s2)</code> around <code>center</code> at <code>radius_m</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="guidance-v-nearest_rally"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">nearest_rally</span>((Double, Double, Double), (Double, Double, Double), Array[RallyPoint]) <span class="kw">-&gt;</span> (Double, Double, Double)</div><p class="api-desc">Computes the nearest rally point to <code>pos</code>, falling back to <code>home</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
 <div class="api-item" id="guidance-v-plan_corridor_waypoints"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">plan_corridor_waypoints</span>(@octree.OctreeNav, (Double, Double, Double), (Double, Double, Double), accept_radius_m? : Double) <span class="kw">-&gt;</span> Array[Waypoint]?</div><p class="api-desc">Plan obstacle-free 3D flight waypoints from <code>start</code> to <code>goal</code> through a <code>moonpath/octree.OctreeNav</code> safe flight corridor.</p><a class="api-back" href="#main">&uarr; top</a></div>
 <div class="api-item" id="guidance-v-wind_corrected_heading"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">wind_corrected_heading</span>((Double, Double), (Double, Double), (Double, Double), Double) <span class="kw">-&gt;</span> Double</div><p class="api-desc">Computes wind-corrected ground-track heading angle targeting <code>dst</code> from <code>pos</code> under ambient wind <code>(wind_x, wind_y)</code> at airspeed <code>airspeed</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
 <div class="api-group-title">Types</div>
+<div class="api-item" id="guidance-t-Butter2"><div class="api-sig"><span class="kw">pub struct</span> <span class="fn">Butter2</span></div>
+<p class="api-desc">Direct-Form-II transposed 2nd-order Butterworth low-pass filter used to synchronize measured angular/linear acceleration and actuator feedback.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">cutoff_hz : Double</div>
+<div class="api-sig api-sig--member">mut a1 : Double</div>
+<div class="api-sig api-sig--member">mut a2 : Double</div>
+<div class="api-sig api-sig--member">mut b0 : Double</div>
+<div class="api-sig api-sig--member">mut b1 : Double</div>
+<div class="api-sig api-sig--member">mut b2 : Double</div>
+<div class="api-sig api-sig--member">mut last_dt : Double</div>
+<div class="api-sig api-sig--member">mut x1 : Double</div>
+<div class="api-sig api-sig--member">mut x2 : Double</div>
+<div class="api-sig api-sig--member">mut y1 : Double</div>
+<div class="api-sig api-sig--member">mut y2 : Double</div>
+</div>
+<div class="api-item" id="guidance-m-Butter2-new"><div class="api-sig"><span class="kw">pub fn</span> Butter2::<span class="fn">new</span>(cutoff_hz? : Double) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Constructs a zero-initialized <code>Butter2</code> low-pass filter at <code>cutoff_hz</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="guidance-m-Butter2-reset"><div class="api-sig"><span class="kw">pub fn</span> Butter2::<span class="fn">reset</span>(Self) <span class="kw">-&gt;</span> Unit</div><p class="api-desc">Resets filter history to zero.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="guidance-m-Butter2-step"><div class="api-sig"><span class="kw">pub fn</span> Butter2::<span class="fn">step</span>(Self, Double, Double) <span class="kw">-&gt;</span> Double</div><p class="api-desc">Filters one scalar sample <code>x</code> at sample period <code>dt</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="guidance-t-Clothoid3D"><div class="api-sig"><span class="kw">pub struct</span> <span class="fn">Clothoid3D</span></div>
+<p class="api-desc">Continuous-curvature 3D clothoid (Euler spiral) transition segment easing bank/turn curvature linearly from <code>k0</code> to <code>k1</code> over arc length <code>length_m</code>.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">length_m : Double</div>
+<div class="api-sig api-sig--member">points : Array[Pose3D]</div>
+</div>
+<div class="api-item" id="guidance-m-Clothoid3D-generate"><div class="api-sig"><span class="kw">pub fn</span> Clothoid3D::<span class="fn">generate</span>(Pose3D, Double, Double, Double, Double, samples? : Int32) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Generates a sampled <code>Clothoid3D</code> transition from <code>start</code> to altitude <code>z_end</code> with linear curvature ramp <code>k0 -&gt; k1</code> over arc length <code>length_m</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="guidance-t-DubinsAirplane"><div class="api-sig"><span class="kw">pub struct</span> <span class="fn">DubinsAirplane</span></div>
+<p class="api-desc">Generated 3D fixed-wing path respecting minimum turn radius <code>r_min_m</code> and maximum climb/descent angle <code>gamma_max_rad</code>.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">gamma_rad : Double</div>
+<div class="api-sig api-sig--member">helix_turns : Int32</div>
+<div class="api-sig api-sig--member">points : Array[Pose3D]</div>
+<div class="api-sig api-sig--member">r_min_m : Double</div>
+<div class="api-sig api-sig--member">regime : DubinsRegime</div>
+<div class="api-sig api-sig--member">total_length_m : Double</div>
+</div>
+<div class="api-item" id="guidance-m-DubinsAirplane-plan"><div class="api-sig"><span class="kw">pub fn</span> DubinsAirplane::<span class="fn">plan</span>(Pose3D, Pose3D, r_min_m? : Double, gamma_max_rad? : Double, wind? : (Double, Double), airspeed_m_s? : Double, samples? : Int32) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Plans a 3D <code>DubinsAirplane</code> path from <code>start</code> to <code>goal</code> with minimum turn radius <code>r_min_m</code>, maximum flight-path angle <code>gamma_max_rad</code>, optional ambient horizontal wind <code>(wx, wy)</code> and airspeed <code>airspeed_m_s</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="guidance-t-DubinsRegime"><div class="api-sig"><span class="kw">pub(all) enum</span> <span class="fn">DubinsRegime</span></div>
+<p class="api-desc">Altitude-difference regime selected by <code>DubinsAirplane</code>.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">High</div>
+<div class="api-sig api-sig--member">Low</div>
+<div class="api-sig api-sig--member">Medium</div>
+</div>
+</div>
+<div class="api-item" id="guidance-t-GeoFence"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">GeoFence</span></div>
+<p class="api-desc">Polygon geofence (inclusion or exclusion zone) in local ENU XY coordinates.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">is_inclusion : Bool</div>
+<div class="api-sig api-sig--member">vertices : Array[(Double, Double)]</div>
+</div>
+<div class="api-item" id="guidance-m-GeoFence-is_violated"><div class="api-sig"><span class="kw">pub fn</span> GeoFence::<span class="fn">is_violated</span>(Self, Double, Double) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Returns <code>true</code> if <code>(x, y)</code> violates this geofence (outside an inclusion zone or inside an exclusion keep-out zone).</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="guidance-m-GeoFence-new"><div class="api-sig"><span class="kw">pub fn</span> GeoFence::<span class="fn">new</span>(Array[(Double, Double)], is_inclusion? : Bool) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Constructs a <code>GeoFence</code> polygon.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="guidance-m-GeoFence-point_inside"><div class="api-sig"><span class="kw">pub fn</span> GeoFence::<span class="fn">point_inside</span>(Self, Double, Double) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Ray-casting point-in-polygon check returning <code>true</code> if <code>(x, y)</code> lies inside.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="guidance-t-IndiAccelController"><div class="api-sig"><span class="kw">pub struct</span> <span class="fn">IndiAccelController</span></div>
+<p class="api-desc">Outer-loop <code>INDI</code> linear acceleration controller tracking <code>[px, py, pz]</code> by incrementally compensating unmodeled drag and wind force disturbances.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">a_flt : Array[Butter2]</div>
+<div class="api-sig api-sig--member">f_flt : Array[Butter2]</div>
+<div class="api-sig api-sig--member">f_prev : Array[Double]</div>
+<div class="api-sig api-sig--member">kd_vel : Double</div>
+<div class="api-sig api-sig--member">kp_pos : Double</div>
+<div class="api-sig api-sig--member">mass_kg : Double</div>
+<div class="api-sig api-sig--member">max_accel : Double</div>
+<div class="api-sig api-sig--member">v_prev : Array[Double]</div>
+</div>
+<div class="api-impl"><div class="api-impl-sig"><span class="kw">pub impl</span> @spec.Controller for IndiAccelController</div><p class="api-desc">Implements <code>@spec.Controller</code>: state <code>[px, py, pz, vx, vy, vz]</code>, target <code>[px_ref, py_ref, pz_ref]</code>, returns world force <code>[fx, fy, fz]</code>.</p></div>
+<div class="api-item" id="guidance-m-IndiAccelController-new"><div class="api-sig"><span class="kw">pub fn</span> IndiAccelController::<span class="fn">new</span>(kp_pos? : Double, kd_vel? : Double, mass_kg? : Double, max_accel? : Double, cutoff_hz? : Double) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Builds an <code>IndiAccelController</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="guidance-t-IndiAttitudeController"><div class="api-sig"><span class="kw">pub struct</span> <span class="fn">IndiAttitudeController</span></div>
+<p class="api-desc">Incremental Nonlinear Dynamic Inversion (<code>INDI</code>) attitude controller. Cancels aerodynamic model mismatch and slow external torque disturbances using only control effectiveness <code>g_inv</code> and filtered angular acceleration: <code>tau = tau_f + g_inv * (nu - omega_dot_f)</code>.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">g_inv : (Double, Double, Double)</div>
+<div class="api-sig api-sig--member">kd : Double</div>
+<div class="api-sig api-sig--member">kp : Double</div>
+<div class="api-sig api-sig--member">max_torque : Double</div>
+<div class="api-sig api-sig--member">u_flt : Array[Butter2]</div>
+<div class="api-sig api-sig--member">u_prev : Array[Double]</div>
+<div class="api-sig api-sig--member">w_prev : Array[Double]</div>
+<div class="api-sig api-sig--member">wdot_flt : Array[Butter2]</div>
+</div>
+<div class="api-impl"><div class="api-impl-sig"><span class="kw">pub impl</span> @spec.Controller for IndiAttitudeController</div><p class="api-desc">Implements <code>@spec.Controller</code>: state <code>[qw, qx, qy, qz, wx, wy, wz]</code>, target <code>[qw_ref, qx_ref, qy_ref, qz_ref]</code>, returns <code>[tx, ty, tz]</code>.</p></div>
+<div class="api-item" id="guidance-m-IndiAttitudeController-new"><div class="api-sig"><span class="kw">pub fn</span> IndiAttitudeController::<span class="fn">new</span>(kp? : Double, kd? : Double, g_inv? : (Double, Double, Double), max_torque? : Double, cutoff_hz? : Double) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Builds an <code>IndiAttitudeController</code> with per-axis inertia effectiveness <code>g_inv = (ixx, iyy, izz)</code> and Butterworth cutoff <code>cutoff_hz</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
 <div class="api-item" id="guidance-t-L1LateralGuidance"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">L1LateralGuidance</span></div>
 <p class="api-desc">L1 lateral guidance parameters: path period and damping ratio.</p>
 <div class="api-members">
@@ -441,18 +1109,31 @@
 </div>
 </div>
 <div class="api-item" id="guidance-t-MissionRunner"><div class="api-sig"><span class="kw">pub struct</span> <span class="fn">MissionRunner</span></div>
-<p class="api-desc">Stateful mission runner stepping through takeoff, waypoint list, loiter, return-to-launch, and landing.</p>
+<p class="api-desc">Stateful mission runner stepping through takeoff, waypoint list, loiter, return-to-launch (with polygon <code>GeoFence</code> and <code>RallyPoint</code> diversion), and landing.</p>
 <div class="api-members">
 <div class="api-sig api-sig--member">fence_radius_m : Double</div>
+<div class="api-sig api-sig--member">fences : Array[GeoFence]</div>
 <div class="api-sig api-sig--member">home : (Double, Double, Double)</div>
+<div class="api-sig api-sig--member">loiter_radius_m : Double</div>
 <div class="api-sig api-sig--member">mut phase : MissionPhase</div>
 <div class="api-sig api-sig--member">mut wp_idx : Int32</div>
+<div class="api-sig api-sig--member">rallies : Array[RallyPoint]</div>
 <div class="api-sig api-sig--member">takeoff_alt_m : Double</div>
 <div class="api-sig api-sig--member">waypoints : Array[Waypoint]</div>
 </div>
 <div class="api-item" id="guidance-m-MissionRunner-arm_and_launch"><div class="api-sig"><span class="kw">pub fn</span> MissionRunner::<span class="fn">arm_and_launch</span>(Self) <span class="kw">-&gt;</span> Unit</div><p class="api-desc">Arms and launches the mission into <code>Takeoff</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
-<div class="api-item" id="guidance-m-MissionRunner-new"><div class="api-sig"><span class="kw">pub fn</span> MissionRunner::<span class="fn">new</span>(Array[Waypoint], home? : (Double, Double, Double), takeoff_alt_m? : Double, fence_radius_m? : Double) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Creates a <code>MissionRunner</code> ready for launch from <code>home</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
-<div class="api-item" id="guidance-m-MissionRunner-update"><div class="api-sig"><span class="kw">pub fn</span> MissionRunner::<span class="fn">update</span>(Self, (Double, Double, Double)) <span class="kw">-&gt;</span> (MissionPhase, (Double, Double, Double))</div><p class="api-desc">Advances the mission state machine given current ENU position and returns the active <code>(phase, target_xyz)</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="guidance-m-MissionRunner-new"><div class="api-sig"><span class="kw">pub fn</span> MissionRunner::<span class="fn">new</span>(Array[Waypoint], home? : (Double, Double, Double), takeoff_alt_m? : Double, fence_radius_m? : Double, fences? : Array[GeoFence], rallies? : Array[RallyPoint], loiter_radius_m? : Double) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Creates a <code>MissionRunner</code> ready for launch from <code>home</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="guidance-m-MissionRunner-update"><div class="api-sig"><span class="kw">pub fn</span> MissionRunner::<span class="fn">update</span>(Self, (Double, Double, Double)) <span class="kw">-&gt;</span> (MissionPhase, (Double, Double, Double))</div><p class="api-desc">Advances the mission state machine given current ENU position and returns the active <code>(phase, target_xyz)</code>. Checks circular and polygon <code>GeoFence</code> boundaries and diverts to the nearest <code>RallyPoint</code> on violation.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="guidance-t-Pose3D"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">Pose3D</span></div>
+<p class="api-desc">3D pose for fixed-wing path generation <code>(x_m, y_m, z_m, heading_rad)</code>.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">heading_rad : Double</div>
+<div class="api-sig api-sig--member">x_m : Double</div>
+<div class="api-sig api-sig--member">y_m : Double</div>
+<div class="api-sig api-sig--member">z_m : Double</div>
+</div>
+<div class="api-item" id="guidance-m-Pose3D-new"><div class="api-sig"><span class="kw">pub fn</span> Pose3D::<span class="fn">new</span>(Double, Double, Double, Double) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Constructs a <code>Pose3D</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
 </div>
 <div class="api-item" id="guidance-t-ProportionalNav"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">ProportionalNav</span></div>
 <p class="api-desc">3D True &amp; Augmented Proportional Navigation (<code>PN</code>/<code>APN</code>) interceptor guidance.</p>
@@ -472,6 +1153,15 @@
 </div>
 <div class="api-impl"><div class="api-impl-sig"><span class="kw">pub impl</span> @spec.Controller for QuatAttitudeController</div><p class="api-desc">Implements <code>@spec.Controller</code>: state is <code>[qw, qx, qy, qz, wx, wy, wz]</code>, target is <code>[qw_ref, qx_ref, qy_ref, qz_ref]</code>, returns <code>[tx, ty, tz]</code>.</p></div>
 <div class="api-item" id="guidance-m-QuatAttitudeController-new"><div class="api-sig"><span class="kw">pub fn</span> QuatAttitudeController::<span class="fn">new</span>(kp? : Double, kd? : Double, max_torque? : Double) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Build an attitude controller. Defaults are proportional gain 6.0, derivative gain 1.8 and a 2.0 N m torque limit per axis.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="guidance-t-RallyPoint"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">RallyPoint</span></div>
+<p class="api-desc">Emergency rally point coordinate for geofence/failsafe diversion.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">x_m : Double</div>
+<div class="api-sig api-sig--member">y_m : Double</div>
+<div class="api-sig api-sig--member">z_m : Double</div>
+</div>
+<div class="api-item" id="guidance-m-RallyPoint-new"><div class="api-sig"><span class="kw">pub fn</span> RallyPoint::<span class="fn">new</span>(Double, Double, Double) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Constructs a <code>RallyPoint</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
 </div>
 <div class="api-item" id="guidance-t-So3AttitudeController"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">So3AttitudeController</span></div>
 <p class="api-desc">Global geometric attitude controller on <code>SO(3)</code> (Lee et al., CDC 2010) avoiding Euler singularities during inverted and aerobatic maneuvers.</p>
@@ -505,15 +1195,107 @@
 <div class="api-item" id="guidance-m-Waypoint-new"><div class="api-sig"><span class="kw">pub fn</span> Waypoint::<span class="fn">new</span>(Double, Double, Double, accept_radius_m? : Double) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Constructs a <code>Waypoint</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
 </div>
 </section>
+<section class="api-pkg" id="pkg-mavlink">
+<h2>moonfly/mavlink</h2>
+<p class="api-intro">Sans-I/O MAVLink v1/v2 binary framing, zero-trimming, CRC-16/MCRF4XX, MavSigner hook, and core microservice state machine.</p>
+<div class="api-group-title">Values</div>
+<div class="api-item" id="mavlink-v-common_crc_extra"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">common_crc_extra</span>(Int32) <span class="kw">-&gt;</span> Int32</div><p class="api-desc">Returns the official MAVLink <code>common.xml</code> <code>CRC_EXTRA</code> byte for core messages.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="mavlink-v-crc16_mcrf4xx"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">crc16_mcrf4xx</span>(BytesView, crc_extra? : Int32) <span class="kw">-&gt;</span> Int32</div><p class="api-desc">Computes MAVLink CRC-16/MCRF4XX (X.25) over <code>data</code> optionally folding <code>crc_extra</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="mavlink-v-mav_iflag_signed"><div class="api-sig"><span class="kw">pub let</span> <span class="fn">mav_iflag_signed</span> : Int32</div><p class="api-desc">Incompatibility flag indicating a 13-byte signature trailer is appended.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="mavlink-v-mav_step"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">mav_step</span>(MavPeerState, MavEvent, Int64) <span class="kw">-&gt;</span> (MavPeerState, Array[MavFrame])</div><p class="api-desc">Pure deterministic state transition for MAVLink core microservices. Returns the updated <code>MavPeerState</code> and outgoing <code>MavFrame</code> list.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="mavlink-v-mav_stx_v1"><div class="api-sig"><span class="kw">pub let</span> <span class="fn">mav_stx_v1</span> : Int32</div><p class="api-desc">MAVLink v1 start-of-frame marker (<code>0xFE</code>).</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="mavlink-v-mav_stx_v2"><div class="api-sig"><span class="kw">pub let</span> <span class="fn">mav_stx_v2</span> : Int32</div><p class="api-desc">MAVLink v2 start-of-frame marker (<code>0xFD</code>).</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="mavlink-v-msg_command_ack"><div class="api-sig"><span class="kw">pub let</span> <span class="fn">msg_command_ack</span> : Int32</div><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="mavlink-v-msg_command_long"><div class="api-sig"><span class="kw">pub let</span> <span class="fn">msg_command_long</span> : Int32</div><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="mavlink-v-msg_heartbeat"><div class="api-sig"><span class="kw">pub let</span> <span class="fn">msg_heartbeat</span> : Int32</div><p class="api-desc">Standard MAVLink message IDs used by core flight-control microservices.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="mavlink-v-msg_mission_ack"><div class="api-sig"><span class="kw">pub let</span> <span class="fn">msg_mission_ack</span> : Int32</div><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="mavlink-v-msg_mission_count"><div class="api-sig"><span class="kw">pub let</span> <span class="fn">msg_mission_count</span> : Int32</div><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="mavlink-v-msg_mission_item_int"><div class="api-sig"><span class="kw">pub let</span> <span class="fn">msg_mission_item_int</span> : Int32</div><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="mavlink-v-msg_mission_request_int"><div class="api-sig"><span class="kw">pub let</span> <span class="fn">msg_mission_request_int</span> : Int32</div><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="mavlink-v-msg_param_set"><div class="api-sig"><span class="kw">pub let</span> <span class="fn">msg_param_set</span> : Int32</div><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="mavlink-v-msg_param_value"><div class="api-sig"><span class="kw">pub let</span> <span class="fn">msg_param_value</span> : Int32</div><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="mavlink-v-pad_payload_zeros"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">pad_payload_zeros</span>(BytesView, Int32) <span class="kw">-&gt;</span> Bytes</div><p class="api-desc">Restores a zero-trimmed MAVLink v2 payload back to <code>full_len</code> bytes.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="mavlink-v-trim_trailing_zeros"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">trim_trailing_zeros</span>(BytesView) <span class="kw">-&gt;</span> Int32</div><p class="api-desc">Returns the trimmed payload length removing trailing zero bytes (MAVLink v2). Always retains at least 1 byte when non-empty if <code>min_len == 1</code>, or 0.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-group-title">Types</div>
+<div class="api-item" id="mavlink-t-MavDecoder"><div class="api-sig"><span class="kw">pub struct</span> <span class="fn">MavDecoder</span></div>
+<p class="api-desc">Bounded streaming MAVLink frame decoder preventing unbounded memory growth.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">buf : Array[Byte]</div>
+<div class="api-sig api-sig--member">crc_extra_lookup : (Int32) -&gt; Int32</div>
+<div class="api-sig api-sig--member">max_buf : Int32</div>
+</div>
+<div class="api-item" id="mavlink-m-MavDecoder-new"><div class="api-sig"><span class="kw">pub fn</span> MavDecoder::<span class="fn">new</span>((Int32) <span class="kw">-&gt;</span> Int32, max_buf? : Int32) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Creates a <code>MavDecoder</code> with default <code>max_buf = 2048</code> bytes.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="mavlink-m-MavDecoder-push"><div class="api-sig"><span class="kw">pub fn</span> MavDecoder::<span class="fn">push</span>(Self, BytesView) <span class="kw">-&gt;</span> Array[MavFrame] raise MavError</div><p class="api-desc">Feeds bytes into the decoder buffer and extracts all valid complete frames, resynchronizing past leading garbage bytes while enforcing <code>max_buf</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="mavlink-t-MavEvent"><div class="api-sig"><span class="kw">pub(all) enum</span> <span class="fn">MavEvent</span></div>
+<p class="api-desc">Input events driving the pure <code>mav_step</code> microservice state machine.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">RxCommandLong(Int32)</div>
+<div class="api-sig api-sig--member">RxHeartbeat</div>
+<div class="api-sig api-sig--member">RxMissionCount(Int32)</div>
+<div class="api-sig api-sig--member">RxMissionItem(MissionItem)</div>
+<div class="api-sig api-sig--member">RxParamSet(name~ : String, value~ : Double)</div>
+<div class="api-sig api-sig--member">Tick</div>
+</div>
+</div>
+<div class="api-item" id="mavlink-t-MavFrame"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">MavFrame</span></div>
+<p class="api-desc">Decoded or outgoing MAVLink v1/v2 frame.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">comp_id : Int32</div>
+<div class="api-sig api-sig--member">compat_flags : Int32</div>
+<div class="api-sig api-sig--member">crc_extra : Int32</div>
+<div class="api-sig api-sig--member">incompat_flags : Int32</div>
+<div class="api-sig api-sig--member">msg_id : Int32</div>
+<div class="api-sig api-sig--member">payload : Bytes</div>
+<div class="api-sig api-sig--member">seq : Int32</div>
+<div class="api-sig api-sig--member">sys_id : Int32</div>
+<div class="api-sig api-sig--member">version : Int32</div>
+</div>
+<div class="api-item" id="mavlink-m-MavFrame-decode"><div class="api-sig"><span class="kw">pub fn</span> MavFrame::<span class="fn">decode</span>(BytesView, (Int32) <span class="kw">-&gt;</span> Int32, signer? : &amp;MavSigner) <span class="kw">-&gt;</span> (Self, Int32) raise MavError</div><p class="api-desc">Decodes one complete MAVLink v1 or v2 frame from <code>raw</code>, checking magic, length bounds, <code>CRC-16/MCRF4XX</code> + <code>crc_extra</code>, and optional <code>MavSigner</code>. Returns <code>(frame, bytes_consumed)</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="mavlink-m-MavFrame-encode"><div class="api-sig"><span class="kw">pub fn</span> MavFrame::<span class="fn">encode</span>(Self, signer? : &amp;MavSigner, timestamp_48? : Int64) <span class="kw">-&gt;</span> Bytes</div><p class="api-desc">Encodes a <code>MavFrame</code> (v1 or v2) into wire bytes using <code>@moonvar/fixed</code> LE primitives, optional v2 trailing-zero trimming, and optional <code>MavSigner</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="mavlink-t-MavPeerState"><div class="api-sig"><span class="kw">pub struct</span> <span class="fn">MavPeerState</span></div>
+<p class="api-desc">Immutable protocol peer state for deterministic Sans-I/O flight-control links.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">comp_id : Int32</div>
+<div class="api-sig api-sig--member">expected_mission_count : Int32</div>
+<div class="api-sig api-sig--member">failsafe_rtl : Bool</div>
+<div class="api-sig api-sig--member">hb_timeout_us : Int64</div>
+<div class="api-sig api-sig--member">last_rx_hb_us : Int64</div>
+<div class="api-sig api-sig--member">mission_items : Array[MissionItem]</div>
+<div class="api-sig api-sig--member">next_mission_seq : Int32</div>
+<div class="api-sig api-sig--member">params : Map[String, Double]</div>
+<div class="api-sig api-sig--member">seq : Int32</div>
+<div class="api-sig api-sig--member">sys_id : Int32</div>
+</div>
+<div class="api-item" id="mavlink-m-MavPeerState-new"><div class="api-sig"><span class="kw">pub fn</span> MavPeerState::<span class="fn">new</span>(sys_id? : Int32, comp_id? : Int32, hb_timeout_us? : Int64) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Initializes a clean <code>MavPeerState</code> with default 3-second heartbeat timeout.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="mavlink-t-MissionItem"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">MissionItem</span></div>
+<p class="api-desc">Uploaded 3D mission item (integer degrees * 1e7, altitude in metres).</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">alt_m : Float</div>
+<div class="api-sig api-sig--member">lat_e7 : Int32</div>
+<div class="api-sig api-sig--member">lon_e7 : Int32</div>
+<div class="api-sig api-sig--member">seq : Int32</div>
+</div>
+</div>
+</section>
 <section class="api-pkg" id="pkg-laws">
 <h2>moonfly/laws</h2>
-<p class="api-intro">Five proved invariants over lapse, clamping, allocation and glide energy.</p>
+<p class="api-intro">Twelve substantive Z3-proved invariants over clamping, quaternion sign, desaturation, ISA lapse, chi-squared gating, and MAVLink framing.</p>
 <div class="api-group-title">Values</div>
-<div class="api-item" id="laws-v-law_glide_energy_nonneg"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">law_glide_energy_nonneg</span>(Int32, Int32) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Kinetic plus potential energy of a gliding vehicle never goes negative.</p><a class="api-back" href="#main">&uarr; top</a></div>
-<div class="api-item" id="laws-v-law_isa_lapse_monotone"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">law_isa_lapse_monotone</span>(Int32, Int32, Int32, Int32) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">A higher altitude is never warmer in the troposphere: if <code>h1 &lt;= h2</code> and the temperatures differ by at most 10000, then <code>t1 &gt;= t2</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
-<div class="api-item" id="laws-v-law_mixer_thrust_sum"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">law_mixer_thrust_sum</span>(Int32, Int32, Int32, Int32) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Non-negative motor thrusts sum to a non-negative total.</p><a class="api-back" href="#main">&uarr; top</a></div>
-<div class="api-item" id="laws-v-law_quat_sign_canonical"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">law_quat_sign_canonical</span>(Int32) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">A quaternion with non-negative scalar part is already in canonical sign.</p><a class="api-back" href="#main">&uarr; top</a></div>
-<div class="api-item" id="laws-v-law_throttle_clamped"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">law_throttle_clamped</span>(Int32, Int32, Int32) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">A throttle already inside <code>[lo, hi]</code> passes the clamp unchanged.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="laws-v-law_canonical_quat_w"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">law_canonical_quat_w</span>(Int32) <span class="kw">-&gt;</span> Int32</div><p class="api-desc">Canonicalizing the scalar part <code>w</code> of a double-cover quaternion always yields a non-negative scalar part with identical magnitude.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="laws-v-law_chi2_gate_monotone"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">law_chi2_gate_monotone</span>(Int32, Int32, Int32) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Chi-squared innovation gate monotonicity: if a smaller residual <code>d1</code> is rejected against <code>limit</code>, any larger residual <code>d2 &gt;= d1</code> is also rejected.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="laws-v-law_clamp_bounds"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">law_clamp_bounds</span>(Int32, Int32, Int32) <span class="kw">-&gt;</span> Int32</div><p class="api-desc">Clamping <code>u</code> into <code>[lo, hi]</code> always yields a value inside <code>[lo, hi]</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="laws-v-law_clamp_idempotent"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">law_clamp_idempotent</span>(Int32, Int32, Int32) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Clamping is idempotent: clamping a clamped value changes nothing.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="laws-v-law_desat_upper_shift"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">law_desat_upper_shift</span>(Int32, Int32, Int32) <span class="kw">-&gt;</span> Int32</div><p class="api-desc">Sequential desaturation shifts collective thrust by <code>-max_over</code> when upper saturation occurs, bringing the saturated motor exactly down to <code>hi</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="laws-v-law_desat_yaw_bounded"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">law_desat_yaw_bounded</span>(Int32, Int32, Int32, Int32) <span class="kw">-&gt;</span> Int32</div><p class="api-desc">Desaturated actuator output clamped to <code>[lo, hi]</code> never violates either physical bound regardless of yaw demand.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="laws-v-law_isa_layer_continuity"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">law_isa_layer_continuity</span>(Int32) <span class="kw">-&gt;</span> Int32</div><p class="api-desc">Troposphere-to-stratosphere temperature continuity at <code>h = 11000 m</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="laws-v-law_isa_tropo_temp_bounds"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">law_isa_tropo_temp_bounds</span>(Int32) <span class="kw">-&gt;</span> Int32</div><p class="api-desc">Integer-scaled troposphere temperature (mK) drops linearly with altitude <code>h</code> (m) and stays strictly bounded between tropopause (216650 mK) and sea level (288150 mK).</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="laws-v-law_mav_pad_roundtrip"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">law_mav_pad_roundtrip</span>(Int32, Int32) <span class="kw">-&gt;</span> Int32</div><p class="api-desc">MAVLink v2 zero-trimming followed by zero-padding recovers exact length.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="laws-v-law_mav_trim_length"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">law_mav_trim_length</span>(Int32, Int32) <span class="kw">-&gt;</span> Int32</div><p class="api-desc">MAVLink v2 zero-trimming length never exceeds the original payload length and is always non-negative.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="laws-v-law_shortest_hemisphere_dot"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">law_shortest_hemisphere_dot</span>(Int32) <span class="kw">-&gt;</span> Int32</div><p class="api-desc">Shortest-hemisphere dot-product sign flip guarantees <code>sign * ew &gt;= 0</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="laws-v-law_slew_box_within_limits"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">law_slew_box_within_limits</span>(Int32, Int32, Int32, Int32) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Slew-rate box intersection <code>[max(lo, prev - du), min(hi, prev + du)]</code> stays inside the hard actuator limits <code>[lo, hi]</code> whenever feasible.</p><a class="api-back" href="#main">&uarr; top</a></div>
 </section>
   </div>
 </div>

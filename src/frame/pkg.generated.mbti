@@ -1,0 +1,135 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonfly/frame"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn ecef_to_eci(Ecef, Double) -> Eci
+
+pub fn ecef_to_geodetic(Ecef) -> Geodetic
+
+pub fn ecef_to_ned(Ecef, Geodetic) -> Ned
+
+pub fn eci_to_ecef(Eci, Double) -> Ecef
+
+pub fn egm_j2_j4_gravity(Ecef) -> (Double, Double, Double)
+
+pub fn enu_to_ned(Enu) -> Ned
+
+pub fn geodetic_to_ecef(Geodetic) -> Ecef
+
+pub fn geoid_undulation_m(Double, Double) -> Double
+
+pub fn gmst_rad(Double) -> Double
+
+pub fn lambert_solve((Double, Double, Double), (Double, Double, Double), Double) -> ((Double, Double, Double), (Double, Double, Double))?
+
+pub fn look_angles(Ecef, Geodetic) -> (Double, Double, Double)
+
+pub fn ned_to_ecef(Ned, Geodetic) -> Ecef
+
+pub fn ned_to_enu(Ned) -> Enu
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Ecef {
+  x_m : Double
+  y_m : Double
+  z_m : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Eci {
+  x_m : Double
+  y_m : Double
+  z_m : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Enu {
+  e_m : Double
+  n_m : Double
+  u_m : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Geodetic {
+  lat_rad : Double
+  lon_rad : Double
+  alt_m : Double
+}
+pub fn Geodetic::new(Double, Double, Double) -> Self
+
+pub struct IgrfModel {
+  epoch_year : Double
+  max_deg : Int32
+  g : Array[Array[Double]]
+  h : Array[Array[Double]]
+  sv_g : Array[Array[Double]]
+  sv_h : Array[Array[Double]]
+}
+pub fn IgrfModel::field(Self, Geodetic, Double) -> MagField
+pub fn IgrfModel::new() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct KeplerElements {
+  a_km : Double
+  ecc : Double
+  incl_rad : Double
+  raan_rad : Double
+  argp_rad : Double
+  nu_rad : Double
+}
+pub fn KeplerElements::to_state(Self) -> ((Double, Double, Double), (Double, Double, Double))
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MagField {
+  bn_nt : Double
+  be_nt : Double
+  bd_nt : Double
+  horiz_nt : Double
+  total_nt : Double
+  decl_rad : Double
+  incl_rad : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Ned {
+  n_m : Double
+  e_m : Double
+  d_m : Double
+}
+
+pub struct Sgp4Propagator {
+  tle : Tle
+  a0_km : Double
+  n0_rad_min : Double
+  raan_dot : Double
+  argp_dot : Double
+  m_dot : Double
+}
+pub fn Sgp4Propagator::new(Tle) -> Self
+pub fn Sgp4Propagator::propagate(Self, Double) -> ((Double, Double, Double), (Double, Double, Double))
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Tle {
+  norad_id : Int32
+  epoch_year : Int32
+  epoch_day : Double
+  bstar : Double
+  incl_rad : Double
+  raan_rad : Double
+  ecc : Double
+  argp_rad : Double
+  mean_anom_rad : Double
+  mean_motion_rad_min : Double
+}
+pub fn Tle::parse(String, String) -> Self?
+
+// Type aliases
+
+// Traits

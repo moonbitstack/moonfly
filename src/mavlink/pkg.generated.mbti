@@ -1,0 +1,116 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonfly/mavlink"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn common_crc_extra(Int32) -> Int32
+
+pub fn crc16_mcrf4xx(BytesView, crc_extra? : Int32) -> Int32
+
+pub let mav_iflag_signed : Int32
+
+pub fn mav_step(MavPeerState, MavEvent, Int64) -> (MavPeerState, Array[MavFrame])
+
+pub let mav_stx_v1 : Int32
+
+pub let mav_stx_v2 : Int32
+
+pub let msg_command_ack : Int32
+
+pub let msg_command_long : Int32
+
+pub let msg_heartbeat : Int32
+
+pub let msg_mission_ack : Int32
+
+pub let msg_mission_count : Int32
+
+pub let msg_mission_item_int : Int32
+
+pub let msg_mission_request_int : Int32
+
+pub let msg_param_set : Int32
+
+pub let msg_param_value : Int32
+
+pub fn pad_payload_zeros(BytesView, Int32) -> Bytes
+
+pub fn trim_trailing_zeros(BytesView) -> Int32
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror MavError {
+  Truncated
+  BadMagic(Int32)
+  BadChecksum(got~ : Int32, want~ : Int32)
+  BadSignature
+  Exceeded(Int32)
+}
+
+// Types and methods
+pub struct MavDecoder {
+  buf : Array[Byte]
+  max_buf : Int32
+  crc_extra_lookup : (Int32) -> Int32
+}
+pub fn MavDecoder::new((Int32) -> Int32, max_buf? : Int32) -> Self
+pub fn MavDecoder::push(Self, BytesView) -> Array[MavFrame] raise MavError
+
+#derive(Eq, @debug.Debug)
+pub(all) enum MavEvent {
+  Tick
+  RxHeartbeat
+  RxCommandLong(Int32)
+  RxMissionCount(Int32)
+  RxMissionItem(MissionItem)
+  RxParamSet(name~ : String, value~ : Double)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MavFrame {
+  version : Int32
+  incompat_flags : Int32
+  compat_flags : Int32
+  seq : Int32
+  sys_id : Int32
+  comp_id : Int32
+  msg_id : Int32
+  payload : Bytes
+  crc_extra : Int32
+}
+pub fn MavFrame::decode(BytesView, (Int32) -> Int32, signer? : &MavSigner) -> (Self, Int32) raise MavError
+pub fn MavFrame::encode(Self, signer? : &MavSigner, timestamp_48? : Int64) -> Bytes
+
+pub struct MavPeerState {
+  sys_id : Int32
+  comp_id : Int32
+  seq : Int32
+  last_rx_hb_us : Int64
+  hb_timeout_us : Int64
+  failsafe_rtl : Bool
+  expected_mission_count : Int32
+  next_mission_seq : Int32
+  mission_items : Array[MissionItem]
+  params : Map[String, Double]
+}
+pub fn MavPeerState::new(sys_id? : Int32, comp_id? : Int32, hb_timeout_us? : Int64) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MissionItem {
+  seq : Int32
+  lat_e7 : Int32
+  lon_e7 : Int32
+  alt_m : Float
+}
+
+// Type aliases
+
+// Traits
+pub(open) trait MavSigner {
+  fn link_id(Self) -> Int32
+  fn sign(Self, BytesView, Int64) -> Bytes
+  fn verify(Self, BytesView, BytesView) -> Bool
+}

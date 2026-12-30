@@ -9,6 +9,12 @@ import {
 }
 
 // Values
+pub fn flare_sink_rate(Double, flare_alt_m? : Double, approach_sink_m_s? : Double, touchdown_sink_m_s? : Double) -> Double
+
+pub fn loiter_guidance((Double, Double), (Double, Double), Double, (Double, Double), Double, clockwise? : Bool) -> (Double, Double)
+
+pub fn nearest_rally((Double, Double, Double), (Double, Double, Double), Array[RallyPoint]) -> (Double, Double, Double)
+
 pub fn plan_corridor_waypoints(@octree.OctreeNav, (Double, Double, Double), (Double, Double, Double), accept_radius_m? : Double) -> Array[Waypoint]?
 
 pub fn wind_corrected_heading((Double, Double), (Double, Double), (Double, Double), Double) -> Double
@@ -16,6 +22,81 @@ pub fn wind_corrected_heading((Double, Double), (Double, Double), (Double, Doubl
 // Errors
 
 // Types and methods
+pub struct Butter2 {
+  mut y1 : Double
+  mut y2 : Double
+  mut x1 : Double
+  mut x2 : Double
+  mut b0 : Double
+  mut b1 : Double
+  mut b2 : Double
+  mut a1 : Double
+  mut a2 : Double
+  cutoff_hz : Double
+  mut last_dt : Double
+}
+pub fn Butter2::new(cutoff_hz? : Double) -> Self
+pub fn Butter2::reset(Self) -> Unit
+pub fn Butter2::step(Self, Double, Double) -> Double
+
+pub struct Clothoid3D {
+  points : Array[Pose3D]
+  length_m : Double
+}
+pub fn Clothoid3D::generate(Pose3D, Double, Double, Double, Double, samples? : Int32) -> Self
+
+pub struct DubinsAirplane {
+  regime : DubinsRegime
+  r_min_m : Double
+  gamma_rad : Double
+  total_length_m : Double
+  helix_turns : Int32
+  points : Array[Pose3D]
+}
+pub fn DubinsAirplane::plan(Pose3D, Pose3D, r_min_m? : Double, gamma_max_rad? : Double, wind? : (Double, Double), airspeed_m_s? : Double, samples? : Int32) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DubinsRegime {
+  Low
+  Medium
+  High
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct GeoFence {
+  vertices : Array[(Double, Double)]
+  is_inclusion : Bool
+}
+pub fn GeoFence::is_violated(Self, Double, Double) -> Bool
+pub fn GeoFence::new(Array[(Double, Double)], is_inclusion? : Bool) -> Self
+pub fn GeoFence::point_inside(Self, Double, Double) -> Bool
+
+pub struct IndiAccelController {
+  kp_pos : Double
+  kd_vel : Double
+  mass_kg : Double
+  max_accel : Double
+  v_prev : Array[Double]
+  a_flt : Array[Butter2]
+  f_flt : Array[Butter2]
+  f_prev : Array[Double]
+}
+pub fn IndiAccelController::new(kp_pos? : Double, kd_vel? : Double, mass_kg? : Double, max_accel? : Double, cutoff_hz? : Double) -> Self
+pub impl @spec.Controller for IndiAccelController
+
+pub struct IndiAttitudeController {
+  kp : Double
+  kd : Double
+  g_inv : (Double, Double, Double)
+  max_torque : Double
+  w_prev : Array[Double]
+  wdot_flt : Array[Butter2]
+  u_flt : Array[Butter2]
+  u_prev : Array[Double]
+}
+pub fn IndiAttitudeController::new(kp? : Double, kd? : Double, g_inv? : (Double, Double, Double), max_torque? : Double, cutoff_hz? : Double) -> Self
+pub impl @spec.Controller for IndiAttitudeController
+
 #derive(Eq, @debug.Debug)
 pub(all) struct L1LateralGuidance {
   l1_period : Double
@@ -42,10 +123,22 @@ pub struct MissionRunner {
   mut phase : MissionPhase
   mut wp_idx : Int32
   fence_radius_m : Double
+  fences : Array[GeoFence]
+  rallies : Array[RallyPoint]
+  loiter_radius_m : Double
 }
 pub fn MissionRunner::arm_and_launch(Self) -> Unit
-pub fn MissionRunner::new(Array[Waypoint], home? : (Double, Double, Double), takeoff_alt_m? : Double, fence_radius_m? : Double) -> Self
+pub fn MissionRunner::new(Array[Waypoint], home? : (Double, Double, Double), takeoff_alt_m? : Double, fence_radius_m? : Double, fences? : Array[GeoFence], rallies? : Array[RallyPoint], loiter_radius_m? : Double) -> Self
 pub fn MissionRunner::update(Self, (Double, Double, Double)) -> (MissionPhase, (Double, Double, Double))
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Pose3D {
+  x_m : Double
+  y_m : Double
+  z_m : Double
+  heading_rad : Double
+}
+pub fn Pose3D::new(Double, Double, Double, Double) -> Self
 
 #derive(Eq, @debug.Debug)
 pub(all) struct ProportionalNav {
@@ -63,6 +156,14 @@ pub(all) struct QuatAttitudeController {
 }
 pub fn QuatAttitudeController::new(kp? : Double, kd? : Double, max_torque? : Double) -> Self
 pub impl @spec.Controller for QuatAttitudeController
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RallyPoint {
+  x_m : Double
+  y_m : Double
+  z_m : Double
+}
+pub fn RallyPoint::new(Double, Double, Double) -> Self
 
 #derive(Eq, @debug.Debug)
 pub(all) struct So3AttitudeController {

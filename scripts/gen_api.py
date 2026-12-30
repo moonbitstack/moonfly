@@ -17,13 +17,15 @@ OUT = ROOT / "docs" / "api.html"
 
 # (package path, directory, one-line introduction)
 PACKAGES = [
-    ("moonfly", "src", "Root facade: ISA, hover thrust, contract stepping and deterministic SIL runner."),
-    ("moonfly/aero", "src/aero", "7-layer 1976 ISA atmosphere, WGS-84 gravity, Viterna polar, AeroTable, wind turbulence and Fossen hydrodynamics."),
-    ("moonfly/mixer", "src/mixer", "Quad-X, fixed-wing and QP-based priority control allocation with motor-failure masking."),
-    ("moonfly/nav", "src/nav", "Strapdown attitude step and 15-state manifold error-state Kalman filter."),
-    ("moonfly/vehicle", "src/vehicle", "6-DoF quadrotor, multi-stage rocket, fixed-wing, VTOL, flapping and marine vehicle models."),
-    ("moonfly/guidance", "src/guidance", "Quaternion and SO(3) attitude controllers, TECS, L1, 3D proportional navigation and mission runner."),
-    ("moonfly/laws", "src/laws", "Five proved invariants over lapse, clamping, allocation and glide energy."),
+    ("moonfly", "src", "Root facade: ISA, hover thrust, contract stepping, FlightParams, FlightLoop, and deterministic SIL runner."),
+    ("moonfly/frame", "src/frame", "WGS-84/ECEF/NED/ENU/ECI transforms, EGM J2-J4 gravity, NORAD TLE/SGP4 propagator, Lambert solver, and IGRF geomagnetic field."),
+    ("moonfly/aero", "src/aero", "7-layer 1976 ISA atmosphere, WGS-84 gravity, Viterna polar, AeroTable, Dryden/von Karman wind turbulence, and Fossen hydrodynamics."),
+    ("moonfly/mixer", "src/mixer", "Quad-X, fixed-wing, sequential desaturation, tiltrotor decomposition, and QP-based priority control allocation with motor-failure masking."),
+    ("moonfly/nav", "src/nav", "Dual-sample Bortz coning/sculling strapdown INS, 15-state manifold ES-EKF with Joseph update, open NavMeasurement, and chi-squared gating."),
+    ("moonfly/vehicle", "src/vehicle", "6-DoF quadrotor, N-rotor, fixed-wing with trim, tilt VTOL, flapping, multi-stage TVC rocket, and Fossen marine vehicle models."),
+    ("moonfly/guidance", "src/guidance", "Quaternion, SO(3), and INDI attitude controllers, TECS, L1, 3D proportional navigation, DubinsAirplane, Clothoid3D, GeoFence, and mission runner."),
+    ("moonfly/mavlink", "src/mavlink", "Sans-I/O MAVLink v1/v2 binary framing, zero-trimming, CRC-16/MCRF4XX, MavSigner hook, and core microservice state machine."),
+    ("moonfly/laws", "src/laws", "Twelve substantive Z3-proved invariants over clamping, quaternion sign, desaturation, ISA lapse, chi-squared gating, and MAVLink framing."),
 ]
 
 DERIVED = {"equal", "not_equal", "to_repr", "output", "compare", "hash"}
@@ -241,6 +243,13 @@ def build():
     brand = format_asset_svg(ROOT / "docs" / "assets" / "logo.svg")
     favicon = favicon_uri()
 
+    # Gather subpackage /// docs so root `pub using` re-exports inherit them
+    sub_docs = {}
+    for pkg, rel_dir, _ in PACKAGES:
+        if rel_dir != "src":
+            for k, v in parse_comments(ROOT / rel_dir).items():
+                sub_docs.setdefault(k, v)
+
     toc_parts = []
     body_parts = []
     summary = []
@@ -248,6 +257,9 @@ def build():
         pkg_dir = ROOT / rel_dir
         mbti = pkg_dir / "pkg.generated.mbti"
         docs = parse_comments(pkg_dir)
+        if rel_dir == "src":
+            for k, v in sub_docs.items():
+                docs.setdefault(k, v)
         values, types, impls = parse_mbti(mbti)
         missing = declared_names(mbti) - rendered_names(values, types, impls)
         if missing:

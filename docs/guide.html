@@ -302,12 +302,12 @@ qy=0.07579981232457896</div></div>
     <section class="guide-sec" id="laws">
       <p class="eyebrow"><span data-zh="07 — 证明与目标">07 &nbsp;— Proofs and targets</span></p>
       <h2>Prove and ship everywhere</h2>
-      <p data-zh="五条不变量以 <code>moon prove</code> 的目标形式写在 <code>moonfly/laws</code> 中，纯函数形式也可以在测试里直接调用。它们和其余包一样，同时面向 wasm、wasm-gc、js 与 native 四个目标。">Five invariants live in <code>moonfly/laws</code> as proof goals for <code>moon prove</code>, and their pure functions can also be called directly from tests. Like every other package they build for wasm, wasm-gc, js and native together.</p>
+      <p data-zh="十二条不变量以 <code>moon prove</code> 的目标形式写在 <code>moonfly/laws</code> 中，纯函数形式也可以在测试里直接调用。它们和其余包一样，同时面向 wasm、wasm-gc、js 与 native 四个目标。">Twelve invariants live in <code>moonfly/laws</code> as proof goals for <code>moon prove</code>, and their pure functions can also be called directly from tests. Like every other package they build for wasm, wasm-gc, js and native together.</p>
       <div class="codeblock">
         <div class="codeblock__bar"><span>MoonBit</span><b>guide_7.mbt</b></div>
 <pre data-lang="mbt"><code><span class="tok-k">test</span> <span class="tok-s">"guide laws"</span> {
-  assert_true(@laws.law_isa_lapse_monotone(<span class="tok-n">0</span>, <span class="tok-n">5000</span>, <span class="tok-n">288</span>, <span class="tok-n">256</span>))
-  assert_true(@laws.law_mixer_thrust_sum(<span class="tok-n">1</span>, <span class="tok-n">2</span>, <span class="tok-n">3</span>, <span class="tok-n">4</span>))
+  assert_eq(@laws.law_isa_tropo_temp_bounds(<span class="tok-n">11000</span>), <span class="tok-n">216650</span>)
+  assert_eq(@laws.law_desat_yaw_bounded(<span class="tok-n">900</span>, <span class="tok-n">300</span>, <span class="tok-n">0</span>, <span class="tok-n">1000</span>), <span class="tok-n">1000</span>)
   println(<span class="tok-s">"laws hold"</span>)
 }</code></pre>
         <div class="code-out"><span class="lbl">stdout</span><div>laws hold</div></div>
